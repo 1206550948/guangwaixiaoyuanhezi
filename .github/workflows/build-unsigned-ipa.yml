@@ -1,0 +1,145 @@
+name: build-native-unsigned-ipa
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: native-ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build native iOS 26 unsigned IPA
+    runs-on: macos-26-intel
+    timeout-minutes: 35
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Check native source tree
+        run: |
+          set -euo pipefail
+          test -f project.yml
+          test -d GXUFLCampusBox
+          test -f GXUFLCampusBox/App/AppModel.swift
+          test -f GXUFLCampusBox/Services/HotWaterController.swift
+          test -f GXUFLCampusBox/Services/HotWaterBLEManager.swift
+          test -f GXUFLCampusBox/Features/Sheets/HotWaterSheet.swift
+          echo "Swift sources: $(find GXUFLCampusBox -name '*.swift' | wc -l | tr -d ' ')"
+
+      - name: Select an installed Xcode 26
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          candidates=(/Applications/Xcode_26*.app)
+          if [ ${#candidates[@]} -gt 0 ]; then
+            latest="$(printf '%s\n' "${candidates[@]}" | sort -V | tail -n 1)"
+            sudo xcode-select -s "$latest/Contents/Developer"
+          fi
+          xcodebuild -version
+          SDK_VERSION="$(xcrun --sdk iphoneos --show-sdk-version)"
+          echo "Selected iOS SDK $SDK_VERSION"
+          SDK_MAJOR="${SDK_VERSION%%.*}"
+          if [ "$SDK_MAJOR" -lt 26 ]; then
+            echo "::error::Need iOS 26+ SDK to compile native Liquid Glass APIs; got $SDK_VERSION"
+            exit 1
+          fi
+
+      - name: Install XcodeGen (prebuilt release)
+        run: |
+          set -euo pipefail
+          XG_DIR="$RUNNER_TEMP/xcodegen"
+          mkdir -p "$XG_DIR"
+          if curl -fsSL --retry 3 --connect-timeout 20 \
+            -o "$RUNNER_TEMP/xcodegen.zip" \
+            "https://github.com/yonaskolb/XcodeGen/releases/download/2.49.0/xcodegen.zip"; then
+            unzip -q -o "$RUNNER_TEMP/xcodegen.zip" -d "$XG_DIR"
+            echo "Extracted release files:"
+            find "$XG_DIR" -maxdepth 3 -type f | head -n 20
+            XG_BIN="$(find "$XG_DIR" -type f -name xcodegen | head -n 1)"
+            test -n "$XG_BIN"
+            chmod +x "$XG_BIN"
+            dirname "$XG_BIN" >> "$GITHUB_PATH"
+            "$XG_BIN" --version
+          else
+            echo "Prebuilt download failed; falling back to Homebrew"
+            brew install xcodegen
+          fi
+
+      - name: Generate Xcode project
+        run: |
+          set -euo pipefail
+          xcodegen generate
+          test -d GXUFLCampusBox.xcodeproj
+          xcodebuild -list -project GXUFLCampusBox.xcodeproj
+
+      - name: Archive unsigned device build
+        run: |
+          set -euo pipefail
+          rm -rf build
+          xcodebuild archive \
+            -project GXUFLCampusBox.xcodeproj \
+            -scheme GXUFLCampusBox \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$PWD/build/GXUFLCampusBox.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
+            PROVISIONING_PROFILE_SPECIFIER=""
+
+      - name: Package unsigned IPA
+        run: |
+          set -euo pipefail
+          mkdir -p build/Payload
+          cp -R "build/GXUFLCampusBox.xcarchive/Products/Applications/GXUFLCampusBox.app" build/Payload/
+          (cd build && zip -qry GXUFLCampusBox-native-unsigned.ipa Payload)
+
+      - name: Verify package
+        run: |
+          set -euo pipefail
+          APP="build/Payload/GXUFLCampusBox.app"
+          IPA="build/GXUFLCampusBox-native-unsigned.ipa"
+          test -f "$IPA"
+          test -x "$APP/GXUFLCampusBox"
+          test ! -d "$APP/_CodeSignature"
+          test ! -f "$APP/embedded.mobileprovision"
+          test -f "$APP/PrivacyInfo.xcprivacy"
+          test -f "$APP/Assets.car"
+          echo "Bundle ID: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Info.plist")"
+          echo "Version: $(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP/Info.plist")"
+          MIN_OS="$(/usr/libexec/PlistBuddy -c 'Print :MinimumOSVersion' "$APP/Info.plist")"
+          echo "MinimumOSVersion: $MIN_OS"
+          case "$MIN_OS" in
+            26.*) ;;
+            *)
+              echo "::error::Unexpected MinimumOSVersion: $MIN_OS"
+              exit 1
+              ;;
+          esac
+          echo "HotWater symbols: $(strings "$APP/GXUFLCampusBox" | grep -c 'HotWater' || true)"
+          file "$APP/GXUFLCampusBox"
+          shasum -a 256 "$IPA" | tee build/SHA256SUMS.txt
+
+      - name: Upload unsigned IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gxufl-campus-box-native-unsigned-ipa
+          path: build/GXUFLCampusBox-native-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish unsigned IPA to Release (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: build/GXUFLCampusBox-native-unsigned.ipa
+          generate_release_notes: true

@@ -1,0 +1,55 @@
+# macOS / Windows 系统文件
+.DS_Store
+Thumbs.db
+
+# 构建产物与 Xcode 生成物（.xcodeproj 由 XcodeGen 从 project.yml 生成）
+build/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+*.xcarchive
+*.ipa
+*.app
+*.dSYM.zip
+*.dSYM/
+
+# 打包 / 压缩产物（成品一律放 GitHub Releases，不进 Git）
+*.zip
+dist/
+发布/
+
+# 运行期数据、导出与本地登录态
+data/
+exports/
+browser_profile/
+*.db
+*.sqlite
+*.sqlite3
+*.log
+
+# 环境变量与密钥
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node
+node_modules/
+design-preview/node_modules/
+design-preview/captures/
+design-preview/captures/.cache/
+
+# 设计稿是 design-preview 脚本的生成物，不入库
+设计稿/
+
+# 编辑器与个人交接记录
+.idea/
+.vscode/
+*.local.md
+CLAUDE.md
+AGENTS.md

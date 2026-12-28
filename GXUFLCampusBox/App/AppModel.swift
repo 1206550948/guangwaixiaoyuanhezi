@@ -1,0 +1,654 @@
+import Foundation
+import Observation
+
+enum AppSheet: Identifiable {
+    case login
+    case reminders
+    case grades
+    case weather
+    case map
+    case hotWater
+    case memo(Memo)
+
+    var id: String {
+        switch self {
+        case .login: return "login"
+        case .reminders: return "reminders"
+        case .grades: return "grades"
+        case .weather: return "weather"
+        case .map: return "map"
+        case .hotWater: return "hotWater"
+        case .memo(let memo): return "memo-\(memo.id.uuidString)"
+        }
+    }
+}
+
+@MainActor
+@Observable
+final class AppModel {
+    var selectedTab: AppTab = .home
+    var sheet: AppSheet?
+    var palette: AppPalette = .aurora
+    var appearance: AppearanceMode = .system
+    var hapticsEnabled = true
+    var notificationsEnabled = true
+    var selectedTerm: TermKey = .current()
+    var snapshots: [String: TimetableSnapshot] = [:]
+    var grades: [GradeRecord] = []
+    var gradeFetchedAt: Date?
+    var gradeStatus: LoadState = .idle
+    var gradeError: String?
+    var weather: WeatherSnapshot?
+    var weatherLoading = false
+    var weatherError: String?
+    var memos: [Memo] = []
+    var wordStats = WordStats()
+    var termStarts: [String: Date] = [:]
+    var isAuthenticated = false
+    var isSyncing = false
+    var syncError: String?
+    var toast: ToastItem?
+    var scheduleMode: ScheduleSegment = .courses
+    @ObservationIgnored let hotWater = HotWaterModel()
+
+    @ObservationIgnored private let defaults = UserDefaults.standard
+    @ObservationIgnored private let service = CampusService()
+    @ObservationIgnored private var didBootstrap = false
+    @ObservationIgnored private var toastTask: Task<Void, Never>?
+
+    enum Keys {
+        static let palette = "native.palette.v1"
+        static let appearance = "native.appearance.v1"
+        static let haptics = "native.haptics.v1"
+        static let notifications = "native.notifications.v1"
+        static let selectedTerm = "native.selectedTerm.v1"
+        static let snapshots = "native.snapshots.v1"
+        static let grades = "native.grades.v1"
+        static let gradeFetchedAt = "native.gradeFetchedAt.v1"
+        static let weather = "native.weather.v1"
+        static let memos = "native.memos.v1"
+        static let wordStats = "native.wordStats.v1"
+        static let termStarts = "native.termStarts.v1"
+        static let termStartsVersion = "native.termStarts.version.v1"
+        static let isAuthenticated = "native.isAuthenticated.v1"
+    }
+
+    init() {
+        if let raw = defaults.string(forKey: Keys.palette), let value = AppPalette(rawValue: raw) {
+            palette = value
+        }
+        if let raw = defaults.string(forKey: Keys.appearance), let value = AppearanceMode(rawValue: raw) {
+            appearance = value
+        }
+        if defaults.object(forKey: Keys.haptics) != nil {
+            hapticsEnabled = defaults.bool(forKey: Keys.haptics)
+        }
+        if defaults.object(forKey: Keys.notifications) != nil {
+            notificationsEnabled = defaults.bool(forKey: Keys.notifications)
+        }
+        if let value = Self.decode(TermKey.self, data: defaults.data(forKey: Keys.selectedTerm)) {
+            selectedTerm = value
+        }
+        snapshots = Self.decode([String: TimetableSnapshot].self, data: defaults.data(forKey: Keys.snapshots)) ?? [:]
+        grades = Self.decode([GradeRecord].self, data: defaults.data(forKey: Keys.grades)) ?? []
+        gradeFetchedAt = defaults.object(forKey: Keys.gradeFetchedAt) as? Date
+        weather = Self.decode(WeatherSnapshot.self, data: defaults.data(forKey: Keys.weather))
+        memos = Self.decode([Memo].self, data: defaults.data(forKey: Keys.memos)) ?? []
+        wordStats = Self.decode(WordStats.self, data: defaults.data(forKey: Keys.wordStats)) ?? WordStats()
+        termStarts = Self.decode([String: Date].self, data: defaults.data(forKey: Keys.termStarts)) ?? [:]
+        // v1 在安装时可能把 2026 秋的错误默认值 9 月 7 日写进了 termStarts。
+        // 只迁移这一个旧默认值；用户主动选择的其他日期一律保留。
+        if defaults.integer(forKey: Keys.termStartsVersion) < 2 {
+            if let legacy = termStarts["2026-3"], DateSupport.dayKey(legacy) == "2026-09-07" {
+                termStarts.removeValue(forKey: "2026-3")
+                save(termStarts, key: Keys.termStarts)
+            }
+            defaults.set(2, forKey: Keys.termStartsVersion)
+        }
+        isAuthenticated = defaults.bool(forKey: Keys.isAuthenticated)
+        gradeStatus = grades.isEmpty ? .idle : .loaded
+    }
+
+    // MARK: - 派生状态
+
+    var currentSnapshot: TimetableSnapshot? { snapshots[selectedTerm.id] }
+    var courses: [Course] { currentSnapshot?.courses ?? [] }
+    var exams: [Exam] { currentSnapshot?.exams ?? [] }
+    var profile: StudentProfile? { currentSnapshot?.profile }
+
+    var slots: [TimeSlot] {
+        if let values = currentSnapshot?.slots, !values.isEmpty { return values }
+        return TimeSlot.standard
+    }
+
+    var termOptions: [TermKey] { TermKey.options(for: selectedTerm) }
+
+    var selectedStartDate: Date {
+        get {
+            DateSupport.weekStart(
+                for: termStarts[selectedTerm.id] ?? TermKey.defaultStart(for: selectedTerm)
+            )
+        }
+        set {
+            let normalized = DateSupport.weekStart(for: newValue)
+            termStarts[selectedTerm.id] = normalized
+            save(termStarts, key: Keys.termStarts)
+        }
+    }
+
+    var greeting: String {
+        let hour = DateSupport.calendar.component(.hour, from: Date())
+        switch hour {
+        case 5..<11: return "早上好"
+        case 11..<13: return "中午好"
+        case 13..<18: return "下午好"
+        default: return "晚上好"
+        }
+    }
+
+    var displayName: String {
+        if let name = profile?.name, !name.isEmpty { return name }
+        return "广外同学"
+    }
+
+    var currentWeek: Int {
+        weekNumber(on: Date())
+    }
+
+    var pendingMemos: [Memo] {
+        memos.filter { !$0.isDone }.sorted { $0.dueAt < $1.dueAt }
+    }
+
+    var completedMemos: [Memo] {
+        memos.filter { $0.isDone }.sorted { $0.dueAt > $1.dueAt }
+    }
+
+    var nextMemo: Memo? { pendingMemos.first }
+
+    var todayWordStats: WordStats {
+        wordStats.dayKey == DateSupport.dayKey(Date()) ? wordStats : WordStats()
+    }
+
+    var reminders: [ReminderItem] {
+        let now = Date()
+        var items: [ReminderItem] = []
+
+        for occurrence in upcomingCourseOccurrences(limit: 4, from: now) {
+            let room = occurrence.course.room.isEmpty ? "地点待定" : occurrence.course.room
+            items.append(ReminderItem(
+                id: "course-\(occurrence.id)",
+                kind: .course,
+                title: occurrence.course.name,
+                subtitle: "\(room) · 第 \(occurrence.course.startSection)–\(occurrence.course.endSection) 节",
+                date: occurrence.start,
+                symbol: "book.closed.fill",
+                destination: .schedule
+            ))
+        }
+
+        for memo in pendingMemos {
+            items.append(ReminderItem(
+                id: "memo-\(memo.id.uuidString)",
+                kind: .memo,
+                title: memo.title,
+                subtitle: memo.note.isEmpty ? "备忘录" : memo.note,
+                date: memo.dueAt,
+                symbol: "checklist",
+                destination: .study
+            ))
+        }
+
+        for pair in upcomingExamPairs(limit: 3) {
+            let room = pair.exam.room.isEmpty ? "考场待定" : pair.exam.room
+            items.append(ReminderItem(
+                id: "exam-\(pair.exam.id)",
+                kind: .exam,
+                title: pair.exam.name,
+                subtitle: "\(pair.exam.startTime.isEmpty ? "时间待定" : pair.exam.startTime) · \(room)",
+                date: pair.start,
+                symbol: "graduationcap.fill",
+                destination: .schedule
+            ))
+        }
+
+        return items.sorted { $0.date < $1.date }
+    }
+
+    // MARK: - 课表计算
+
+    func weekNumber(on date: Date) -> Int {
+        let calendar = DateSupport.calendar
+        let start = DateSupport.weekStart(for: selectedStartDate)
+        let target = calendar.startOfDay(for: date)
+        let days = calendar.dateComponents([.day], from: start, to: target).day ?? 0
+        if days < 0 { return 1 }
+        return days / 7 + 1
+    }
+
+    func courses(on weekday: Int, week: Int? = nil) -> [Course] {
+        let targetWeek = week ?? currentWeek
+        return courses
+            .filter { course in
+                course.weekday == weekday && (course.weeks.isEmpty || course.weeks.contains(targetWeek))
+            }
+            .sorted { lhs, rhs in
+                if lhs.startSection != rhs.startSection { return lhs.startSection < rhs.startSection }
+                return lhs.name.localizedCompare(rhs.name) == .orderedAscending
+            }
+    }
+
+    func slot(for section: Int) -> TimeSlot {
+        slots.first(where: { $0.section == section }) ?? TimeSlot.fallback(section: section)
+    }
+
+    func startTime(for course: Course) -> String {
+        let value = slot(for: course.startSection).start
+        return value.isEmpty ? "待定" : value
+    }
+
+    func endTime(for course: Course) -> String {
+        let value = slot(for: course.endSection).end
+        return value.isEmpty ? "待定" : value
+    }
+
+    func timeRange(for course: Course) -> String {
+        "\(startTime(for: course))–\(endTime(for: course))"
+    }
+
+    func weeksText(for course: Course) -> String {
+        if !course.rawWeeks.isEmpty { return course.rawWeeks }
+        guard let first = course.weeks.first, let last = course.weeks.last else { return "全学期" }
+        return first == last ? "第 \(first) 周" : "第 \(first)–\(last) 周"
+    }
+
+    func upcomingCourseOccurrences(limit: Int = 4, from now: Date = .now) -> [CourseNow] {
+        guard limit > 0 else { return [] }
+        let calendar = DateSupport.calendar
+        let today = calendar.startOfDay(for: now)
+        var results: [CourseNow] = []
+        for offset in 0..<8 {
+            guard results.count < limit else { break }
+            guard let day = calendar.date(byAdding: .day, value: offset, to: today) else { continue }
+            let week = weekNumber(on: day)
+            let weekday = DateSupport.isoWeekday(day)
+            for course in courses(on: weekday, week: week) {
+                guard
+                    let start = DateSupport.combine(day: day, time: slot(for: course.startSection).start),
+                    let end = DateSupport.combine(day: day, time: slot(for: course.endSection).end),
+                    end > now
+                else {
+                    continue
+                }
+                results.append(CourseNow(
+                    course: course,
+                    start: start,
+                    end: end,
+                    isNow: now >= start && now < end
+                ))
+                if results.count >= limit { break }
+            }
+        }
+        return results
+    }
+
+    func currentOrNextCourse(from now: Date = .now) -> CourseNow? {
+        upcomingCourseOccurrences(limit: 1, from: now).first
+    }
+
+    func todayCourseCount(from now: Date = .now) -> Int {
+        courses(on: DateSupport.isoWeekday(now), week: weekNumber(on: now)).count
+    }
+
+    func nextFreeGap(from now: Date = .now) -> FreeGap? {
+        let calendar = DateSupport.calendar
+        let dayStart = calendar.startOfDay(for: now)
+        guard let dayEnd = calendar.date(bySettingHour: 22, minute: 0, second: 0, of: now),
+              dayEnd > now else {
+            return nil
+        }
+        let todayCourses = courses(on: DateSupport.isoWeekday(now), week: weekNumber(on: now))
+        var intervals: [(Date, Date)] = []
+        for course in todayCourses {
+            guard
+                let start = DateSupport.combine(day: dayStart, time: slot(for: course.startSection).start),
+                let end = DateSupport.combine(day: dayStart, time: slot(for: course.endSection).end),
+                end > now
+            else {
+                continue
+            }
+            intervals.append((start, end))
+        }
+        intervals.sort { $0.0 < $1.0 }
+
+        var cursor = now
+        for (start, end) in intervals {
+            if start > dayEnd { break }
+            if start.timeIntervalSince(cursor) >= 45 * 60 {
+                return FreeGap(start: cursor, end: start)
+            }
+            cursor = max(cursor, end)
+            if cursor >= dayEnd { return nil }
+        }
+        if dayEnd.timeIntervalSince(cursor) >= 45 * 60 {
+            return FreeGap(start: cursor, end: dayEnd)
+        }
+        return nil
+    }
+
+    func examDate(for exam: Exam) -> Date? {
+        DateSupport.examDate(exam)
+    }
+
+    private func upcomingExamPairs(limit: Int = 3) -> [(exam: Exam, start: Date)] {
+        let now = Date()
+        let pairs = exams.compactMap { exam -> (exam: Exam, start: Date)? in
+            guard let start = DateSupport.examDate(exam), start > now else { return nil }
+            return (exam, start)
+        }
+        .sorted { $0.start < $1.start }
+        return Array(pairs.prefix(limit))
+    }
+
+    var nextExam: Exam? {
+        upcomingExamPairs(limit: 1).first?.exam
+    }
+
+    var nextExamDate: Date? {
+        upcomingExamPairs(limit: 1).first?.start
+    }
+
+    // MARK: - 启动、天气与成绩
+
+    func bootstrap() async {
+        guard !didBootstrap else { return }
+        didBootstrap = true
+        await refreshWeather()
+        if isAuthenticated {
+            if currentSnapshot == nil {
+                await refreshTimetable(silent: true)
+            }
+            await refreshGrades(silent: true)
+        }
+        if !memos.isEmpty {
+            let snapshot = memos
+            let enabled = notificationsEnabled
+            await NotificationScheduler.sync(memos: snapshot, enabled: enabled)
+        }
+    }
+
+    func refreshWeather() async {
+        guard !weatherLoading else { return }
+        weatherLoading = true
+        weatherError = nil
+        defer { weatherLoading = false }
+        do {
+            let value = try await WeatherService.fetch()
+            weather = value
+            save(value, key: Keys.weather)
+        } catch is CancellationError {
+            return
+        } catch {
+            weatherError = error.localizedDescription
+        }
+    }
+
+    func fetchCaptcha() async throws -> Data {
+        try await service.loadCaptcha()
+    }
+
+    func loginAndSync(username: String, password: String, captcha: String) async throws {
+        try await service.login(username: username, password: password, captcha: captcha)
+        isAuthenticated = true
+        defaults.set(true, forKey: Keys.isAuthenticated)
+        syncError = nil
+        await refreshTimetable(silent: true)
+        await refreshGrades(silent: true)
+        if let message = syncError, currentSnapshot == nil {
+            showToast(message, symbol: "exclamationmark.triangle.fill")
+        } else if let message = gradeError, grades.isEmpty, gradeStatus == .needsLogin {
+            showToast(message, symbol: "exclamationmark.triangle.fill")
+        } else {
+            showToast("欢迎回来，\(displayName)", symbol: "sparkles")
+        }
+    }
+
+    func selectTerm(_ term: TermKey) async {
+        guard term != selectedTerm else { return }
+        selectedTerm = term
+        save(term, key: Keys.selectedTerm)
+        syncError = nil
+        if snapshots[term.id] == nil && isAuthenticated {
+            await refreshTimetable(silent: true)
+        }
+    }
+
+    func refreshTimetable(silent: Bool = false) async {
+        guard isAuthenticated else {
+            if !silent {
+                sheet = .login
+            }
+            return
+        }
+        guard !isSyncing else { return }
+        isSyncing = true
+        syncError = nil
+        defer { isSyncing = false }
+
+        let targetTerm = selectedTerm
+        do {
+            let timetable = try await service.fetchTimetable(term: targetTerm)
+            var fetchedExams: [Exam] = []
+            var examFetchFailed = false
+            do {
+                fetchedExams = try await service.fetchExams(term: targetTerm)
+            } catch is CancellationError {
+                throw CancellationError()
+            } catch CampusError.sessionExpired {
+                throw CampusError.sessionExpired
+            } catch {
+                examFetchFailed = true
+                syncError = "课表已同步，考试信息暂未获取：\(error.localizedDescription)"
+            }
+            guard targetTerm == selectedTerm else { return }
+            let oldProfile = snapshots[targetTerm.id]?.profile
+            let existingExams = snapshots[targetTerm.id]?.exams ?? []
+            let snapshot = TimetableSnapshot(
+                courses: timetable.courses,
+                exams: examFetchFailed ? existingExams : fetchedExams,
+                slots: timetable.slots,
+                profile: timetable.profile ?? oldProfile,
+                fetchedAt: Date()
+            )
+            snapshots[targetTerm.id] = snapshot
+            save(snapshots, key: Keys.snapshots)
+            if !silent && syncError == nil {
+                showToast("已同步 \(timetable.courses.count) 门课程", symbol: "calendar.badge.checkmark")
+            }
+        } catch is CancellationError {
+            return
+        } catch CampusError.sessionExpired {
+            isAuthenticated = false
+            defaults.set(false, forKey: Keys.isAuthenticated)
+            if gradeStatus != .loading { gradeStatus = .needsLogin }
+            syncError = "登录状态已过期，请重新登录"
+            if !silent {
+                showToast("登录已过期，请重新登录", symbol: "lock.fill")
+            }
+        } catch {
+            syncError = error.localizedDescription
+            if !silent {
+                showToast("同步失败：\(error.localizedDescription)", symbol: "exclamationmark.triangle.fill")
+            }
+        }
+    }
+
+    func refreshGrades(silent: Bool = false) async {
+        guard isAuthenticated else {
+            gradeStatus = .needsLogin
+            gradeError = "登录教务后即可查询成绩"
+            if !silent { sheet = .login }
+            return
+        }
+        if gradeStatus == .loading { return }
+        gradeStatus = .loading
+        gradeError = nil
+        do {
+            let records = try await service.fetchGrades()
+            grades = records
+            gradeFetchedAt = Date()
+            defaults.set(gradeFetchedAt, forKey: Keys.gradeFetchedAt)
+            save(grades, key: Keys.grades)
+            gradeStatus = .loaded
+        } catch is CancellationError {
+            gradeStatus = grades.isEmpty ? .idle : .loaded
+        } catch CampusError.sessionExpired {
+            isAuthenticated = false
+            defaults.set(false, forKey: Keys.isAuthenticated)
+            gradeStatus = .needsLogin
+            gradeError = "教务登录已过期"
+            if !silent {
+                showToast("登录已过期，请重新登录", symbol: "lock.fill")
+            }
+        } catch {
+            gradeError = error.localizedDescription
+            if grades.isEmpty {
+                gradeStatus = .failed(error.localizedDescription)
+            } else {
+                gradeStatus = .loaded
+            }
+            if !silent {
+                showToast("成绩刷新失败：\(error.localizedDescription)", symbol: "exclamationmark.triangle.fill")
+            }
+        }
+    }
+
+    func logout() {
+        service.logout()
+        isAuthenticated = false
+        defaults.set(false, forKey: Keys.isAuthenticated)
+        snapshots = [:]
+        grades = []
+        gradeFetchedAt = nil
+        gradeStatus = .idle
+        gradeError = nil
+        syncError = nil
+        defaults.removeObject(forKey: Keys.snapshots)
+        defaults.removeObject(forKey: Keys.grades)
+        defaults.removeObject(forKey: Keys.gradeFetchedAt)
+        showToast("已退出教务登录", symbol: "rectangle.portrait.and.arrow.right")
+    }
+
+    // MARK: - 本地偏好
+
+    func setPalette(_ value: AppPalette) {
+        palette = value
+        defaults.set(value.rawValue, forKey: Keys.palette)
+    }
+
+    func setAppearance(_ value: AppearanceMode) {
+        appearance = value
+        defaults.set(value.rawValue, forKey: Keys.appearance)
+    }
+
+    func setHapticsEnabled(_ value: Bool) {
+        hapticsEnabled = value
+        defaults.set(value, forKey: Keys.haptics)
+        if value { Haptics.light() }
+    }
+
+    func setNotificationsEnabled(_ value: Bool) async {
+        if value {
+            let granted = await NotificationScheduler.requestAuthorization()
+            notificationsEnabled = granted
+            defaults.set(granted, forKey: Keys.notifications)
+            if granted {
+                let snapshot = memos
+                await NotificationScheduler.sync(memos: snapshot, enabled: true)
+                showToast("系统通知已开启", symbol: "bell.badge.fill")
+            } else {
+                showToast("系统未授予通知权限", symbol: "bell.slash.fill")
+            }
+        } else {
+            notificationsEnabled = false
+            defaults.set(false, forKey: Keys.notifications)
+            await NotificationScheduler.sync(memos: [], enabled: false)
+        }
+    }
+
+    // MARK: - 备忘录与单词
+
+    func saveMemo(_ memo: Memo) {
+        let isNew = !memos.contains(where: { $0.id == memo.id })
+        if let index = memos.firstIndex(where: { $0.id == memo.id }) {
+            memos[index] = memo
+        } else {
+            memos.append(memo)
+        }
+        memos.sort { $0.dueAt < $1.dueAt }
+        persistMemos()
+        showToast(isNew ? "已添加备忘录" : "备忘录已保存", symbol: "checkmark.circle.fill")
+    }
+
+    func toggleMemo(_ id: UUID) {
+        guard let index = memos.firstIndex(where: { $0.id == id }) else { return }
+        memos[index].isDone.toggle()
+        persistMemos()
+    }
+
+    func deleteMemo(_ id: UUID) {
+        memos.removeAll { $0.id == id }
+        persistMemos()
+        showToast("已删除备忘录", symbol: "trash.fill")
+    }
+
+    private func persistMemos() {
+        save(memos, key: Keys.memos)
+        let snapshot = memos
+        let enabled = notificationsEnabled
+        Task {
+            await NotificationScheduler.sync(memos: snapshot, enabled: enabled)
+        }
+    }
+
+    func recordWord(correct: Bool) {
+        let today = DateSupport.dayKey(Date())
+        if wordStats.dayKey != today {
+            wordStats = WordStats(dayKey: today, correct: 0, total: 0)
+        }
+        wordStats.total += 1
+        if correct { wordStats.correct += 1 }
+        save(wordStats, key: Keys.wordStats)
+    }
+
+    // MARK: - 提示条
+
+    func showToast(_ text: String, symbol: String = "checkmark.circle.fill") {
+        let item = ToastItem(text: text, symbol: symbol)
+        toast = item
+        toastTask?.cancel()
+        toastTask = Task { [weak self] in
+            try? await Task.sleep(nanoseconds: 2_400_000_000)
+            guard !Task.isCancelled else { return }
+            if self?.toast?.id == item.id {
+                self?.toast = nil
+            }
+        }
+    }
+
+    // MARK: - 持久化辅助
+
+    private func save<T: Encodable>(_ value: T, key: String) {
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .iso8601
+        if let data = try? encoder.encode(value) {
+            defaults.set(data, forKey: key)
+        }
+    }
+
+    private static func decode<T: Decodable>(_ type: T.Type, data: Data?) -> T? {
+        guard let data else { return nil }
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .iso8601
+        return try? decoder.decode(type, from: data)
+    }
+}

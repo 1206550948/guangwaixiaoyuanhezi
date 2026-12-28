@@ -1,0 +1,7 @@
+# 运行 scripts/validate_project.py 与 design-preview 脚本所需依赖
+Pillow>=10.0
+
+# 可选：启用 validate_project.py 的增强检查（缺失时会自动 SKIP）
+PyYAML>=6.0
+tree-sitter>=0.23
+tree-sitter-swift>=0.0.1
