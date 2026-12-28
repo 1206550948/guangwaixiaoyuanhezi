@@ -25,6 +25,7 @@
 ```text
 60d0da54d3d0bb89983ba51e51487c871635bb316ce9ab0030bedc627d3735d3  GXUFLCampusBox-android-v2.1.0.apk
 760c17912c0e660c351d8ddf3f9cc306241fe9b82b5e3ef853556a9ec2d21020  GXUFLCampusBox-native-unsigned.ipa
+42b3f46b759a4a5f983010a4f1a53357fa718cdaa6da3cf73f659b26f553da5d  GXUFLCampusBox-iOS-promo-v2.1.0.mp4
 ```
 
 > GitHub 还会在 Release 页底部自动附带 `Source code (zip)` / `Source code (tar.gz)` 两个链接；需要“下载即用、带中文说明与完整工程”的源码请取 `GXUFLCampusBox-source-v2.1.0.zip`。
