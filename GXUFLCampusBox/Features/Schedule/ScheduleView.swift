@@ -19,9 +19,12 @@ private enum ScheduleDetailRoute: Identifiable {
 
 struct ScheduleView: View {
     @Environment(AppModel.self) private var model
-    @State private var selectedDay = DateSupport.isoWeekday(Date())
     @State private var weekOffset = 0
     @State private var detailRoute: ScheduleDetailRoute?
+
+    private let rowHeight: CGFloat = 58
+    private let gutterWidth: CGFloat = 30
+    private let weekdayNames = ["一", "二", "三", "四", "五", "六", "日"]
 
     private var displayWeek: Int {
         max(1, model.currentWeek + weekOffset)
@@ -88,7 +91,6 @@ struct ScheduleView: View {
         }
         .onChange(of: model.selectedTerm.id) { _, _ in
             weekOffset = 0
-            selectedDay = DateSupport.isoWeekday(Date())
         }
         .sheet(item: $detailRoute) { route in
             Group {
@@ -127,9 +129,10 @@ struct ScheduleView: View {
                     }
                 }
                 .frame(width: 36, height: 36)
+                .contentShape(Circle())
             }
             .buttonStyle(.plain)
-            .glassEffect(.regular.interactive(), in: .circle)
+            .glassEffect(.regular, in: .circle)
             .disabled(model.isSyncing)
             .accessibilityLabel(model.isAuthenticated ? "同步课表" : "登录教务")
         }
@@ -183,8 +186,8 @@ struct ScheduleView: View {
             switch model.scheduleMode {
             case .courses:
                 weekNavigator
-                dayStrip
-                courseList
+                weekGrid
+                examSummaryRow
             case .exams:
                 examList
             }
@@ -245,7 +248,7 @@ struct ScheduleView: View {
         }
     }
 
-    // MARK: - 周次与日期
+    // MARK: - 周次导航
 
     private var weekNavigator: some View {
         HStack(spacing: 8) {
@@ -268,9 +271,8 @@ struct ScheduleView: View {
                         .foregroundStyle(.secondary)
                 } else {
                     Button("回到本周") {
-                        withAnimation(.spring(response: 0.34, dampingFraction: 0.84)) {
+                        withAnimation(.easeOut(duration: 0.2)) {
                             weekOffset = 0
-                            selectedDay = DateSupport.isoWeekday(Date())
                         }
                         Haptics.selection()
                     }
@@ -294,136 +296,280 @@ struct ScheduleView: View {
             Image(systemName: symbol)
                 .font(.system(size: 12, weight: .bold))
                 .frame(width: 32, height: 32)
+                .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .glassEffect(.regular.interactive(), in: .circle)
+        .glassEffect(.regular, in: .circle)
         .disabled(!enabled)
         .opacity(enabled ? 1 : 0.36)
     }
 
-    private var dayStrip: some View {
+    // MARK: - 整周课表（一页七天）
+
+    private var sectionCount: Int {
+        let slotMax = model.slots.map(\.section).max() ?? 12
+        let courseMax = model.courses.map(\.endSection).max() ?? 12
+        return max(12, max(slotMax, courseMax))
+    }
+
+    private var weekHasCourses: Bool {
+        (1...7).contains { weekday in
+            !model.courses(on: weekday, week: displayWeek).isEmpty
+        }
+    }
+
+    private func isTodayColumn(_ weekday: Int) -> Bool {
+        displayWeek == model.currentWeek && DateSupport.isoWeekday(Date()) == weekday
+    }
+
+    private var weekGrid: some View {
         let dates = weekDates
-        let todayWeek = model.currentWeek
-        return HStack(spacing: 3) {
-            ForEach(dates.indices, id: \.self) { index in
-                let date = dates[index]
-                let weekday = index + 1
-                let isSelected = selectedDay == weekday
-                let isToday = displayWeek == todayWeek && DateSupport.calendar.isDateInToday(date)
-                Button {
-                    Haptics.selection()
-                    withAnimation(.spring(response: 0.30, dampingFraction: 0.84)) {
-                        selectedDay = weekday
+        let rows = sectionCount
+        let hasCourses = weekHasCourses
+
+        return ZStack {
+            VStack(spacing: 0) {
+                HStack(spacing: 0) {
+                    Text("节次")
+                        .font(.system(size: 9, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.tertiary)
+                        .frame(width: gutterWidth, height: 42)
+
+                    ForEach(1...7, id: \.self) { weekday in
+                        dayHeader(
+                            date: dates.indices.contains(weekday - 1) ? dates[weekday - 1] : nil,
+                            weekday: weekday,
+                            isToday: isTodayColumn(weekday)
+                        )
                     }
-                } label: {
-                    VStack(spacing: 3) {
-                        Text(DateSupport.weekdayShort(date))
-                            .font(.system(size: 9.5, weight: .semibold, design: .rounded))
-                        Text(DateSupport.day(date))
-                            .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .monospacedDigit()
-                        Circle()
-                            .fill(isToday ? (isSelected ? model.palette.onPrimary.opacity(0.9) : model.palette.primary) : Color.clear)
-                            .frame(width: 3, height: 3)
-                    }
-                    .frame(maxWidth: .infinity)
-                    .frame(height: 52)
-                    .foregroundStyle(isSelected ? model.palette.onPrimary : Color.primary)
-                    .background {
-                        if isSelected {
-                            RoundedRectangle(cornerRadius: 16, style: .continuous)
-                                .fill(model.palette.primary)
+                }
+
+                Rectangle()
+                    .fill(Color.primary.opacity(0.07))
+                    .frame(height: 0.5)
+
+                HStack(alignment: .top, spacing: 0) {
+                    VStack(spacing: 0) {
+                        ForEach(1...rows, id: \.self) { section in
+                            sectionLabel(section)
                         }
                     }
-                    .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("\(DateSupport.monthDay(date)) \(DateSupport.weekday(date))")
-                .accessibilityAddTraits(isSelected ? .isSelected : [])
-            }
-        }
-        .padding(4)
-        .glassSurface(radius: 22)
-    }
+                    .frame(width: gutterWidth)
 
-    // MARK: - 课程（紧凑单日列表）
-
-    @ViewBuilder
-    private var courseList: some View {
-        let dayCourses = model.courses(on: selectedDay, week: displayWeek)
-        if dayCourses.isEmpty {
-            compactEmpty(
-                symbol: "cup.and.saucer.fill",
-                title: "这一天没有课",
-                message: weekOffset == 0 ? "今天没有排课，可以翻到其他周看看。" : "这一周这一天没有排课。"
-            )
-        } else {
-            VStack(spacing: 7) {
-                ForEach(dayCourses) { course in
-                    Button {
-                        Haptics.selection()
-                        detailRoute = .course(course)
-                    } label: {
-                        courseRow(course)
+                    ForEach(1...7, id: \.self) { weekday in
+                        dayColumn(weekday: weekday, rows: rows, isToday: isTodayColumn(weekday))
                     }
-                    .buttonStyle(PressableStyle())
                 }
             }
+
+            if !hasCourses {
+                Text("这一周没有排课")
+                    .font(.system(size: 12.5, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 9)
+                    .glassEffect(.regular, in: .capsule)
+                    .offset(y: 16)
+            }
         }
+        .padding(.horizontal, 6)
+        .padding(.top, 4)
+        .padding(.bottom, 8)
+        .glassSurface(radius: 26)
     }
 
-    private func courseRow(_ course: Course) -> some View {
-        HStack(spacing: 10) {
-            VStack(alignment: .leading, spacing: 1) {
-                Text(model.startTime(for: course))
+    private func dayHeader(date: Date?, weekday: Int, isToday: Bool) -> some View {
+        VStack(spacing: 2) {
+            Text(weekdayNames[weekday - 1])
+                .font(.system(size: 9.5, weight: .semibold, design: .rounded))
+                .foregroundStyle(isToday ? model.palette.primary : Color.secondary)
+            if let date {
+                Text(DateSupport.day(date))
                     .font(.system(size: 13, weight: .bold, design: .rounded))
                     .monospacedDigit()
-                    .foregroundStyle(.primary)
-                Text(model.endTime(for: course))
-                    .font(.system(size: 10.5, weight: .semibold, design: .rounded))
-                    .monospacedDigit()
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(isToday ? model.palette.onPrimary : Color.primary)
+                    .frame(width: 24, height: 24)
+                    .background {
+                        if isToday {
+                            Circle().fill(model.palette.primary)
+                        }
+                    }
             }
-            .frame(width: 43, alignment: .leading)
-
-            Capsule(style: .continuous)
-                .fill(model.palette.primary.opacity(0.72))
-                .frame(width: 3, height: 34)
-
-            VStack(alignment: .leading, spacing: 3) {
-                Text(course.name)
-                    .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.primary)
-                    .multilineTextAlignment(.leading)
-                    .lineLimit(2)
-
-                Text(courseMeta(course))
-                    .font(.system(size: 11, weight: .medium))
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-            }
-
-            Spacer(minLength: 4)
-
-            Image(systemName: "chevron.right")
-                .font(.system(size: 9.5, weight: .bold))
-                .foregroundStyle(.tertiary)
         }
-        .padding(.horizontal, 13)
-        .padding(.vertical, 10)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(radius: 22, interactive: true)
+        .frame(maxWidth: .infinity)
+        .frame(height: 42)
     }
 
-    private func courseMeta(_ course: Course) -> String {
-        let room = course.room.isEmpty ? "地点待定" : course.room
-        let sections = course.startSection == course.endSection
-            ? "第 \(course.startSection) 节"
-            : "第 \(course.startSection)–\(course.endSection) 节"
-        return "\(room) · \(sections)"
+    private func sectionLabel(_ section: Int) -> some View {
+        let slot = model.slot(for: section)
+        return VStack(spacing: 1) {
+            Text("\(section)")
+                .font(.system(size: 10.5, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .foregroundStyle(.secondary)
+            if !slot.start.isEmpty {
+                Text(slot.start)
+                    .font(.system(size: 7.5, weight: .medium, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(.tertiary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+        }
+        .frame(width: gutterWidth, height: rowHeight)
+    }
+
+    private func dayColumn(weekday: Int, rows: Int, isToday: Bool) -> some View {
+        ZStack(alignment: .top) {
+            VStack(spacing: 0) {
+                ForEach(1...rows, id: \.self) { section in
+                    Rectangle()
+                        .fill(section % 2 == 0 ? Color.primary.opacity(0.025) : Color.clear)
+                        .frame(height: rowHeight)
+                        .overlay(alignment: .bottom) {
+                            Rectangle()
+                                .fill(Color.primary.opacity(0.05))
+                                .frame(height: 0.5)
+                        }
+                }
+            }
+
+            ForEach(model.courses(on: weekday, week: displayWeek)) { course in
+                courseBlockButton(course, rows: rows)
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: CGFloat(rows) * rowHeight)
+        .background(isToday ? model.palette.primary.opacity(0.035) : Color.clear)
+        .overlay(alignment: .leading) {
+            Rectangle()
+                .fill(Color.primary.opacity(0.045))
+                .frame(width: 0.5)
+        }
+    }
+
+    private func courseBlockButton(_ course: Course, rows: Int) -> some View {
+        let start = max(1, min(course.startSection, rows))
+        let end = max(start, min(course.endSection, rows))
+        let top = CGFloat(start - 1) * rowHeight + 2
+        let height = max(rowHeight - 4, CGFloat(end - start + 1) * rowHeight - 4)
+        let compact = end == start
+
+        return Button {
+            Haptics.selection()
+            detailRoute = .course(course)
+        } label: {
+            courseBlock(course, compact: compact)
+                .frame(height: height)
+                .contentShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 2)
+        .offset(y: top)
+    }
+
+    private func courseBlock(_ course: Course, compact: Bool) -> some View {
+        let tint = courseTint(course)
+        return VStack(alignment: .leading, spacing: 1) {
+            Text(course.name)
+                .font(.system(size: 9.5, weight: .bold, design: .rounded))
+                .foregroundStyle(.primary)
+                .lineLimit(compact ? 2 : 3)
+                .minimumScaleFactor(0.72)
+                .multilineTextAlignment(.leading)
+
+            if !compact, !course.room.isEmpty {
+                Spacer(minLength: 0)
+                Text(course.room)
+                    .font(.system(size: 8, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.72)
+            }
+        }
+        .padding(.horizontal, 4)
+        .padding(.vertical, 4)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .fill(tint.opacity(0.22))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 9, style: .continuous)
+                .strokeBorder(tint.opacity(0.42), lineWidth: 0.8)
+        )
+    }
+
+    /// 同一门课固定同一种颜色，跨启动保持一致。
+    private func courseTint(_ course: Course) -> Color {
+        let colors: [Color] = [
+            model.palette.primary,
+            model.palette.secondary,
+            model.palette.highlight,
+            Color(hex: "#F58A2E")
+        ]
+        let seed = course.name.unicodeScalars.reduce(0) { partial, scalar in
+            (partial &* 31 &+ Int(scalar.value)) & 0xFFFF
+        }
+        return colors[seed % colors.count]
     }
 
     // MARK: - 考试（课表内独立一栏）
+
+    private var sortedExams: [Exam] {
+        model.exams.sorted { lhs, rhs in
+            let left = DateSupport.examDate(lhs) ?? .distantFuture
+            let right = DateSupport.examDate(rhs) ?? .distantFuture
+            return left < right
+        }
+    }
+
+    private var examSummaryText: String {
+        if model.exams.isEmpty { return "本学期暂无考试安排" }
+        if let next = sortedExams.first, let date = DateSupport.examDate(next) {
+            let time = next.startTime.isEmpty ? "" : " \(next.startTime)"
+            return "\(model.exams.count) 场考试 · 最近一场 \(DateSupport.monthDay(date))\(time)"
+        }
+        return "\(model.exams.count) 场考试"
+    }
+
+    private var examSummaryRow: some View {
+        Button {
+            Haptics.selection()
+            model.scheduleMode = .exams
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "doc.text.fill")
+                    .font(.system(size: 15, weight: .semibold))
+                    .foregroundStyle(model.palette.primary)
+                    .frame(width: 36, height: 36)
+                    .background(Circle().fill(model.palette.primary.opacity(0.12)))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("考试安排")
+                        .font(.system(size: 15, weight: .bold, design: .rounded))
+                        .foregroundStyle(.primary)
+                    Text(examSummaryText)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+
+                Spacer(minLength: 4)
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 11)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        }
+        .buttonStyle(PressableStyle())
+        .glassSurface(radius: 22, tint: model.palette.primary.opacity(0.04))
+        .accessibilityLabel("查看考试安排")
+    }
 
     @ViewBuilder
     private var examList: some View {
@@ -434,8 +580,13 @@ struct ScheduleView: View {
                 message: "学校发布后，同步一次课表就会自动带回来。"
             )
         } else {
-            VStack(spacing: 7) {
-                ForEach(model.exams) { exam in
+            VStack(alignment: .leading, spacing: 7) {
+                Text("本学期共 \(model.exams.count) 场考试")
+                    .font(.system(size: 11.5, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.secondary)
+                    .padding(.horizontal, 4)
+
+                ForEach(sortedExams) { exam in
                     Button {
                         Haptics.selection()
                         detailRoute = .exam(exam)
@@ -497,7 +648,8 @@ struct ScheduleView: View {
         .padding(.horizontal, 12)
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(radius: 22, interactive: true)
+        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .glassSurface(radius: 22)
     }
 
     private func examMeta(_ exam: Exam) -> String {

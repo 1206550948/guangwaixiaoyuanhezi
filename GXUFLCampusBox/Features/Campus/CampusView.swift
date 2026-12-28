@@ -15,8 +15,8 @@ struct CampusView: View {
                 )
 
                 mapCard
-                hotWaterCard
                 identitySection
+                hotWaterCard
 
                 TimelineView(.periodic(from: .now, by: 60)) { context in
                     freeGapCard(now: context.date)
@@ -32,7 +32,7 @@ struct CampusView: View {
         .scrollIndicators(.hidden)
     }
 
-    // MARK: - 地图
+    // MARK: - 地图（置顶）
 
     private var mapCard: some View {
         Button {
@@ -40,14 +40,12 @@ struct CampusView: View {
             model.sheet = .map
         } label: {
             ZStack(alignment: .bottomLeading) {
-                GeometryReader { proxy in
-                    Image("CampusMap")
-                        .resizable()
-                        .scaledToFill()
-                        .frame(width: proxy.size.width, height: proxy.size.height)
-                        .clipped()
-                }
-                .frame(height: 158)
+                Image("CampusMap")
+                    .resizable()
+                    .scaledToFill()
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 152)
+                    .clipped()
 
                 LinearGradient(
                     colors: [Color.black.opacity(0.02), Color.black.opacity(0.68)],
@@ -73,58 +71,21 @@ struct CampusView: View {
                 }
                 .padding(16)
             }
-            .frame(height: 158)
+            .frame(maxWidth: .infinity)
+            .frame(height: 152)
             .clipShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
+            .contentShape(RoundedRectangle(cornerRadius: 30, style: .continuous))
             .overlay(
                 RoundedRectangle(cornerRadius: 30, style: .continuous)
                     .strokeBorder(Color.white.opacity(0.28), lineWidth: 1)
             )
-            .shadow(color: Color.black.opacity(0.14), radius: 18, x: 0, y: 8)
         }
         .buttonStyle(PressableStyle())
+        .shadow(color: Color.black.opacity(0.14), radius: 16, x: 0, y: 8)
         .accessibilityLabel("打开空港校区离线地图")
     }
 
-    // MARK: - 热水洗澡
-
-    private var hotWaterCard: some View {
-        Button {
-            Haptics.selection()
-            model.sheet = .hotWater
-        } label: {
-            HStack(spacing: 12) {
-                Image(systemName: "shower.fill")
-                    .font(.system(size: 19, weight: .semibold))
-                    .foregroundStyle(Color(hex: "#1AA6B7"))
-                    .frame(width: 44, height: 44)
-                    .background(Circle().fill(Color(hex: "#1AA6B7").opacity(0.13)))
-
-                VStack(alignment: .leading, spacing: 2) {
-                    Text("热水洗澡")
-                        .font(.system(size: 17, weight: .bold, design: .rounded))
-                        .foregroundStyle(.primary)
-                    Text("连接趣智蓝牙水表 · 开关水与余额")
-                        .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
-
-                Spacer(minLength: 4)
-
-                Image(systemName: "chevron.right")
-                    .font(.system(size: 11, weight: .bold))
-                    .foregroundStyle(.tertiary)
-            }
-            .padding(.horizontal, 15)
-            .padding(.vertical, 12)
-            .frame(maxWidth: .infinity, alignment: .leading)
-        }
-        .buttonStyle(PressableStyle())
-        .glassSurface(radius: 25, tint: Color(hex: "#1AA6B7").opacity(0.055), interactive: true)
-        .accessibilityLabel("打开热水洗澡，连接趣智蓝牙水表")
-    }
-
-    // MARK: - 取件身份码
+    // MARK: - 取件身份码（拼多多 / 淘宝）
 
     private var identitySection: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -132,27 +93,25 @@ struct CampusView: View {
                 .font(.system(size: 18, weight: .bold, design: .rounded))
                 .foregroundStyle(.primary)
 
-            GlassEffectContainer(spacing: 14) {
-                HStack(spacing: 14) {
-                    identityButton(
-                        title: "拼多多",
-                        subtitle: "快递取件码",
-                        symbol: "shippingbox.fill",
-                        tint: Color(hex: "#EF5A45")
-                    ) {
-                        Haptics.selection()
-                        CampusLinks.openPdd()
-                    }
+            HStack(spacing: 14) {
+                identityButton(
+                    title: "拼多多",
+                    subtitle: "取件身份码",
+                    symbol: "shippingbox.fill",
+                    tint: Color(hex: "#EF5A45")
+                ) {
+                    Haptics.selection()
+                    CampusLinks.openPdd()
+                }
 
-                    identityButton(
-                        title: "淘宝",
-                        subtitle: "快递取件码",
-                        symbol: "bag.fill",
-                        tint: Color(hex: "#F58A2E")
-                    ) {
-                        Haptics.selection()
-                        CampusLinks.openTaobao()
-                    }
+                identityButton(
+                    title: "淘宝",
+                    subtitle: "取件身份码",
+                    symbol: "bag.fill",
+                    tint: Color(hex: "#F58A2E")
+                ) {
+                    Haptics.selection()
+                    CampusLinks.openTaobao()
                 }
             }
         }
@@ -191,10 +150,51 @@ struct CampusView: View {
             }
             .padding(15)
             .frame(maxWidth: .infinity, minHeight: 128, alignment: .topLeading)
+            .contentShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         }
         .buttonStyle(PressableStyle())
-        .glassSurface(radius: 26, tint: tint.opacity(0.05), interactive: true)
-        .accessibilityLabel("\(title)\(subtitle)")
+        .glassSurface(radius: 26, tint: tint.opacity(0.05))
+        .accessibilityLabel("打开\(title)\(subtitle)")
+    }
+
+    // MARK: - 热水洗澡
+
+    private var hotWaterCard: some View {
+        Button {
+            Haptics.selection()
+            model.sheet = .hotWater
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "shower.fill")
+                    .font(.system(size: 19, weight: .semibold))
+                    .foregroundStyle(Color(hex: "#1AA6B7"))
+                    .frame(width: 44, height: 44)
+                    .background(Circle().fill(Color(hex: "#1AA6B7").opacity(0.13)))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("热水洗澡")
+                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .foregroundStyle(.primary)
+                    Text("连接趣智蓝牙水表 · 开关水与余额")
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+
+                Spacer(minLength: 4)
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(.horizontal, 15)
+            .padding(.vertical, 12)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(RoundedRectangle(cornerRadius: 25, style: .continuous))
+        }
+        .buttonStyle(PressableStyle())
+        .glassSurface(radius: 25, tint: Color(hex: "#1AA6B7").opacity(0.055))
+        .accessibilityLabel("打开热水洗澡，连接趣智蓝牙水表")
     }
 
     // MARK: - 今日空档
@@ -305,9 +305,10 @@ struct CampusView: View {
             }
             .padding(15)
             .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
         }
         .buttonStyle(PressableStyle())
-        .glassSurface(radius: 26, tint: tint.opacity(0.04), interactive: true)
+        .glassSurface(radius: 26, tint: tint.opacity(0.04))
     }
 
     // MARK: - 常用入口

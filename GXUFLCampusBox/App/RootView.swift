@@ -36,8 +36,6 @@ struct RootView: View {
                     SettingsView()
                 }
             }
-            .id(model.selectedTab)
-            .transition(.opacity)
 
             VStack(spacing: 0) {
                 Spacer()
@@ -56,8 +54,7 @@ struct RootView: View {
                 .zIndex(2)
             }
         }
-        .animation(.easeInOut(duration: 0.22), value: model.selectedTab)
-        .animation(.spring(response: 0.36, dampingFraction: 0.84), value: model.toast?.id)
+        .animation(.easeOut(duration: 0.20), value: model.toast?.id)
         .sheet(item: $model.sheet) { sheet in
             sheetContent(sheet)
                 .presentationDetents(sheet.detents)
@@ -93,7 +90,6 @@ struct RootView: View {
 
 struct GlassTabBar: View {
     @Environment(AppModel.self) private var model
-    @Namespace private var namespace
 
     var body: some View {
         HStack(spacing: 2) {
@@ -101,9 +97,7 @@ struct GlassTabBar: View {
                 let selected = model.selectedTab == tab
                 Button {
                     Haptics.selection()
-                    withAnimation(.spring(response: 0.40, dampingFraction: 0.82)) {
-                        model.selectedTab = tab
-                    }
+                    model.selectedTab = tab
                 } label: {
                     VStack(spacing: 3) {
                         Image(systemName: tab.symbol)
@@ -118,7 +112,6 @@ struct GlassTabBar: View {
                         if selected {
                             Capsule(style: .continuous)
                                 .fill(model.palette.primary)
-                                .matchedGeometryEffect(id: "selectedTab", in: namespace)
                         }
                     }
                     .contentShape(Rectangle())
@@ -129,8 +122,8 @@ struct GlassTabBar: View {
             }
         }
         .padding(6)
-        .glassEffect(.regular.interactive(), in: .capsule)
-        .shadow(color: Color.black.opacity(0.13), radius: 20, x: 0, y: 10)
+        .glassEffect(.regular, in: .capsule)
+        .shadow(color: Color.black.opacity(0.12), radius: 14, x: 0, y: 8)
         .padding(.horizontal, 10)
         .padding(.bottom, 4)
     }

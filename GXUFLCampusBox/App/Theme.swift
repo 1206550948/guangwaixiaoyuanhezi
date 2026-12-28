@@ -204,6 +204,8 @@ extension Color {
 }
 
 /// 原生 Liquid Glass 卡片。所有玻璃表面都直接调用 iOS 26 的 glassEffect。
+/// 只做视觉玻璃，不再叠加 `.interactive()`：交互反馈统一交给 PressableStyle，
+/// 避免交互式玻璃接管手势导致按钮局部点不动，也减少滚动时的额外合成开销。
 struct GlassSurfaceModifier: ViewModifier {
     var radius: CGFloat = 28
     var tint: Color?
@@ -212,17 +214,9 @@ struct GlassSurfaceModifier: ViewModifier {
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: radius, style: .continuous)
         if let tint {
-            if interactive {
-                content.glassEffect(.regular.tint(tint).interactive(), in: shape)
-            } else {
-                content.glassEffect(.regular.tint(tint), in: shape)
-            }
+            content.glassEffect(.regular.tint(tint), in: shape)
         } else {
-            if interactive {
-                content.glassEffect(.regular.interactive(), in: shape)
-            } else {
-                content.glassEffect(.regular, in: shape)
-            }
+            content.glassEffect(.regular, in: shape)
         }
     }
 }
@@ -237,7 +231,7 @@ struct PressableStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .scaleEffect(configuration.isPressed ? 0.975 : 1)
-            .animation(.spring(response: 0.28, dampingFraction: 0.72), value: configuration.isPressed)
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
 
@@ -256,6 +250,6 @@ struct FillButtonStyle: ButtonStyle {
                     .fill(color.opacity(configuration.isPressed ? 0.82 : 1))
             )
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .animation(.spring(response: 0.26, dampingFraction: 0.72), value: configuration.isPressed)
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
