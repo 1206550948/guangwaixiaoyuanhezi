@@ -283,7 +283,7 @@ enum WordLibrary {
             phonetic: "",
             partOfSpeech: "",
             example: "A: Has he come?",
-            translation: "他来了吗？ B: Not yet.               还没有。"
+            translation: "他来了吗？ B: Not yet. 还没有。"
         ),
         WordItem(
             english: "company",
@@ -383,7 +383,7 @@ enum WordLibrary {
             phonetic: "",
             partOfSpeech: "",
             example: "A: He doesn’t like you.",
-            translation: "他不喜欢你。 B: So what?                      那又怎样？"
+            translation: "他不喜欢你。 B: So what? 那又怎样？"
         ),
     ]
 
@@ -1624,7 +1624,7 @@ enum WordLibrary {
             acceptedEnglish: ["get used to"],
             phonetic: "",
             partOfSpeech: "",
-            example: "Henry gets used  to Chinese food.",
+            example: "Henry gets used to Chinese food.",
             translation: "亨利开始习惯了中国食物。"
         ),
         WordItem(
@@ -1817,7 +1817,7 @@ enum WordLibrary {
             acceptedEnglish: ["aspirin"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "Take  a couple of aspirin tablets for headache.",
+            example: "Take a couple of aspirin tablets for headache.",
             translation: "头痛服两片阿司匹林。"
         ),
         WordItem(
@@ -3169,7 +3169,7 @@ enum WordLibrary {
             acceptedEnglish: ["dress"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "She was wearing a black dress.",
+            example: "She was wearing a black dress.",
             translation: "她穿了一件黑色的连衣裙。"
         ),
         WordItem(
@@ -3179,7 +3179,7 @@ enum WordLibrary {
             acceptedEnglish: ["jeans"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "He was wearing blue jeans and checked shirt.",
+            example: "He was wearing blue jeans and checked shirt.",
             translation: "他穿着蓝色的牛仔裤和方格衬衫。"
         ),
         WordItem(
@@ -3189,7 +3189,7 @@ enum WordLibrary {
             acceptedEnglish: ["perfect"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "His English was perfect.",
+            example: "His English was perfect.",
             translation: "他的英语很地道。"
         ),
         WordItem(
@@ -3209,7 +3209,7 @@ enum WordLibrary {
             acceptedEnglish: ["shirt"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "The water had soaked his jacket and shirt.",
+            example: "The water had soaked his jacket and shirt.",
             translation: "他的夹克和衬衫都浸湿了。"
         ),
         WordItem(
@@ -3219,7 +3219,7 @@ enum WordLibrary {
             acceptedEnglish: ["sign"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "This is a no swimming sign.",
+            example: "This is a no swimming sign.",
             translation: "这是禁止游泳的告示牌。"
         ),
         WordItem(
@@ -3239,7 +3239,7 @@ enum WordLibrary {
             acceptedEnglish: ["sweater"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "Wearing a sweater will keep us warm.",
+            example: "Wearing a sweater will keep us warm.",
             translation: "穿件毛衣可以保暖。"
         ),
         WordItem(
@@ -3279,7 +3279,7 @@ enum WordLibrary {
             acceptedEnglish: ["show-off"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "We all knew him as a big show-off.",
+            example: "We all knew him as a big show-off.",
             translation: "我们都知道他爱卖弄。"
         ),
         WordItem(
@@ -3289,7 +3289,7 @@ enum WordLibrary {
             acceptedEnglish: ["put away"],
             phonetic: "",
             partOfSpeech: "",
-            example: "He put away his clothes.",
+            example: "He put away his clothes.",
             translation: "他收起了他的衣服。"
         ),
         WordItem(
@@ -3309,7 +3309,7 @@ enum WordLibrary {
             acceptedEnglish: ["comfortable"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "A home should be comfortable.",
+            example: "A home should be comfortable.",
             translation: "家应该是舒适的。"
         ),
         WordItem(
@@ -3319,7 +3319,7 @@ enum WordLibrary {
             acceptedEnglish: ["designer"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "He is a fashion designer.",
+            example: "He is a fashion designer.",
             translation: "他是个时尚设计师。"
         ),
         WordItem(
@@ -3329,7 +3329,7 @@ enum WordLibrary {
             acceptedEnglish: ["jewelry"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "She wears a lot of jewelry.",
+            example: "She wears a lot of jewelry.",
             translation: "她戴了很多首饰。"
         ),
         WordItem(
@@ -3339,7 +3339,7 @@ enum WordLibrary {
             acceptedEnglish: ["outfit"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "Jenney bought a new outfit for her daughter’s wedding.",
+            example: "Jenney bought a new outfit for her daughter’s wedding.",
             translation: "珍妮为了参加女儿的婚礼新买了一套衣服。"
         ),
         WordItem(
@@ -3349,7 +3349,7 @@ enum WordLibrary {
             acceptedEnglish: ["perfume"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "She was wearing the perfume that he had bought her.",
+            example: "She was wearing the perfume that he had bought her.",
             translation: "她用的是他之前送的香水。"
         ),
         WordItem(
@@ -3359,7 +3359,7 @@ enum WordLibrary {
             acceptedEnglish: ["popular"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "The song has become very popular.",
+            example: "The song has become very popular.",
             translation: "这首歌现在很流行。"
         ),
         WordItem(
@@ -3369,7 +3369,7 @@ enum WordLibrary {
             acceptedEnglish: ["sporty"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "He’s partial to sporty women with blue eyes.",
+            example: "He’s partial to sporty women with blue eyes.",
             translation: "他偏爱蓝眼睛的漂亮姑娘。"
         ),
         WordItem(
@@ -3379,7 +3379,7 @@ enum WordLibrary {
             acceptedEnglish: ["sew"],
             phonetic: "",
             partOfSpeech: "v.",
-            example: "I had plenty of space to sew.",
+            example: "I had plenty of space to sew.",
             translation: "我有足够的空间来缝纫。"
         ),
         WordItem(
@@ -3399,7 +3399,7 @@ enum WordLibrary {
             acceptedEnglish: ["style icon"],
             phonetic: "",
             partOfSpeech: "",
-            example: "She became a style icon.",
+            example: "She became a style icon.",
             translation: "她成为了时尚偶像。"
         ),
     ]
@@ -3422,7 +3422,7 @@ enum WordLibrary {
             acceptedEnglish: ["cappuccino"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "You said you made a good cappuccino.",
+            example: "You said you made a good cappuccino.",
             translation: "你刚说你做了一杯美味的卡布奇诺咖啡。"
         ),
         WordItem(
@@ -3432,7 +3432,7 @@ enum WordLibrary {
             acceptedEnglish: ["cheese"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "Have you got any cheese I can have with this bread?",
+            example: "Have you got any cheese I can have with this bread?",
             translation: "你有可以配这块面包一起吃的奶酪吗？"
         ),
         WordItem(
@@ -3442,7 +3442,7 @@ enum WordLibrary {
             acceptedEnglish: ["fattening"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "Fats are the most fattening foods of all.",
+            example: "Fats are the most fattening foods of all.",
             translation: "脂肪是最能使人发胖的食物。"
         ),
         WordItem(
@@ -3452,7 +3452,7 @@ enum WordLibrary {
             acceptedEnglish: ["fruit"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "Try to eat plenty of fresh fruit.",
+            example: "Try to eat plenty of fresh fruit.",
             translation: "尽量多吃些新鲜水果。"
         ),
         WordItem(
@@ -3462,7 +3462,7 @@ enum WordLibrary {
             acceptedEnglish: ["latte"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "Waiter, we ordered a latte.",
+            example: "Waiter, we ordered a latte.",
             translation: "服务员，我们点了一杯拿铁 。"
         ),
         WordItem(
@@ -3472,7 +3472,7 @@ enum WordLibrary {
             acceptedEnglish: ["omelet"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "You have to put in more oil when making an omelet.",
+            example: "You have to put in more oil when making an omelet.",
             translation: "你做煎蛋卷时必须多放点油。"
         ),
         WordItem(
@@ -3482,7 +3482,7 @@ enum WordLibrary {
             acceptedEnglish: ["pizza"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "We went for a pizza together at lunch-time.",
+            example: "We went for a pizza together at lunch-time.",
             translation: "午餐时我们一起去吃了比萨。"
         ),
         WordItem(
@@ -3502,7 +3502,7 @@ enum WordLibrary {
             acceptedEnglish: ["refrigerator"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "He went to the refrigerator and took out a bottle of wine.",
+            example: "He went to the refrigerator and took out a bottle of wine.",
             translation: "他走到冰箱那儿取出一瓶红酒。"
         ),
         WordItem(
@@ -3512,7 +3512,7 @@ enum WordLibrary {
             acceptedEnglish: ["toast"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "I had a piece of toast for breakfast.",
+            example: "I had a piece of toast for breakfast.",
             translation: "我早餐吃了一片吐司。"
         ),
         WordItem(
@@ -3522,7 +3522,7 @@ enum WordLibrary {
             acceptedEnglish: ["blow out"],
             phonetic: "",
             partOfSpeech: "",
-            example: "The little girl made a wish and blew out the candles.",
+            example: "The little girl made a wish and blew out the candles.",
             translation: "小姑娘许了个愿，然后吹灭了蜡烛。"
         ),
         WordItem(
@@ -3532,7 +3532,7 @@ enum WordLibrary {
             acceptedEnglish: ["potato chips"],
             phonetic: "",
             partOfSpeech: "",
-            example: "We ate a lot of potato chips and drank a lot of coke.",
+            example: "We ate a lot of potato chips and drank a lot of coke.",
             translation: "我们吃了很多薯片，喝了很多可乐。"
         ),
         WordItem(
@@ -3552,7 +3552,7 @@ enum WordLibrary {
             acceptedEnglish: ["basically"],
             phonetic: "",
             partOfSpeech: "adv.",
-            example: "Basically, you’ve got two choices.",
+            example: "Basically, you’ve got two choices.",
             translation: "基本上，你有两个选择。"
         ),
         WordItem(
@@ -3582,7 +3582,7 @@ enum WordLibrary {
             acceptedEnglish: ["grated"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "Add the grated cheese to the sauce.",
+            example: "Add the grated cheese to the sauce.",
             translation: "在酱里加入奶酪碎。"
         ),
         WordItem(
@@ -3592,7 +3592,7 @@ enum WordLibrary {
             acceptedEnglish: ["pepper"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "Please pass me the salt and pepper.",
+            example: "Please pass me the salt and pepper.",
             translation: "请把盐和胡椒粉递给我。"
         ),
         WordItem(
@@ -3602,7 +3602,7 @@ enum WordLibrary {
             acceptedEnglish: ["pour"],
             phonetic: "",
             partOfSpeech: "v.",
-            example: "She asked me to pour her a cup of coffee.",
+            example: "She asked me to pour her a cup of coffee.",
             translation: "她叫我给她倒杯咖啡。"
         ),
         WordItem(
@@ -3622,7 +3622,7 @@ enum WordLibrary {
             acceptedEnglish: ["give sb. a hand"],
             phonetic: "",
             partOfSpeech: "",
-            example: "If you are in trouble, I will give you a hand.",
+            example: "If you are in trouble, I will give you a hand.",
             translation: "如果你有麻烦，我会帮你的。"
         ),
         WordItem(
@@ -3998,7 +3998,7 @@ enum WordLibrary {
             acceptedEnglish: ["bookstore"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "He walked on alone to the bookstore.",
+            example: "He walked on alone to the bookstore.",
             translation: "他独自走进了那家书店。"
         ),
         WordItem(
@@ -4008,7 +4008,7 @@ enum WordLibrary {
             acceptedEnglish: ["complicated"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "Mental illness is a complicated subject.",
+            example: "Mental illness is a complicated subject.",
             translation: "精神疾病是一个非常复杂的课题。"
         ),
         WordItem(
@@ -4038,7 +4038,7 @@ enum WordLibrary {
             acceptedEnglish: ["recorder"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "This tape recorder is very reliable.",
+            example: "This tape recorder is very reliable.",
             translation: "这台磁带录音机非常可靠。"
         ),
         WordItem(
@@ -4048,7 +4048,7 @@ enum WordLibrary {
             acceptedEnglish: ["straight"],
             phonetic: "",
             partOfSpeech: "adv.",
-            example: "He was sitting very straight in his chair.",
+            example: "He was sitting very straight in his chair.",
             translation: "他在椅子上坐得笔直。"
         ),
         WordItem(
@@ -4068,7 +4068,7 @@ enum WordLibrary {
             acceptedEnglish: ["unlock"],
             phonetic: "",
             partOfSpeech: "v.",
-            example: "Leaving your car unlocked is just inviting trouble!",
+            example: "Leaving your car unlocked is just inviting trouble!",
             translation: "不锁车就走，等于在找麻烦。"
         ),
         WordItem(
@@ -4078,7 +4078,7 @@ enum WordLibrary {
             acceptedEnglish: ["in front of"],
             phonetic: "",
             partOfSpeech: "",
-            example: "The bus stops right in front of our house.",
+            example: "The bus stops right in front of our house.",
             translation: "公交车正好在我家门前停下了。"
         ),
         WordItem(
@@ -4088,7 +4088,7 @@ enum WordLibrary {
             acceptedEnglish: ["next to"],
             phonetic: "",
             partOfSpeech: "",
-            example: "Peter sat next to Paul on the sofa.",
+            example: "Peter sat next to Paul on the sofa.",
             translation: "彼得挨着保罗坐在沙发上。"
         ),
         WordItem(
@@ -4098,7 +4098,7 @@ enum WordLibrary {
             acceptedEnglish: ["turn on"],
             phonetic: "",
             partOfSpeech: "",
-            example: "She turned on the radio.",
+            example: "She turned on the radio.",
             translation: "她打开了收音机。"
         ),
         WordItem(
@@ -4118,7 +4118,7 @@ enum WordLibrary {
             acceptedEnglish: ["lost"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "They looked everywhere for the lost child.",
+            example: "They looked everywhere for the lost child.",
             translation: "他们到处找丢失的孩子。"
         ),
         WordItem(
@@ -4128,7 +4128,7 @@ enum WordLibrary {
             acceptedEnglish: ["sense"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "I always had an odd sense of butterfly.",
+            example: "I always had an odd sense of butterfly.",
             translation: "对于蝴蝶，我过去常有种奇怪的感觉。"
         ),
         WordItem(
@@ -4138,7 +4138,7 @@ enum WordLibrary {
             acceptedEnglish: ["on the corner"],
             phonetic: "",
             partOfSpeech: "",
-            example: "There is a little shop on the corner that sells bread.",
+            example: "There is a little shop on the corner that sells bread.",
             translation: "拐角处有一家小店卖面包。"
         ),
         WordItem(
@@ -4148,7 +4148,7 @@ enum WordLibrary {
             acceptedEnglish: ["on the left / right"],
             phonetic: "",
             partOfSpeech: "",
-            example: "On the left you can see the palace.",
+            example: "On the left you can see the palace.",
             translation: "在左边，你可以看到王宫。"
         ),
         WordItem(
@@ -4158,7 +4158,7 @@ enum WordLibrary {
             acceptedEnglish: ["sense of direction"],
             phonetic: "",
             partOfSpeech: "",
-            example: "I have a good sense of direction.",
+            example: "I have a good sense of direction.",
             translation: "我方向感很强。"
         ),
         WordItem(
@@ -4178,7 +4178,7 @@ enum WordLibrary {
             acceptedEnglish: ["chance"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "I didn’t give him a chance to say a word.",
+            example: "I didn’t give him a chance to say a word.",
             translation: "我没给他机会说话。"
         ),
         WordItem(
@@ -4208,7 +4208,7 @@ enum WordLibrary {
             acceptedEnglish: ["especially"],
             phonetic: "",
             partOfSpeech: "adv.",
-            example: "I like to swim, especially in the sea.",
+            example: "I like to swim, especially in the sea.",
             translation: "我喜欢游泳，特别是在海里游。"
         ),
         WordItem(
@@ -4258,7 +4258,7 @@ enum WordLibrary {
             acceptedEnglish: ["human"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "After all, we are human.",
+            example: "After all, we are human.",
             translation: "毕竟我们都是凡人。"
         ),
         WordItem(
@@ -4268,7 +4268,7 @@ enum WordLibrary {
             acceptedEnglish: ["landmark"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "Are there any landmarks near your building？",
+            example: "Are there any landmarks near your building？",
             translation: "你的楼附近是否有地标建筑？"
         ),
         WordItem(
@@ -4288,7 +4288,7 @@ enum WordLibrary {
             acceptedEnglish: ["opposite"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "I sat opposite to him during the meal.",
+            example: "I sat opposite to him during the meal.",
             translation: "吃饭时，我一直坐在他对面。"
         ),
         WordItem(
@@ -4298,7 +4298,7 @@ enum WordLibrary {
             acceptedEnglish: ["recent"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "She has read a lot of books in recent years.",
+            example: "She has read a lot of books in recent years.",
             translation: "近几年她读了很多本书。"
         ),
         WordItem(
@@ -4371,7 +4371,7 @@ enum WordLibrary {
             acceptedEnglish: ["ache"],
             phonetic: "",
             partOfSpeech: "n.&v.",
-            example: "It was only a tummy ache.",
+            example: "It was only a tummy ache.",
             translation: "仅仅是肚子有点痛。"
         ),
         WordItem(
@@ -4381,7 +4381,7 @@ enum WordLibrary {
             acceptedEnglish: ["cough"],
             phonetic: "",
             partOfSpeech: "n.&v.",
-            example: "I recommend these pills for your cough.",
+            example: "I recommend these pills for your cough.",
             translation: "我推荐你用这些药治你的咳嗽。"
         ),
         WordItem(
@@ -4391,7 +4391,7 @@ enum WordLibrary {
             acceptedEnglish: ["dizzy"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "She felt a little dizzy.",
+            example: "She felt a little dizzy.",
             translation: "她感到有点头晕。"
         ),
         WordItem(
@@ -4401,7 +4401,7 @@ enum WordLibrary {
             acceptedEnglish: ["fahrenheit"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "The thermometer stood at 70 Fahrenheit.",
+            example: "The thermometer stood at 70 Fahrenheit.",
             translation: "温度计显示华氏70度。"
         ),
         WordItem(
@@ -4411,7 +4411,7 @@ enum WordLibrary {
             acceptedEnglish: ["fever"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "He went to see a doctor at the onset of a fever.",
+            example: "He went to see a doctor at the onset of a fever.",
             translation: "他开始发烧时便去看医生了。"
         ),
         WordItem(
@@ -4421,7 +4421,7 @@ enum WordLibrary {
             acceptedEnglish: ["infection"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "He suffered from a lung infection.",
+            example: "He suffered from a lung infection.",
             translation: "他的肺部感染了。"
         ),
         WordItem(
@@ -4431,7 +4431,7 @@ enum WordLibrary {
             acceptedEnglish: ["itchy"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "I can’t reach the itchy place on my back.",
+            example: "I can’t reach the itchy place on my back.",
             translation: "我挠不到背上痒的部位。"
         ),
         WordItem(
@@ -4441,7 +4441,7 @@ enum WordLibrary {
             acceptedEnglish: ["painkiller"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "The painkiller is over there.",
+            example: "The painkiller is over there.",
             translation: "止痛药在那里。"
         ),
         WordItem(
@@ -4461,7 +4461,7 @@ enum WordLibrary {
             acceptedEnglish: ["thermometer"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "If you are right, the temperature in the thermometer will start to rise.",
+            example: "If you are right, the temperature in the thermometer will start to rise.",
             translation: "如果你是正确的，这支温度计的温度将 会开始升高。"
         ),
         WordItem(
@@ -4471,7 +4471,7 @@ enum WordLibrary {
             acceptedEnglish: ["throat"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "She had got a bone stuck in her throat.",
+            example: "She had got a bone stuck in her throat.",
             translation: "她的喉咙里卡住了一根骨头．"
         ),
         WordItem(
@@ -4501,7 +4501,7 @@ enum WordLibrary {
             acceptedEnglish: ["couch"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "He was lying prone on the couch, fast asleep.",
+            example: "He was lying prone on the couch, fast asleep.",
             translation: "他趴在沙发上, 很快就睡着了。"
         ),
         WordItem(
@@ -4521,7 +4521,7 @@ enum WordLibrary {
             acceptedEnglish: ["knee"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "Cold weather sharpens the pain in my knee.",
+            example: "Cold weather sharpens the pain in my knee.",
             translation: "寒冷加剧了我膝盖的疼痛。"
         ),
         WordItem(
@@ -4531,7 +4531,7 @@ enum WordLibrary {
             acceptedEnglish: ["in good hands"],
             phonetic: "",
             partOfSpeech: "",
-            example: "The child is in good hands.",
+            example: "The child is in good hands.",
             translation: "这孩子有人妥善照管。"
         ),
         WordItem(
@@ -4541,7 +4541,7 @@ enum WordLibrary {
             acceptedEnglish: ["antibiotic"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "Antibiotic can be used against infection.",
+            example: "Antibiotic can be used against infection.",
             translation: "抗菌素可以用来防止感染。"
         ),
         WordItem(
@@ -4551,7 +4551,7 @@ enum WordLibrary {
             acceptedEnglish: ["basin"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "Use the basin over there, please.",
+            example: "Use the basin over there, please.",
             translation: "请用那边的盆吧。"
         ),
         WordItem(
@@ -4561,7 +4561,7 @@ enum WordLibrary {
             acceptedEnglish: ["blocked"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "Our car get blocked in and we can’t leave for ages.",
+            example: "Our car get blocked in and we can’t leave for ages.",
             translation: "我们的车被堵在里面，要等很久才能走。"
         ),
         WordItem(
@@ -4601,7 +4601,7 @@ enum WordLibrary {
             acceptedEnglish: ["combination"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "It’s a winning combination that no competitor has yet been able to challenge.",
+            example: "It’s a winning combination that no competitor has yet been able to challenge.",
             translation: "这是一个必胜的组合，所向无敌。"
         ),
         WordItem(
@@ -4611,7 +4611,7 @@ enum WordLibrary {
             acceptedEnglish: ["cure"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "Is there a certain cure for cancer yet?",
+            example: "Is there a certain cure for cancer yet?",
             translation: "癌症迄今存在有效的治疗方法吗?"
         ),
         WordItem(
@@ -4621,7 +4621,7 @@ enum WordLibrary {
             acceptedEnglish: ["garlic"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "This soup has a savor of garlic.",
+            example: "This soup has a savor of garlic.",
             translation: "这汤有大蒜味。"
         ),
         WordItem(
@@ -4631,7 +4631,7 @@ enum WordLibrary {
             acceptedEnglish: ["lemon"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "She drank a glass of lemon juice.",
+            example: "She drank a glass of lemon juice.",
             translation: "她喝了一杯柠檬汁。"
         ),
         WordItem(
@@ -4641,7 +4641,7 @@ enum WordLibrary {
             acceptedEnglish: ["pharmacy"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "He just was engaged in the pharmacy since he was 16 years old.",
+            example: "He just was engaged in the pharmacy since he was 16 years old.",
             translation: "他十六岁开始就在药店工作。"
         ),
         WordItem(
@@ -4651,7 +4651,7 @@ enum WordLibrary {
             acceptedEnglish: ["remedy"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "If I made a mistake, I will try to have a remedy.",
+            example: "If I made a mistake, I will try to have a remedy.",
             translation: "如果犯错的话我会补救的。"
         ),
         WordItem(
@@ -4661,7 +4661,7 @@ enum WordLibrary {
             acceptedEnglish: ["soothe"],
             phonetic: "",
             partOfSpeech: "v.",
-            example: "She tried to soothe her nerves.",
+            example: "She tried to soothe her nerves.",
             translation: "她努力抚慰她的紧张感。"
         ),
         WordItem(
@@ -4671,7 +4671,7 @@ enum WordLibrary {
             acceptedEnglish: ["soothing"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "It is likely to have a soothing effect on him.",
+            example: "It is likely to have a soothing effect on him.",
             translation: "这样很可能对他产生一种镇定的效用。"
         ),
         WordItem(
@@ -4681,7 +4681,7 @@ enum WordLibrary {
             acceptedEnglish: ["sore"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "I’ve got a sore throat.",
+            example: "I’ve got a sore throat.",
             translation: "我喉咙痛。"
         ),
         WordItem(
@@ -4701,7 +4701,7 @@ enum WordLibrary {
             acceptedEnglish: ["steam"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "Steam trains gave way to electric trains.",
+            example: "Steam trains gave way to electric trains.",
             translation: "蒸汽火车被电气火车取代了。"
         ),
         WordItem(
@@ -4721,7 +4721,7 @@ enum WordLibrary {
             acceptedEnglish: ["treat"],
             phonetic: "",
             partOfSpeech: "v.",
-            example: "We must treat everybody alike.",
+            example: "We must treat everybody alike.",
             translation: "我们要一视同仁。"
         ),
         WordItem(
@@ -4731,7 +4731,7 @@ enum WordLibrary {
             acceptedEnglish: ["a teaspoonful of"],
             phonetic: "",
             partOfSpeech: "",
-            example: "Put a teaspoonful of salt into the pan.",
+            example: "Put a teaspoonful of salt into the pan.",
             translation: "往锅里放一茶匙盐。"
         ),
         WordItem(
@@ -4741,7 +4741,7 @@ enum WordLibrary {
             acceptedEnglish: ["under the weather"],
             phonetic: "",
             partOfSpeech: "",
-            example: "Today I’m under the weather.",
+            example: "Today I’m under the weather.",
             translation: "今天我身体不大舒服。"
         ),
     ]
@@ -4784,7 +4784,7 @@ enum WordLibrary {
             acceptedEnglish: ["interview"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "The job interview is always a crucial part of the hiring process.",
+            example: "The job interview is always a crucial part of the hiring process.",
             translation: "工作面试一直是招聘过程中的一个重要环节。"
         ),
         WordItem(
@@ -4944,7 +4944,7 @@ enum WordLibrary {
             acceptedEnglish: ["advisor"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "He integrated his advisor’s suggestions into 	his plan.",
+            example: "He integrated his advisor’s suggestions into his plan.",
             translation: "他把顾问的若干建议纳入了计划。"
         ),
         WordItem(
@@ -4954,7 +4954,7 @@ enum WordLibrary {
             acceptedEnglish: ["ambitious"],
             phonetic: "",
             partOfSpeech: "adj.",
-            example: "The ambitious young man used his friends to further his career.",
+            example: "The ambitious young man used his friends to further his career.",
             translation: "这位野心勃勃的年轻人利用朋友来推动 他事业的发展。"
         ),
         WordItem(
@@ -5197,7 +5197,7 @@ enum WordLibrary {
             acceptedEnglish: ["president"],
             phonetic: "",
             partOfSpeech: "n.",
-            example: "The President misspoke on that.",
+            example: "The President misspoke on that.",
             translation: "在那一点上总统讲错了。"
         ),
         WordItem(
@@ -5237,7 +5237,7 @@ enum WordLibrary {
             acceptedEnglish: ["be interested in"],
             phonetic: "",
             partOfSpeech: "",
-            example: "I think you may be interested in our new 	product.",
+            example: "I think you may be interested in our new product.",
             translation: "我想你可能会对我们的新产品感兴趣 。"
         ),
         WordItem(
@@ -5247,8 +5247,8 @@ enum WordLibrary {
             acceptedEnglish: ["decide to do"],
             phonetic: "",
             partOfSpeech: "",
-            example: "When they decide to do something, they 	will not quit until they finish it.",
-            translation: "一旦他们决定做某件事，他们就会坚持下去直	到完成。"
+            example: "When they decide to do something, they will not quit until they finish it.",
+            translation: "一旦他们决定做某件事，他们就会坚持下去直到完成。"
         ),
         WordItem(
             english: "social studies",
@@ -5257,7 +5257,7 @@ enum WordLibrary {
             acceptedEnglish: ["social studies"],
             phonetic: "",
             partOfSpeech: "",
-            example: "Social studies is the study of how man 	lives in societies.",
+            example: "Social studies is the study of how man lives in societies.",
             translation: "社科课程是研究人们怎样在社会中生活的。"
         ),
         WordItem(
@@ -5542,7 +5542,7 @@ enum WordLibrary {
         ),
     ]
 
-    static let allUnits: [WordUnit] { books.flatMap(\.units) }
+    static var allUnits: [WordUnit] { books.flatMap(\.units) }
 
     static func book(id: String) -> WordBook? { books.first { $0.id == id } }
 
