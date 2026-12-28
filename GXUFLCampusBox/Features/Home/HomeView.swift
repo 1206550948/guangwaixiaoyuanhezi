@@ -89,7 +89,7 @@ struct HomeView: View {
                 .tracking(-0.5)
                 .lineLimit(1)
                 .minimumScaleFactor(0.72)
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
 
             Text("把今天的节奏，放轻一点。")
                 .font(.system(size: 13.5, weight: .medium))
@@ -122,7 +122,7 @@ struct HomeView: View {
                 Text(course.name)
                     .font(.system(size: 29, weight: .bold, design: .rounded))
                     .tracking(-0.4)
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                     .lineLimit(2)
                     .minimumScaleFactor(0.78)
                     .multilineTextAlignment(.leading)
@@ -153,7 +153,7 @@ struct HomeView: View {
                         Text(model.timeRange(for: course))
                             .font(.system(size: 14, weight: .bold, design: .rounded))
                             .monospacedDigit()
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.appInk)
                         Text("第 \(course.startSection)–\(course.endSection) 节")
                             .font(.system(size: 10.5, weight: .semibold))
                             .foregroundStyle(.secondary)
@@ -192,7 +192,7 @@ struct HomeView: View {
 
                 Text("把课表接进来")
                     .font(.system(size: 27, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
 
                 Text("登录教务后，首页会自动显示正在上的课、下一节课和考试安排。")
                     .font(.system(size: 13, weight: .medium))
@@ -225,7 +225,7 @@ struct HomeView: View {
                     .foregroundStyle(model.palette.primary)
                 Text("接下来几天没有课")
                     .font(.system(size: 25, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Text("可以翻翻课表，看看后面的安排；也可以给自己留一段空白。")
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(.secondary)
@@ -270,11 +270,11 @@ struct HomeView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(model.weather.map { "\($0.temperature)°" } ?? "--°")
                             .font(.system(size: 38, weight: .bold, design: .rounded))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.appInk)
                             .contentTransition(.numericText())
                         Text(model.weather?.label ?? (model.weatherLoading ? "获取中…" : "天气未更新"))
                             .font(.system(size: 12.5, weight: .semibold, design: .rounded))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.appInk)
                     }
                     Spacer(minLength: 4)
                     Image(systemName: model.weather?.symbol ?? "sun.max.fill")
@@ -320,7 +320,7 @@ struct HomeView: View {
                     .lineLimit(2)
                     .minimumScaleFactor(0.82)
                     .multilineTextAlignment(.leading)
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
 
                 Spacer(minLength: 4)
 
@@ -373,7 +373,7 @@ struct HomeView: View {
 
                 Text("今天留一点空白")
                     .font(.system(size: 18, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
 
                 Text("把想做的事记下来，首页会替你记住。")
                     .font(.system(size: 11, weight: .medium))
@@ -408,7 +408,7 @@ struct HomeView: View {
             HStack {
                 Text("接下来")
                     .font(.system(size: 18, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Spacer()
                 Button("全部提醒") {
                     Haptics.selection()
@@ -432,7 +432,7 @@ struct HomeView: View {
                                 .foregroundStyle(model.palette.primary)
                             Text(DateSupport.day(date))
                                 .font(.system(size: 24, weight: .bold, design: .rounded))
-                                .foregroundStyle(.primary)
+                                .foregroundStyle(.appInk)
                             Text(DateSupport.weekdayShort(date))
                                 .font(.system(size: 9, weight: .semibold))
                                 .foregroundStyle(.secondary)
@@ -446,7 +446,7 @@ struct HomeView: View {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(exam.name)
                                 .font(.system(size: 16, weight: .bold, design: .rounded))
-                                .foregroundStyle(.primary)
+                                .foregroundStyle(.appInk)
                                 .lineLimit(1)
                                 .multilineTextAlignment(.leading)
                             Text("\(exam.startTime.isEmpty ? "时间待定" : exam.startTime) · \(exam.room.isEmpty ? "考场待定" : exam.room)")
@@ -480,7 +480,7 @@ struct HomeView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("近期没有考试")
                             .font(.system(size: 14, weight: .semibold, design: .rounded))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.appInk)
                         Text(model.isAuthenticated ? "有新的考试安排时会出现在这里。" : "同步课表后，这里会显示下一场考试。")
                             .font(.system(size: 11, weight: .medium))
                             .foregroundStyle(.secondary)
@@ -501,7 +501,7 @@ struct HomeView: View {
             HStack(spacing: 8) {
                 Text("校园通知")
                     .font(.system(size: 18, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Text("调课重点")
                     .font(.system(size: 9.5, weight: .bold, design: .rounded))
                     .foregroundStyle(Color(hex: "#E5533D"))
@@ -540,7 +540,7 @@ struct HomeView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(model.noticesLoading ? "正在读取学校通知…" : "暂时没有读到学校通知")
                             .font(.system(size: 13.5, weight: .semibold, design: .rounded))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.appInk)
                         Text(model.noticesError ?? "来源：广西外国语学院教育教学事务部")
                             .font(.system(size: 11, weight: .medium))
                             .foregroundStyle(.secondary)
@@ -594,7 +594,7 @@ struct HomeView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(notice.title)
                     .font(.system(size: 14, weight: notice.isAdjustment ? .bold : .semibold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                     .multilineTextAlignment(.leading)
                     .lineLimit(2)
                     .fixedSize(horizontal: false, vertical: true)

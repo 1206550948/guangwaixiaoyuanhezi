@@ -20,6 +20,21 @@ enum Haptics {
         generator.impactOccurred(intensity: 0.6)
     }
 
+    static func medium() {
+        guard isEnabled, Thread.isMainThread else { return }
+        let generator = UIImpactFeedbackGenerator(style: .medium)
+        generator.prepare()
+        generator.impactOccurred(intensity: 0.7)
+    }
+
+    /// 偏「硬」的短促敲击感，用于长按进入拖动模式这类明确的模式切换。
+    static func rigid(intensity: CGFloat = 0.8) {
+        guard isEnabled, Thread.isMainThread else { return }
+        let generator = UIImpactFeedbackGenerator(style: .rigid)
+        generator.prepare()
+        generator.impactOccurred(intensity: intensity)
+    }
+
     static func selection() {
         guard isEnabled, Thread.isMainThread else { return }
         UISelectionFeedbackGenerator().selectionChanged()

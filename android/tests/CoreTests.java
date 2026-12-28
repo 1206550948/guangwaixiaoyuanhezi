@@ -450,6 +450,50 @@ public final class CoreTests {
             List<ElectricityClient.Meter> meters = client.fetchMeters(token);
             out.println("  meters=" + meters.size() + " in " + (System.currentTimeMillis() - started) + "ms");
             check(meters.size() > 100, "meter tree flattened");
+
+            // 层级选择：电表树保留 校区 → 楼栋 → 房间 → 电表，并支持当前层关键词筛选（含下级命中）
+            List<ElectricityClient.Node> tree = client.fetchTree(token);
+            out.println("  tree roots=" + tree.size());
+            for (int i = 0; i < tree.size(); i++) {
+                ElectricityClient.Node root = tree.get(i);
+                out.println("    root: " + root.name + " children=" + root.children.size() + " path=" + root.path + " meter=" + root.isMeter);
+                check(!root.isMeter && !root.children.isEmpty(), "root is a branch: " + root.name);
+            }
+            check(tree.size() == 4, "four campuses at root");
+            List<ElectricityClient.Node> hitCampus = ElectricityClient.filter(tree, "328");
+            out.println("  filter '328' at root -> " + hitCampus.size() + " campuses");
+            check(!hitCampus.isEmpty(), "filter '328' keeps the campus that contains room 328");
+            List<ElectricityClient.Node> hitBuilding = ElectricityClient.filter(hitCampus.get(0).children, "328");
+            out.println("  filter '328' in " + hitCampus.get(0).name + " -> " + hitBuilding.size() + " buildings: " + hitBuilding.get(0).name);
+            check(!hitBuilding.isEmpty(), "filter '328' keeps the building");
+            // 一直下钻到叶子应能拿到 328 房间的电表
+            List<ElectricityClient.Node> level = hitBuilding;
+            ElectricityClient.Node leaf = null;
+            StringBuilder trail = new StringBuilder();
+            while (!level.isEmpty() && leaf == null) {
+                List<ElectricityClient.Node> filtered = ElectricityClient.filter(level, "328");
+                if (filtered.isEmpty()) filtered = level;
+                ElectricityClient.Node next = null;
+                for (int i = 0; i < filtered.size(); i++) {
+                    if (filtered.get(i).isMeter) { next = filtered.get(i); break; }
+                    if (next == null || filtered.get(i).children.size() < next.children.size()) next = filtered.get(i);
+                }
+                if (next == null) break;
+                trail.append(next.name).append(" > ");
+                if (next.isMeter) { leaf = next; break; }
+                level = next.children;
+            }
+            check(leaf != null, "drill down to a leaf meter");
+            if (leaf != null) {
+                ElectricityClient.Meter picked = ElectricityClient.toMeter(leaf);
+                out.println("  picked leaf: " + leaf.path + " | name=" + picked.name + " | id=" + picked.id);
+                check(!picked.id.isEmpty() && !picked.system.isEmpty(), "leaf converts to meter");
+                ElectricityClient.Balance leafBalance = client.fetchBalance(token, picked);
+                out.println("  leaf balance " + leafBalance.balance + " at " + leafBalance.time);
+                check(leafBalance.time.length() > 4, "balance for tree-picked meter");
+            }
+            // 全量摊平与树叶子数量一致
+            check(meters.size() == countLeaves(tree), "flatten matches tree leaves");
             for (int i = 0; i < Math.min(3, meters.size()); i++) {
                 ElectricityClient.Meter m = meters.get(i);
                 out.println("    sample: " + m.name + " | " + m.path + " | " + m.system + " | " + m.id);
@@ -477,6 +521,15 @@ public final class CoreTests {
         } catch (Exception ex) {
             check(false, "power live failed: " + ex);
         }
+    }
+
+    private static int countLeaves(List<ElectricityClient.Node> nodes) {
+        int total = 0;
+        for (ElectricityClient.Node node : nodes) {
+            if (node.isMeter) total++;
+            else total += countLeaves(node.children);
+        }
+        return total;
     }
 
     // MARK: - 教务登录

@@ -72,7 +72,7 @@ struct SettingsView: View {
                 VStack(alignment: .leading, spacing: 3) {
                     Text(model.displayName)
                         .font(.system(size: 20, weight: .bold, design: .rounded))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
 
                     if let profile = model.profile {
                         Text([profile.className, profile.major].filter { !$0.isEmpty }.joined(separator: " · "))
@@ -132,7 +132,7 @@ struct SettingsView: View {
             HStack {
                 Text("外观")
                     .font(.system(size: 18, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Spacer()
                 Text(model.palette.subtitle)
                     .font(.system(size: 11, weight: .medium))
@@ -140,7 +140,10 @@ struct SettingsView: View {
             }
 
             GlassCard(radius: 30, padding: 14) {
-                HStack(alignment: .top, spacing: 6) {
+                LazyVGrid(
+                    columns: Array(repeating: GridItem(.flexible(), spacing: 6), count: 4),
+                    spacing: 4
+                ) {
                     ForEach(AppPalette.allCases) { palette in
                         let isSelected = model.palette == palette
                         Button {
@@ -167,12 +170,19 @@ struct SettingsView: View {
                                             .foregroundStyle(.white)
                                             .frame(width: 20, height: 20)
                                             .background(Circle().fill(Color.black.opacity(0.24)))
+                                    } else if let symbol = palette.motifSymbol {
+                                        Image(systemName: symbol)
+                                            .font(.system(size: 12, weight: .bold))
+                                            .foregroundStyle(.white.opacity(0.92))
+                                            .shadow(color: Color.black.opacity(0.18), radius: 1, y: 1)
                                     }
                                 }
 
                                 Text(palette.name)
                                     .font(.system(size: 11, weight: .semibold, design: .rounded))
-                                    .foregroundStyle(.primary)
+                                    .foregroundStyle(.appInk)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.8)
                             }
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 10)
@@ -190,6 +200,7 @@ struct SettingsView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityAddTraits(isSelected ? .isSelected : [])
+                        .accessibilityLabel("\(palette.name)，\(palette.subtitle)")
                     }
                 }
             }
@@ -203,6 +214,109 @@ struct SettingsView: View {
                 tint: model.palette.primary,
                 title: { $0.title }
             )
+
+            fontToneCard
+            transparencyCard
+        }
+    }
+
+    // MARK: - 字体颜色与界面透明度
+
+    private var fontToneCard: some View {
+        GlassCard(radius: 30, padding: 14) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack {
+                    Text("字体颜色")
+                        .font(.system(size: 14.5, weight: .bold, design: .rounded))
+                        .foregroundStyle(.appInk)
+                    Spacer()
+                    Text(model.textTone.name)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(.secondary)
+                }
+
+                HStack(spacing: 4) {
+                    ForEach(TextTone.allCases) { tone in
+                        let selected = model.textTone == tone
+                        Button {
+                            Haptics.selection()
+                            withAnimation(.spring(response: 0.32, dampingFraction: 0.84)) {
+                                model.setTextTone(tone)
+                            }
+                        } label: {
+                            VStack(spacing: 5) {
+                                ZStack {
+                                    Circle()
+                                        .fill(tone.swatch(palette: model.palette))
+                                        .frame(width: 32, height: 32)
+                                    Text("文")
+                                        .font(.system(size: 12, weight: .bold, design: .rounded))
+                                        .foregroundStyle(Color.white)
+                                    if selected {
+                                        Circle()
+                                            .strokeBorder(model.palette.primary, lineWidth: 2.4)
+                                            .frame(width: 38, height: 38)
+                                    }
+                                }
+                                .frame(width: 38, height: 38)
+
+                                Text(tone.name)
+                                    .font(.system(size: 10.5, weight: selected ? .bold : .semibold, design: .rounded))
+                                    .foregroundStyle(selected ? model.palette.primary : Color.secondary)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.75)
+                            }
+                            .frame(maxWidth: .infinity)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("字体颜色：\(tone.name)")
+                        .accessibilityAddTraits(selected ? .isSelected : [])
+                    }
+                }
+            }
+        }
+    }
+
+    private var transparencyCard: some View {
+        GlassCard(radius: 30, padding: 16) {
+            VStack(alignment: .leading, spacing: 10) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text("界面透明度")
+                        .font(.system(size: 14.5, weight: .bold, design: .rounded))
+                        .foregroundStyle(.appInk)
+                    Spacer()
+                    Text("\(Int((model.surfaceTransparency * 100).rounded()))%")
+                        .font(.system(size: 14, weight: .bold, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(model.palette.primary)
+                }
+
+                Slider(
+                    value: Binding(
+                        get: { model.surfaceTransparency },
+                        set: { model.setSurfaceTransparency($0) }
+                    ),
+                    in: 0.3...1
+                )
+                .tint(model.palette.primary)
+                .accessibilityLabel("界面透明度")
+                .accessibilityValue("\(Int((model.surfaceTransparency * 100).rounded()))%")
+
+                HStack {
+                    Text("更实")
+                    Spacer()
+                    Text("更通透")
+                }
+                .font(.system(size: 10.5, weight: .semibold))
+                .foregroundStyle(.tertiary)
+
+                Text("100% 保持现在的纯液态玻璃效果；调低后卡片更实、背景光斑与点缀图案变淡，文字更清楚。标签栏与弹层卡片会一起变化。")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(.secondary)
+                    .lineSpacing(2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
         }
     }
 
@@ -295,7 +409,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text("简报时间")
                     .font(.system(size: 14, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Text("按未来 7 天预报和当前周课表提前排好本机通知")
                     .font(.system(size: 10.5, weight: .medium))
                     .foregroundStyle(.secondary)
@@ -353,7 +467,7 @@ struct SettingsView: View {
             VStack(alignment: .leading, spacing: 2) {
                 Text(title)
                     .font(.system(size: 14, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Text(subtitle)
                     .font(.system(size: 10.5, weight: .medium))
                     .foregroundStyle(.secondary)
@@ -395,7 +509,7 @@ struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text(model.isAuthenticated ? "已连接教务系统" : "尚未登录教务")
                                 .font(.system(size: 14.5, weight: .bold, design: .rounded))
-                                .foregroundStyle(.primary)
+                                .foregroundStyle(.appInk)
                             Text(model.selectedTerm.label)
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(.secondary)
@@ -417,7 +531,7 @@ struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("当前学期")
                                 .font(.system(size: 13.5, weight: .semibold, design: .rounded))
-                                .foregroundStyle(.primary)
+                                .foregroundStyle(.appInk)
                             Text("切换秋季 / 春季学期，课表、考试与成绩同步切换")
                                 .font(.system(size: 10.5, weight: .medium))
                                 .foregroundStyle(.secondary)
@@ -438,7 +552,7 @@ struct SettingsView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("第 1 周周一")
                                 .font(.system(size: 13.5, weight: .semibold, design: .rounded))
-                                .foregroundStyle(.primary)
+                                .foregroundStyle(.appInk)
                             Text("用于计算当前周次和今日空档")
                                 .font(.system(size: 10.5, weight: .medium))
                                 .foregroundStyle(.secondary)
@@ -520,7 +634,7 @@ struct SettingsView: View {
                 HStack {
                     Text("广外校园盒子")
                         .font(.system(size: 14.5, weight: .bold, design: .rounded))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
                     Spacer()
                     Text(appVersion)
                         .font(.system(size: 11, weight: .bold, design: .rounded))
@@ -543,12 +657,12 @@ struct SettingsView: View {
     private func sectionTitle(_ text: String) -> some View {
         Text(text)
             .font(.system(size: 18, weight: .bold, design: .rounded))
-            .foregroundStyle(.primary)
+            .foregroundStyle(.appInk)
     }
 
     private var appVersion: String {
         let value = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
-        return (value?.isEmpty == false) ? value! : "2.0.0"
+        return (value?.isEmpty == false) ? value! : "2.1.0"
     }
 
     private func maskStudentID(_ value: String) -> String {

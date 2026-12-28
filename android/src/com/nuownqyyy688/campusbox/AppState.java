@@ -92,6 +92,7 @@ public final class AppState {
     private String sessionPassword = "";
     private String ipayToken = "";
     private long ipayTokenAt;
+    private List<ElectricityClient.Node> ipayTree = new ArrayList<ElectricityClient.Node>();
     private List<ElectricityClient.Meter> ipayMeters = new ArrayList<ElectricityClient.Meter>();
     private long ipayMetersAt;
 
@@ -101,6 +102,12 @@ public final class AppState {
     public int morningBriefMinutes = 420;
     public boolean firstClassReminderEnabled;
     public String paletteId = "aurora";
+    /** 字体颜色：默认 / 墨黑 / 深灰 / 藏蓝 / 咖啡 / 梅紫 / 主题色。 */
+    public String textToneId = "standard";
+    /** 界面透明度：1 = 最通透，0.3 = 最实。 */
+    public float transparency = 1f;
+    /** 应用内触感反馈（点击 / 切换 / 确认时轻震），默认开启。 */
+    public boolean hapticsEnabled = true;
     public String wordBookId = "base1";
     public String wordUnitId = "base1-unit-1";
     public String wordDayKey = "";
@@ -131,6 +138,14 @@ public final class AppState {
     private void load() {
         paletteId = prefs.getString("native.palette", "aurora");
         Theme.current = Theme.byId(paletteId);
+        textToneId = prefs.getString("native.textTone", "standard");
+        Theme.currentTone = Theme.toneById(textToneId);
+        Theme.applyTextTone();
+        transparency = Math.max(0.3f, Math.min(1f, prefs.getFloat("native.transparency", 1f)));
+        Theme.transparency = transparency;
+        Theme.applySurface();
+        hapticsEnabled = prefs.getBoolean("native.haptics", true);
+        Haptics.enabled = hapticsEnabled;
         notificationsEnabled = prefs.getBoolean("native.notifications", false);
         morningBriefEnabled = prefs.getBoolean("native.morningBrief", false);
         morningBriefMinutes = prefs.getInt("native.morningBriefMinutes", 420);
@@ -470,6 +485,7 @@ public final class AppState {
                     sessionPassword = password == null ? "" : password;
                     ipayToken = "";
                     ipayTokenAt = 0;
+                    ipayTree = new ArrayList<ElectricityClient.Node>();
                     ipayMeters = new ArrayList<ElectricityClient.Meter>();
                     ipayMetersAt = 0;
                     cookies = client.exportCookies();
@@ -634,7 +650,33 @@ public final class AppState {
         Theme.Palette palette = Theme.byId(id);
         paletteId = palette.id;
         Theme.current = palette;
+        Theme.applyTextTone();
         prefs.edit().putString("native.palette", paletteId).apply();
+        notifyChanged();
+    }
+
+    public void setTextTone(String id) {
+        Theme.TextTone tone = Theme.toneById(id);
+        textToneId = tone.id;
+        Theme.currentTone = tone;
+        Theme.applyTextTone();
+        prefs.edit().putString("native.textTone", textToneId).apply();
+        notifyChanged();
+    }
+
+    public void setTransparency(float value) {
+        transparency = Math.max(0.3f, Math.min(1f, value));
+        Theme.transparency = transparency;
+        Theme.applySurface();
+        prefs.edit().putFloat("native.transparency", transparency).apply();
+        notifyChanged();
+    }
+
+    public void setHapticsEnabled(boolean value) {
+        hapticsEnabled = value;
+        Haptics.enabled = value;
+        prefs.edit().putBoolean("native.haptics", value).apply();
+        if (value) Haptics.tick(context);
         notifyChanged();
     }
 
@@ -796,6 +838,7 @@ public final class AppState {
         sessionPassword = "";
         ipayToken = "";
         ipayTokenAt = 0;
+        ipayTree = new ArrayList<ElectricityClient.Node>();
         ipayMeters = new ArrayList<ElectricityClient.Meter>();
         ipayMetersAt = 0;
         electricityMatches.clear();
@@ -807,6 +850,49 @@ public final class AppState {
     /** 电费查询用的是学校统一认证的学号与密码；退出登录或登录过期后需要重新登录。 */
     public boolean electricityNeedsLogin() {
         return sessionUsername.isEmpty() || sessionPassword.isEmpty();
+    }
+
+    /** 「选择电表」加载电表树的回调（主线程）。 */
+    public interface ElectricityTreeCallback {
+        void onTree(List<ElectricityClient.Node> tree, String message);
+    }
+
+    /** 「选择电表」逐级选择用：加载完整的电表树（10 分钟内复用缓存），回调在主线程执行。 */
+    public void loadElectricityTree(final ElectricityTreeCallback callback) {
+        if (callback == null) return;
+        if (electricityNeedsLogin()) {
+            callback.onTree(null, "请先登录教务账号，再查询电费");
+            return;
+        }
+        io.execute(new Runnable() {
+            @Override
+            public void run() {
+                try {
+                    final List<ElectricityClient.Node> nodes = ensureIpayTree(false);
+                    main.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            callback.onTree(nodes, "");
+                        }
+                    });
+                } catch (ApiException ex) {
+                    final String message = electricityMessage(ex);
+                    main.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            callback.onTree(null, message);
+                        }
+                    });
+                } catch (Exception ex) {
+                    main.post(new Runnable() {
+                        @Override
+                        public void run() {
+                            callback.onTree(null, "电费查询失败，请稍后重试");
+                        }
+                    });
+                }
+            }
+        });
     }
 
     public void queryElectricity(final String keyword) {
@@ -913,25 +999,36 @@ public final class AppState {
         }
     }
 
-    /** 电表树约 7400 个房间，拉一次缓存 10 分钟。 */
+    /** 电表树约 7400 个房间，拉一次缓存 10 分钟；摊平后的列表与树共用同一份缓存。 */
+    private List<ElectricityClient.Node> ensureIpayTree(boolean force) throws ApiException {
+        if (!force && !ipayTree.isEmpty() && System.currentTimeMillis() - ipayMetersAt < 10 * 60 * 1000L) {
+            return ipayTree;
+        }
+        ensureIpayToken(false);
+        try {
+            setIpayTree(new ElectricityClient().fetchTree(ipayToken));
+            return ipayTree;
+        } catch (ApiException ex) {
+            if (ex.needsLogin()) {
+                ensureIpayToken(true);
+                setIpayTree(new ElectricityClient().fetchTree(ipayToken));
+                return ipayTree;
+            }
+            throw ex;
+        }
+    }
+
+    private void setIpayTree(List<ElectricityClient.Node> tree) {
+        ipayTree = tree;
+        ipayMeters = ElectricityClient.flatten(tree);
+        ipayMetersAt = System.currentTimeMillis();
+    }
+
     private List<ElectricityClient.Meter> ensureIpayMeters(boolean force) throws ApiException {
         if (!force && !ipayMeters.isEmpty() && System.currentTimeMillis() - ipayMetersAt < 10 * 60 * 1000L) {
             return ipayMeters;
         }
-        ensureIpayToken(false);
-        try {
-            ipayMeters = new ElectricityClient().fetchMeters(ipayToken);
-            ipayMetersAt = System.currentTimeMillis();
-            return ipayMeters;
-        } catch (ApiException ex) {
-            if (ex.needsLogin()) {
-                ensureIpayToken(true);
-                ipayMeters = new ElectricityClient().fetchMeters(ipayToken);
-                ipayMetersAt = System.currentTimeMillis();
-                return ipayMeters;
-            }
-            throw ex;
-        }
+        return ElectricityClient.flatten(ensureIpayTree(force));
     }
 
     private ElectricityClient.Balance fetchElectricityBalance(ElectricityClient.Meter meter) throws ApiException {

@@ -208,7 +208,10 @@ public final class MainActivity extends Activity implements AppState.Listener {
             tab.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    if (currentTab != index) switchTab(index, index > currentTab ? 1 : -1);
+                    if (currentTab != index) {
+                        Haptics.tick(v.getContext());
+                        switchTab(index, index > currentTab ? 1 : -1);
+                    }
                 }
             });
             tabViews[i] = tab;
@@ -223,6 +226,7 @@ public final class MainActivity extends Activity implements AppState.Listener {
 
     private void styleTabs() {
         Theme.Palette palette = Theme.current;
+        if (tabBar != null) tabBar.setBackground(Ui.pill(this, Theme.tabBarFill()));
         for (int i = 0; i < tabViews.length; i++) {
             TextView tab = tabViews[i];
             boolean selected = i == currentTab;
@@ -276,6 +280,7 @@ public final class MainActivity extends Activity implements AppState.Listener {
 
     public void goTab(int index) {
         if (index < 0 || index >= TAB_LABELS.length) return;
+        if (index != currentTab) Haptics.tick(this);
         switchTab(index, index > currentTab ? 1 : -1);
     }
 

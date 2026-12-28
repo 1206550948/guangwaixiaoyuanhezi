@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import SwiftUI
 import UserNotifications
 
 enum AppSheet: Identifiable {
@@ -9,6 +10,7 @@ enum AppSheet: Identifiable {
     case weather
     case map
     case hotWater
+    case electricityPicker
     case memo(Memo)
 
     var id: String {
@@ -19,6 +21,7 @@ enum AppSheet: Identifiable {
         case .weather: return "weather"
         case .map: return "map"
         case .hotWater: return "hotWater"
+        case .electricityPicker: return "electricityPicker"
         case .memo(let memo): return "memo-\(memo.id.uuidString)"
         }
     }
@@ -31,6 +34,10 @@ final class AppModel {
     var sheet: AppSheet?
     var palette: AppPalette = .aurora
     var appearance: AppearanceMode = .system
+    /// 字体颜色（默认 / 墨黑 / 深灰 / 藏蓝 / 咖啡 / 莓紫 / 主题色）。
+    var textTone: TextTone = .standard
+    /// 界面透明度：1 = 最通透（默认液态玻璃），0.3 = 最实。
+    var surfaceTransparency: Double = 1
     var hapticsEnabled = true
     var notificationsEnabled = true
     var morningBriefEnabled = true
@@ -71,11 +78,14 @@ final class AppModel {
     var electricityBalance: ElectricityBalance?
     var electricityLoading = false
     var electricityError: String?
+    /// 电表树（校区 → 楼栋 / 园区 → 房间 → 电表），「选择电表」逐级点选用；只保存在内存。
+    var electricityTree: [ElectricityNode] = []
+    var electricityTreeLoading = false
+    var electricityTreeError: String?
     @ObservationIgnored private var sessionUsername: String?
     @ObservationIgnored private var sessionPassword: String?
     @ObservationIgnored private var ipayToken: String?
-    @ObservationIgnored private var ipayMeters: [ElectricityMeter] = []
-    @ObservationIgnored private var ipayMetersAt: Date?
+    @ObservationIgnored private var ipayTreeAt: Date?
 
     @ObservationIgnored private let defaults = UserDefaults.standard
     @ObservationIgnored private let service = CampusService()
@@ -86,6 +96,8 @@ final class AppModel {
     enum Keys {
         static let palette = "native.palette.v1"
         static let appearance = "native.appearance.v1"
+        static let textTone = "native.textTone.v1"
+        static let transparency = "native.transparency.v1"
         static let haptics = "native.haptics.v1"
         static let notifications = "native.notifications.v1"
         static let morningBrief = "native.morningBrief.v1"
@@ -116,6 +128,12 @@ final class AppModel {
         }
         if let raw = defaults.string(forKey: Keys.appearance), let value = AppearanceMode(rawValue: raw) {
             appearance = value
+        }
+        if let raw = defaults.string(forKey: Keys.textTone), let value = TextTone(rawValue: raw) {
+            textTone = value
+        }
+        if defaults.object(forKey: Keys.transparency) != nil {
+            surfaceTransparency = min(1, max(0.3, defaults.double(forKey: Keys.transparency)))
         }
         if defaults.object(forKey: Keys.haptics) != nil {
             hapticsEnabled = defaults.bool(forKey: Keys.haptics)
@@ -518,8 +536,9 @@ final class AppModel {
         sessionUsername = username.trimmingCharacters(in: .whitespacesAndNewlines)
         sessionPassword = password
         ipayToken = nil
-        ipayMeters = []
-        ipayMetersAt = nil
+        ipayTreeAt = nil
+        electricityTree = []
+        electricityTreeError = nil
         isAuthenticated = true
         defaults.set(true, forKey: Keys.isAuthenticated)
         syncError = nil
@@ -678,6 +697,21 @@ final class AppModel {
         defaults.set(value.rawValue, forKey: Keys.appearance)
     }
 
+    func setTextTone(_ value: TextTone) {
+        textTone = value
+        defaults.set(value.rawValue, forKey: Keys.textTone)
+    }
+
+    func setSurfaceTransparency(_ value: Double) {
+        surfaceTransparency = min(1, max(0.3, value))
+        defaults.set(surfaceTransparency, forKey: Keys.transparency)
+    }
+
+    /// 当前正文字色：RootView 把它写进环境，所有 `.foregroundStyle(.appInk)` 随之变化。
+    func inkColor(isDark: Bool) -> Color {
+        textTone.color(palette: palette, isDark: isDark)
+    }
+
     func setHapticsEnabled(_ value: Bool) {
         hapticsEnabled = value
         defaults.set(value, forKey: Keys.haptics)
@@ -814,8 +848,10 @@ final class AppModel {
         sessionUsername = nil
         sessionPassword = nil
         ipayToken = nil
-        ipayMeters = []
-        ipayMetersAt = nil
+        ipayTreeAt = nil
+        electricityTree = []
+        electricityTreeLoading = false
+        electricityTreeError = nil
         electricityMatches = []
         electricityBalance = nil
         electricityError = nil
@@ -925,23 +961,57 @@ final class AppModel {
         }
     }
 
-    /// 电表树约 7400 个房间，拉一次缓存 10 分钟。
+    /// 电表树约 7400 个房间，拉一次缓存 10 分钟；按房间号搜索与「选择电表」共用这一份缓存。
     private func electricityMeters(force: Bool = false) async throws -> [ElectricityMeter] {
-        if !force, !ipayMeters.isEmpty, let fetched = ipayMetersAt, Date().timeIntervalSince(fetched) < 600 {
-            return ipayMeters
+        let tree = try await electricityTreeData(force: force)
+        let meters = ElectricityService.flatten(tree)
+        guard !meters.isEmpty else {
+            throw ElectricityError.badResponse("电费系统没有返回电表数据")
+        }
+        return meters
+    }
+
+    private func electricityTreeData(force: Bool = false) async throws -> [ElectricityNode] {
+        if !force, !electricityTree.isEmpty, let fetched = ipayTreeAt, Date().timeIntervalSince(fetched) < 600 {
+            return electricityTree
         }
         let token = try await ensureIPayToken()
         do {
-            let meters = try await ElectricityService.fetchMeters(token: token)
-            ipayMeters = meters
-            ipayMetersAt = Date()
-            return meters
+            let tree = try await ElectricityService.fetchTree(token: token)
+            electricityTree = tree
+            ipayTreeAt = Date()
+            return tree
         } catch let error as ElectricityError where error.needsLogin {
             let fresh = try await ensureIPayToken(force: true)
-            let meters = try await ElectricityService.fetchMeters(token: fresh)
-            ipayMeters = meters
-            ipayMetersAt = Date()
-            return meters
+            let tree = try await ElectricityService.fetchTree(token: fresh)
+            electricityTree = tree
+            ipayTreeAt = Date()
+            return tree
+        }
+    }
+
+    /// 「选择电表」弹窗打开时调用：加载电表树（10 分钟内复用缓存）。
+    func loadElectricityTree(force: Bool = false) async {
+        guard !electricityNeedsLogin else {
+            electricityTreeError = "请先登录教务账号，再查询电费"
+            return
+        }
+        if electricityTreeLoading { return }
+        if !force, !electricityTree.isEmpty, let fetched = ipayTreeAt, Date().timeIntervalSince(fetched) < 600 {
+            electricityTreeError = nil
+            return
+        }
+        electricityTreeLoading = true
+        electricityTreeError = nil
+        defer { electricityTreeLoading = false }
+        do {
+            _ = try await electricityTreeData(force: force)
+        } catch is CancellationError {
+            return
+        } catch let error as ElectricityError {
+            electricityTreeError = error.errorDescription
+        } catch {
+            electricityTreeError = "电表列表加载失败，请稍后重试"
         }
     }
 

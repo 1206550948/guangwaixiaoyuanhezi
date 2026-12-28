@@ -63,7 +63,7 @@ struct WordGameCard: View {
             HStack(spacing: 8) {
                 Label("单词练习", systemImage: "character.book.closed.fill")
                     .font(.system(size: 16, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Spacer(minLength: 6)
                 let stats = model.todayWordStats
                 InfoChip(
@@ -96,7 +96,7 @@ struct WordGameCard: View {
 
                     Text(mode == .enToZh ? word.english : word.chinese)
                         .font(.system(size: 32, weight: .bold, design: .rounded))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
                         .lineLimit(2)
                         .minimumScaleFactor(0.72)
                         .fixedSize(horizontal: false, vertical: true)
@@ -159,7 +159,7 @@ struct WordGameCard: View {
                         VStack(alignment: .leading, spacing: 3) {
                             Text(feedback.correct ? "答对了" : "正确答案：\(feedback.expected)")
                                 .font(.system(size: 13, weight: .bold, design: .rounded))
-                                .foregroundStyle(.primary)
+                                .foregroundStyle(.appInk)
                             Text(word.example)
                                 .font(.system(size: 12, weight: .medium))
                                 .foregroundStyle(.secondary)
@@ -238,7 +238,7 @@ struct WordGameCard: View {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(model.selectedWordBook.title)
                             .font(.system(size: 13, weight: .bold, design: .rounded))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.appInk)
                         Text(model.selectedWordBook.subtitle)
                             .font(.system(size: 10, weight: .medium))
                             .foregroundStyle(.secondary)

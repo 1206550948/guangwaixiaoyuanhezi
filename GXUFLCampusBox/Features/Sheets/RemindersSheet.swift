@@ -59,7 +59,7 @@ struct RemindersSheet: View {
                 }
                 Text(item.title)
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
                 Text(item.subtitle)

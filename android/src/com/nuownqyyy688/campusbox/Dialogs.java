@@ -5,8 +5,10 @@ import android.app.AlertDialog;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.graphics.BitmapFactory;
+import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
+import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -18,6 +20,7 @@ import android.widget.ScrollView;
 import android.widget.TextView;
 
 import com.nuownqyyy688.campusbox.core.Dates;
+import com.nuownqyyy688.campusbox.core.ElectricityClient;
 import com.nuownqyyy688.campusbox.core.Models;
 
 import java.util.ArrayList;
@@ -25,7 +28,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-/** 统一管理各类弹窗：登录、课程详情、考试详情、通知摘要、成绩单。 */
+/** 统一管理各类弹窗：登录、课程详情、考试详情、通知摘要、成绩单、选择电表。 */
 public final class Dialogs {
     private Dialogs() {}
 
@@ -327,6 +330,245 @@ public final class Dialogs {
                     }
                 })
                 .show();
+    }
+
+    // MARK: - 选择电表（校区 → 楼栋 / 园区 → 房间 → 电表）
+
+    /** 电费「选择电表」：弹出与缴费中心同级的电表树，可逐级点选，也可在当前层按关键词筛选。 */
+    public static void showMeterPicker(final MainActivity host) {
+        new MeterPicker(host).show();
+    }
+
+    private static final class MeterPicker {
+        private final MainActivity host;
+        private final Context context;
+        private final AppState state;
+        private final List<ElectricityClient.Node> stack = new ArrayList<ElectricityClient.Node>();
+        private final List<ElectricityClient.Node> tree = new ArrayList<ElectricityClient.Node>();
+        private final LinearLayout list;
+        private final TextView pathView;
+        private final TextView back;
+        private final EditText filter;
+        private final TextView hint;
+        private AlertDialog dialog;
+        private boolean loading = true;
+        private String error = "";
+
+        MeterPicker(MainActivity host) {
+            this.host = host;
+            this.context = host;
+            this.state = host.state;
+
+            list = Ui.column(context);
+            Ui.paddingDp(list, 0, 2, 0, 8);
+
+            back = Ui.pillButton(context, "‹ 上一级", Theme.withAlpha(Theme.current.primary, 0.13f), Theme.current.primary, 12f,
+                    new View.OnClickListener() {
+                        @Override
+                        public void onClick(View v) {
+                            Haptics.tick(context);
+                            goUp();
+                        }
+                    });
+            back.setVisibility(View.GONE);
+
+            pathView = Ui.medium(context, "", 11.5f, Theme.TEXT_SECONDARY);
+            pathView.setSingleLine(true);
+            pathView.setEllipsize(TextUtils.TruncateAt.START);
+            pathView.setVisibility(View.GONE);
+
+            filter = new EditText(context);
+            filter.setHint("输入房间号或楼栋筛选，如 328");
+            filter.setInputType(InputType.TYPE_CLASS_TEXT);
+            Ui.input(filter, 12);
+            filter.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int start, int before, int count) {
+                }
+
+                @Override
+                public void afterTextChanged(Editable s) {
+                    render();
+                }
+            });
+
+            hint = Ui.medium(context, "", 12f, Theme.TEXT_SECONDARY);
+            hint.setLineSpacing(Ui.dp(context, 2), 1f);
+            hint.setVisibility(View.GONE);
+        }
+
+        void show() {
+            LinearLayout root = Ui.column(context);
+            Ui.paddingDp(root, 20, 8, 20, 2);
+
+            LinearLayout navRow = Ui.row(context);
+            navRow.setLayoutParams(Ui.matchWrap());
+            navRow.setGravity(Gravity.CENTER_VERTICAL);
+            navRow.addView(back);
+            LinearLayout.LayoutParams pathParams = Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            pathParams.leftMargin = Ui.dp(context, 8);
+            navRow.addView(pathView, pathParams);
+            root.addView(navRow);
+
+            LinearLayout.LayoutParams filterParams = Ui.matchWrap();
+            filterParams.topMargin = Ui.dp(context, 8);
+            root.addView(filter, filterParams);
+
+            LinearLayout.LayoutParams hintParams = Ui.matchWrap();
+            hintParams.topMargin = Ui.dp(context, 8);
+            hintParams.bottomMargin = Ui.dp(context, 4);
+            root.addView(hint, hintParams);
+
+            ScrollView scroll = new ScrollView(context);
+            scroll.addView(list, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+            int screenHeight = context.getResources().getDisplayMetrics().heightPixels;
+            int listHeight = Math.min(Ui.dp(context, 380), (int) (screenHeight * 0.48f));
+            LinearLayout.LayoutParams listParams = Ui.lp(ViewGroup.LayoutParams.MATCH_PARENT, listHeight);
+            listParams.topMargin = Ui.dp(context, 2);
+            root.addView(scroll, listParams);
+
+            dialog = new AlertDialog.Builder(context)
+                    .setTitle("请选择电表")
+                    .setView(root)
+                    .setNegativeButton("关闭", null)
+                    .create();
+            dialog.show();
+            load();
+        }
+
+        private void load() {
+            loading = true;
+            error = "";
+            render();
+            state.loadElectricityTree(new AppState.ElectricityTreeCallback() {
+                @Override
+                public void onTree(List<ElectricityClient.Node> nodes, String message) {
+                    loading = false;
+                    if (nodes == null || nodes.isEmpty()) {
+                        error = TextUtils.isEmpty(message) ? "暂时没有读到电表列表" : message;
+                    } else {
+                        tree.clear();
+                        tree.addAll(nodes);
+                    }
+                    render();
+                }
+            });
+        }
+
+        private void goUp() {
+            if (stack.isEmpty()) return;
+            stack.remove(stack.size() - 1);
+            if (!filter.getText().toString().isEmpty()) {
+                filter.setText(""); // 触发 afterTextChanged -> render()
+            } else {
+                render();
+            }
+        }
+
+        private void render() {
+            List<ElectricityClient.Node> level = stack.isEmpty() ? tree : stack.get(stack.size() - 1).children;
+            boolean rootLevel = stack.isEmpty();
+            back.setVisibility(rootLevel ? View.GONE : View.VISIBLE);
+            pathView.setVisibility(rootLevel ? View.GONE : View.VISIBLE);
+            if (!rootLevel) {
+                StringBuilder sb = new StringBuilder();
+                for (int i = 0; i < stack.size(); i++) {
+                    if (i > 0) sb.append(" / ");
+                    sb.append(stack.get(i).name);
+                }
+                pathView.setText(sb.toString());
+            }
+
+            list.removeAllViews();
+            if (loading) {
+                hint.setText("正在加载校区与楼栋…");
+                hint.setVisibility(View.VISIBLE);
+                return;
+            }
+            if (tree.isEmpty()) {
+                hint.setText(TextUtils.isEmpty(error) ? "暂时没有读到电表列表" : error);
+                hint.setVisibility(View.VISIBLE);
+                return;
+            }
+
+            final String keyword = filter.getText().toString();
+            List<ElectricityClient.Node> nodes = ElectricityClient.filter(level, keyword);
+            if (nodes.isEmpty()) {
+                hint.setText("「" + keyword.trim() + "」在当前目录没有找到，试试上一级或换个关键词");
+                hint.setVisibility(View.VISIBLE);
+                return;
+            }
+            hint.setVisibility(View.GONE);
+
+            final Theme.Palette palette = Theme.current;
+            for (int i = 0; i < nodes.size(); i++) {
+                final ElectricityClient.Node node = nodes.get(i);
+                LinearLayout row = Ui.row(context);
+                row.setLayoutParams(Ui.matchWrap());
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                Ui.paddingDp(row, 11, 10, 11, 10);
+                row.setBackground(Ui.rounded(context, node.isMeter ? Theme.withAlpha(0xFFF5A623, 0.10f) : 0x0F000000, 14, 0, 0));
+
+                LinearLayout col = Ui.column(context);
+                TextView title = Ui.medium(context, node.name.isEmpty() ? node.value : node.name, 14f, Theme.TEXT);
+                title.setSingleLine(true);
+                title.setEllipsize(TextUtils.TruncateAt.END);
+                col.addView(title);
+                TextView meta;
+                if (node.isMeter) {
+                    meta = Ui.text(context, node.path, 10.8f, Theme.TEXT_SECONDARY, Ui.REGULAR);
+                } else {
+                    meta = Ui.text(context, countMeters(node) + " 个电表", 10.8f, Theme.TEXT_TERTIARY, Ui.REGULAR);
+                }
+                meta.setSingleLine(true);
+                meta.setEllipsize(TextUtils.TruncateAt.MIDDLE);
+                Ui.margins(meta, 0, Ui.dp(context, 2), 0, 0);
+                col.addView(meta);
+                row.addView(col, Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+
+                TextView indicator = Ui.medium(context, node.isMeter ? "查询" : "›", 13f, node.isMeter ? 0xFFF5A623 : Theme.TEXT_TERTIARY);
+                LinearLayout.LayoutParams indicatorParams = Ui.wrapWrap();
+                indicatorParams.leftMargin = Ui.dp(context, 8);
+                row.addView(indicator, indicatorParams);
+
+                row.setClickable(true);
+                row.setOnClickListener(new View.OnClickListener() {
+                    @Override
+                    public void onClick(View v) {
+                        Haptics.tick(context);
+                        if (node.isMeter) {
+                            ElectricityClient.Meter meter = ElectricityClient.toMeter(node);
+                            if (dialog != null && dialog.isShowing()) dialog.dismiss();
+                            state.selectElectricityMeter(meter);
+                        } else {
+                            boolean keepKeyword = !ElectricityClient.filter(node.children, filter.getText().toString()).isEmpty();
+                            stack.add(node);
+                            if (!keepKeyword) {
+                                filter.setText(""); // 关键词只命中了这一级名称，进入下一级时清空，避免空列表
+                            } else {
+                                render();
+                            }
+                        }
+                    }
+                });
+                LinearLayout.LayoutParams rowParams = Ui.matchWrap();
+                rowParams.topMargin = Ui.dp(context, i == 0 ? 0 : 6);
+                list.addView(row, rowParams);
+            }
+        }
+
+        private static int countMeters(ElectricityClient.Node node) {
+            if (node.isMeter) return 1;
+            int total = 0;
+            for (int i = 0; i < node.children.size(); i++) {
+                total += countMeters(node.children.get(i));
+            }
+            return total;
+        }
     }
 
     private static String trimNumber(double value) {

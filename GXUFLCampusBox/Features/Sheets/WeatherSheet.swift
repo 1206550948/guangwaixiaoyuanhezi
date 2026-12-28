@@ -106,7 +106,7 @@ struct WeatherSheet: View {
                         Text("\(weather.temperature)")
                             .font(.system(size: 70, weight: .bold, design: .rounded))
                             .monospacedDigit()
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.appInk)
                             .contentTransition(.numericText())
                         Text("°")
                             .font(.system(size: 30, weight: .semibold, design: .rounded))
@@ -115,7 +115,7 @@ struct WeatherSheet: View {
 
                     Text("\(weather.label) · 体感 \(weather.apparent)°")
                         .font(.system(size: 14, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
                 }
 
                 Spacer(minLength: 8)

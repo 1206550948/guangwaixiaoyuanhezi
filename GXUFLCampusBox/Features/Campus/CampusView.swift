@@ -93,7 +93,7 @@ struct CampusView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("取件身份码")
                 .font(.system(size: 18, weight: .bold, design: .rounded))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
 
             HStack(spacing: 14) {
                 identityButton(
@@ -144,7 +144,7 @@ struct CampusView: View {
 
                 Text(title)
                     .font(.system(size: 18, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Text(subtitle)
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(.secondary)
@@ -176,7 +176,7 @@ struct CampusView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("热水洗澡")
                         .font(.system(size: 17, weight: .bold, design: .rounded))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
                     Text("连接趣智蓝牙水表 · 开关水与余额")
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(.secondary)
@@ -213,7 +213,7 @@ struct CampusView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("宿舍电费")
                         .font(.system(size: 17, weight: .bold, design: .rounded))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
                     Text("实时余额 · 来自学校统一缴费中心，以官方账单为准")
                         .font(.system(size: 11.5, weight: .medium))
                         .foregroundStyle(.secondary)
@@ -244,6 +244,7 @@ struct CampusView: View {
                 .buttonStyle(PressableStyle())
             } else {
                 electricitySearchRow
+                electricityPickerRow
 
                 if model.electricityLoading {
                     HStack(spacing: 8) {
@@ -277,7 +278,7 @@ struct CampusView: View {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(meter.name)
                                             .font(.system(size: 13.5, weight: .semibold, design: .rounded))
-                                            .foregroundStyle(.primary)
+                                            .foregroundStyle(.appInk)
                                         Text(meter.path)
                                             .font(.system(size: 10.5, weight: .medium))
                                             .foregroundStyle(.secondary)
@@ -315,11 +316,63 @@ struct CampusView: View {
         }
     }
 
+    private var electricityPickerSubtitle: String {
+        if let meter = model.electricityBalance?.meter {
+            return meter.path
+        }
+        if !model.electricityRoom.isEmpty {
+            return "上次查询：\(model.electricityRoom)"
+        }
+        return "按校区 / 楼栋 / 房间逐级挑选，不用记房间号"
+    }
+
+    private var electricityPickerRow: some View {
+        Button {
+            Haptics.selection()
+            model.sheet = .electricityPicker
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: "list.bullet.indent")
+                    .font(.system(size: 12.5, weight: .bold))
+                    .foregroundStyle(model.palette.primary)
+                    .frame(width: 30, height: 30)
+                    .background(Circle().fill(model.palette.primary.opacity(0.11)))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("选择电表")
+                        .font(.system(size: 13.5, weight: .bold, design: .rounded))
+                        .foregroundStyle(.appInk)
+                    Text(electricityPickerSubtitle)
+                        .font(.system(size: 10.5, weight: .medium))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .truncationMode(.middle)
+                }
+
+                Spacer(minLength: 4)
+
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(.horizontal, 11)
+            .padding(.vertical, 9)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .fill(model.palette.primary.opacity(0.055))
+            )
+            .contentShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        }
+        .buttonStyle(PressableStyle())
+        .accessibilityLabel("选择电表")
+    }
+
     private var electricitySearchRow: some View {
         HStack(spacing: 8) {
             TextField("宿舍房间号，如 1号宿舍楼101", text: $electricityRoomDraft)
                 .font(.system(size: 14, weight: .semibold, design: .rounded))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
                 .submitLabel(.search)
@@ -435,7 +488,7 @@ struct CampusView: View {
             HStack {
                 Label("今日空档", systemImage: "hourglass")
                     .font(.system(size: 15.5, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Spacer()
                 Text("按课表估算")
                     .font(.system(size: 10.5, weight: .semibold, design: .rounded))
@@ -445,7 +498,7 @@ struct CampusView: View {
             if model.currentSnapshot == nil {
                 Text("同步课表后显示")
                     .font(.system(size: 22, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Text("没有课表数据时，不会凭空猜测你的空档。")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
@@ -454,7 +507,7 @@ struct CampusView: View {
                     Text("\(DateSupport.time(gap.start))–\(DateSupport.time(gap.end))")
                         .font(.system(size: 28, weight: .bold, design: .rounded))
                         .monospacedDigit()
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
                     Spacer(minLength: 6)
                     Text(DateSupport.durationText(gap.end.timeIntervalSince(gap.start)))
                         .font(.system(size: 12, weight: .bold, design: .rounded))
@@ -469,7 +522,7 @@ struct CampusView: View {
             } else {
                 Text("今天没有更长的空档")
                     .font(.system(size: 22, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Text("课程之间的零碎时间不足 45 分钟。")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
@@ -529,7 +582,7 @@ struct CampusView: View {
 
                 Text(value)
                     .font(.system(size: 21, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                     .lineLimit(1)
                     .minimumScaleFactor(0.8)
             }
@@ -547,7 +600,7 @@ struct CampusView: View {
         VStack(alignment: .leading, spacing: 12) {
             Text("常用入口")
                 .font(.system(size: 18, weight: .bold, design: .rounded))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
 
             GlassCard(radius: 26, padding: 6) {
                 VStack(spacing: 0) {
@@ -595,7 +648,7 @@ struct CampusView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text(title)
                         .font(.system(size: 14, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
                     Text(subtitle)
                         .font(.system(size: 10.5, weight: .medium))
                         .foregroundStyle(.secondary)
@@ -612,5 +665,258 @@ struct CampusView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+    }
+}
+
+
+// MARK: - 选择电表（校区 → 楼栋 / 园区 → 房间 → 电表）
+
+/// 电费「选择电表」弹窗：与统一缴费中心同级的电表树，可逐级点选，也可在当前层按关键词筛选。
+struct ElectricityPickerSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    @State private var stack: [ElectricityNode] = []
+    @State private var keyword = ""
+
+    private var currentNodes: [ElectricityNode] {
+        stack.last?.children ?? model.electricityTree
+    }
+
+    private var filteredNodes: [ElectricityNode] {
+        ElectricityService.filter(currentNodes, keyword: keyword)
+    }
+
+    private var breadcrumb: String {
+        stack.map(\.name).filter { !$0.isEmpty }.joined(separator: " / ")
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            SheetHeader(eyebrow: "ELECTRICITY · 电费", title: "请选择电表")
+                .padding(.horizontal, 20)
+                .padding(.top, 18)
+                .padding(.bottom, 10)
+
+            searchField
+                .padding(.horizontal, 20)
+                .padding(.bottom, 8)
+
+            if !stack.isEmpty {
+                breadcrumbRow
+                    .padding(.horizontal, 20)
+                    .padding(.bottom, 8)
+            }
+
+            Divider().overlay(Color.primary.opacity(0.07))
+
+            content
+        }
+        .task {
+            await model.loadElectricityTree()
+        }
+    }
+
+    // MARK: - 搜索与路径
+
+    private var searchField: some View {
+        HStack(spacing: 8) {
+            Image(systemName: "magnifyingglass")
+                .font(.system(size: 12, weight: .bold))
+                .foregroundStyle(.secondary)
+
+            TextField("输入房间号或楼栋筛选，如 328", text: $keyword)
+                .font(.system(size: 13.5, weight: .semibold, design: .rounded))
+                .foregroundStyle(.appInk)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+
+            if !keyword.isEmpty {
+                Button {
+                    keyword = ""
+                } label: {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 14))
+                        .foregroundStyle(.tertiary)
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel("清除筛选")
+            }
+        }
+        .padding(.horizontal, 12)
+        .padding(.vertical, 10)
+        .background(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .fill(Color.primary.opacity(0.055))
+        )
+    }
+
+    private var breadcrumbRow: some View {
+        HStack(spacing: 8) {
+            Button {
+                Haptics.selection()
+                keyword = ""
+                withAnimation(.spring(response: 0.30, dampingFraction: 0.88)) {
+                    if !stack.isEmpty { stack.removeLast() }
+                }
+            } label: {
+                HStack(spacing: 3) {
+                    Image(systemName: "chevron.left")
+                        .font(.system(size: 10.5, weight: .bold))
+                    Text("上一级")
+                        .font(.system(size: 12.5, weight: .bold, design: .rounded))
+                }
+                .foregroundStyle(model.palette.primary)
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(Capsule(style: .continuous).fill(model.palette.primary.opacity(0.12)))
+                .contentShape(Capsule(style: .continuous))
+            }
+            .buttonStyle(PressableStyle())
+
+            Text(breadcrumb)
+                .font(.system(size: 11.5, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .truncationMode(.head)
+
+            Spacer(minLength: 0)
+        }
+    }
+
+    // MARK: - 列表
+
+    @ViewBuilder
+    private var content: some View {
+        if model.electricityTreeLoading && model.electricityTree.isEmpty {
+            VStack(spacing: 10) {
+                ProgressView()
+                    .controlSize(.regular)
+                Text("正在加载校区与楼栋…")
+                    .font(.system(size: 12.5, weight: .medium))
+                    .foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else if model.electricityTree.isEmpty {
+            VStack(spacing: 12) {
+                Image(systemName: "bolt.slash")
+                    .font(.system(size: 22, weight: .medium))
+                    .foregroundStyle(.tertiary)
+                Text(model.electricityTreeError ?? "暂时没有读到电表列表")
+                    .font(.system(size: 13, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.horizontal, 30)
+                Button {
+                    Haptics.selection()
+                    Task { await model.loadElectricityTree(force: true) }
+                } label: {
+                    Text("重新加载")
+                        .font(.system(size: 13, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 9)
+                        .background(Capsule(style: .continuous).fill(model.palette.primary))
+                }
+                .buttonStyle(PressableStyle())
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+        } else {
+            ScrollView {
+                LazyVStack(spacing: 7) {
+                    if filteredNodes.isEmpty {
+                        VStack(spacing: 6) {
+                            Text("「\(keyword.trimmingCharacters(in: .whitespacesAndNewlines))」在当前目录没有找到")
+                                .font(.system(size: 13, weight: .semibold, design: .rounded))
+                                .foregroundStyle(.appInk)
+                            Text("点左上角「上一级」返回，或换个关键词试试")
+                                .font(.system(size: 11.5, weight: .medium))
+                                .foregroundStyle(.secondary)
+                        }
+                        .frame(maxWidth: .infinity)
+                        .padding(.vertical, 34)
+                    } else {
+                        ForEach(filteredNodes) { node in
+                            nodeRow(node)
+                        }
+                    }
+                }
+                .padding(.horizontal, 20)
+                .padding(.top, 12)
+                .padding(.bottom, 34)
+            }
+            .scrollIndicators(.hidden)
+            .scrollDismissesKeyboard(.interactively)
+        }
+    }
+
+    private func nodeRow(_ node: ElectricityNode) -> some View {
+        let isMeter = node.meter != nil
+        let tint: Color = isMeter ? Color(hex: "#F5A623") : model.palette.primary
+
+        return Button {
+            Haptics.selection()
+            if let meter = node.meter {
+                dismiss()
+                Task { await model.selectElectricityMeter(meter) }
+            } else {
+                let term = keyword
+                let keepKeyword = !ElectricityService.filter(node.children, keyword: term).isEmpty
+                if !keepKeyword { keyword = "" }
+                withAnimation(.spring(response: 0.32, dampingFraction: 0.88)) {
+                    stack.append(node)
+                }
+            }
+        } label: {
+            HStack(spacing: 10) {
+                Image(systemName: isMeter ? "bolt.fill" : "folder.fill")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(tint)
+                    .frame(width: 30, height: 30)
+                    .background(Circle().fill(tint.opacity(0.13)))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(node.title)
+                        .font(.system(size: 14.5, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.appInk)
+                        .multilineTextAlignment(.leading)
+                        .lineLimit(2)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    if let meter = node.meter {
+                        Text(meter.path)
+                            .font(.system(size: 10.5, weight: .medium))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    } else {
+                        Text("\(ElectricityService.countMeters(node)) 个电表")
+                            .font(.system(size: 10.5, weight: .medium))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                Spacer(minLength: 6)
+
+                if isMeter {
+                    Text("查询")
+                        .font(.system(size: 12, weight: .bold, design: .rounded))
+                        .foregroundStyle(tint)
+                } else {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(.tertiary)
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(tint.opacity(isMeter ? 0.075 : 0.05))
+            )
+            .contentShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
+        }
+        .buttonStyle(PressableStyle())
     }
 }

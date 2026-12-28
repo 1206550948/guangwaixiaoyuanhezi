@@ -16,6 +16,7 @@ import android.widget.CompoundButton;
 import android.widget.DatePicker;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
+import android.widget.SeekBar;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.TimePicker;
@@ -74,6 +75,8 @@ public final class SettingsPage extends ScrollView implements TabPage {
         content.addView(accountCard());
         content.addView(Ui.spacer(context, 12));
         content.addView(notificationCard());
+        content.addView(Ui.spacer(context, 12));
+        content.addView(hapticsCard());
         content.addView(Ui.spacer(context, 12));
         content.addView(appearanceCard());
         content.addView(Ui.spacer(context, 12));
@@ -370,10 +373,30 @@ public final class SettingsPage extends ScrollView implements TabPage {
         dialog.show();
     }
 
+    // MARK: - 触感反馈
+
+    private View hapticsCard() {
+        Context context = host;
+        Theme.Palette palette = Theme.current;
+        LinearLayout card = Ui.column(context);
+        card.setLayoutParams(Ui.matchWrap());
+        Ui.paddingDp(card, 16, 6, 16, 6);
+        Ui.card(card, 24);
+        Switch hapticsSwitch = toggle(state.hapticsEnabled, palette, new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                state.setHapticsEnabled(isChecked);
+            }
+        });
+        card.addView(settingRow("触感反馈", "切换标签、点选配色 / 字体颜色、开关与确认电表时轻震一下；遵循系统「触感反馈」开关，小米 / vivo / OPPO / 三星等机型通用", hapticsSwitch, true, null));
+        return card;
+    }
+
     // MARK: - 外观
 
     private View appearanceCard() {
         Context context = host;
+        Theme.Palette active = Theme.current;
         LinearLayout card = Ui.column(context);
         card.setLayoutParams(Ui.matchWrap());
         Ui.paddingDp(card, 16, 14, 16, 16);
@@ -381,16 +404,24 @@ public final class SettingsPage extends ScrollView implements TabPage {
         card.addView(Ui.bold(context, "主题配色", 15f, Theme.TEXT));
         card.addView(Ui.spacer(context, 12));
 
-        LinearLayout row = Ui.row(context);
-        row.setLayoutParams(Ui.matchWrap());
-        for (final Theme.Palette palette : Theme.PALETTES) {
+        // 八套配色按每行 4 个排成两行（四套基础配色 + 蝴蝶结 / 小狗 / 蜜桃 / 星夜）
+        final int columns = 4;
+        LinearLayout row = null;
+        for (int i = 0; i < Theme.PALETTES.length; i++) {
+            if (i % columns == 0) {
+                row = Ui.row(context);
+                row.setLayoutParams(Ui.matchWrap());
+                if (i > 0) Ui.margins(row, 0, Ui.dp(context, 12), 0, 0);
+                card.addView(row);
+            }
+            final Theme.Palette palette = Theme.PALETTES[i];
             boolean selected = palette.id.equals(Theme.current.id);
             LinearLayout item = Ui.column(context);
             item.setGravity(Gravity.CENTER_HORIZONTAL);
             TextView dot = new TextView(context);
-            dot.setText(selected ? "✓" : "");
+            dot.setText(selected ? "✓" : motifGlyph(palette.motif));
             dot.setTextColor(Color.WHITE);
-            dot.setTextSize(13f);
+            dot.setTextSize(12f);
             dot.setGravity(Gravity.CENTER);
             GradientDrawable circle = new GradientDrawable(GradientDrawable.Orientation.TL_BR, new int[]{palette.primary, palette.secondary});
             circle.setShape(GradientDrawable.OVAL);
@@ -404,24 +435,121 @@ public final class SettingsPage extends ScrollView implements TabPage {
             item.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
+                    Haptics.tick(host);
                     state.setPalette(palette.id);
                 }
             });
             row.addView(item, Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
         }
-        card.addView(row);
         TextView note = Ui.text(context, "当前使用浅色外观（护眼、省电，也兼容老机型）。", 10.8f, Theme.TEXT_TERTIARY, Ui.REGULAR);
         Ui.margins(note, 0, Ui.dp(context, 10), 0, 0);
         card.addView(note);
+
+        // 字体颜色：七个色点（默认 / 墨黑 / 深灰 / 藏蓝 / 咖啡 / 梅紫 / 主题色）
+        card.addView(Ui.spacer(context, 14));
+        LinearLayout toneHead = Ui.row(context);
+        toneHead.setLayoutParams(Ui.matchWrap());
+        toneHead.addView(Ui.bold(context, "字体颜色", 15f, Theme.TEXT), Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        toneHead.addView(Ui.medium(context, Theme.currentTone.name, 11.5f, Theme.TEXT_SECONDARY));
+        card.addView(toneHead);
+        card.addView(Ui.spacer(context, 10));
+
+        LinearLayout toneRow = Ui.row(context);
+        toneRow.setLayoutParams(Ui.matchWrap());
+        for (int i = 0; i < Theme.TONES.length; i++) {
+            final Theme.TextTone tone = Theme.TONES[i];
+            boolean toneSelected = tone.id.equals(Theme.currentTone.id);
+            LinearLayout item = Ui.column(context);
+            item.setGravity(Gravity.CENTER_HORIZONTAL);
+            TextView dot = new TextView(context);
+            dot.setText("文");
+            dot.setTextColor(Color.WHITE);
+            dot.setTextSize(12f);
+            dot.setTypeface(Ui.BOLD);
+            dot.setGravity(Gravity.CENTER);
+            dot.setIncludeFontPadding(false);
+            GradientDrawable circle = new GradientDrawable();
+            circle.setShape(GradientDrawable.OVAL);
+            circle.setColor(tone.resolve());
+            if (toneSelected) circle.setStroke(Ui.dp(context, 2.5f), active.primary);
+            dot.setBackground(circle);
+            item.addView(dot, Ui.lp(Ui.dp(context, 30), Ui.dp(context, 30)));
+            TextView name = Ui.medium(context, tone.name, 10.5f, toneSelected ? active.primary : Theme.TEXT_SECONDARY);
+            Ui.margins(name, 0, Ui.dp(context, 6), 0, 0);
+            item.addView(name);
+            item.setClickable(true);
+            item.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Haptics.tick(host);
+                    state.setTextTone(tone.id);
+                }
+            });
+            toneRow.addView(item, Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        }
+        card.addView(toneRow);
+
+        // 界面透明度：30% ~ 100%，默认 100% 保持纯液态玻璃效果
+        card.addView(Ui.spacer(context, 14));
+        LinearLayout transHead = Ui.row(context);
+        transHead.setLayoutParams(Ui.matchWrap());
+        transHead.addView(Ui.bold(context, "界面透明度", 15f, Theme.TEXT), Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        final TextView transValue = Ui.heavy(context, Math.round(state.transparency * 100f) + "%", 14f, active.primary);
+        transHead.addView(transValue);
+        card.addView(transHead);
+
+        SeekBar bar = new SeekBar(context);
+        bar.setLayoutParams(Ui.matchWrap());
+        bar.setMax(70);
+        bar.setProgress(Math.round((state.transparency - 0.3f) * 100f));
+        bar.setProgressTintList(ColorStateList.valueOf(active.primary));
+        bar.setThumbTintList(ColorStateList.valueOf(active.primary));
+        bar.setProgressBackgroundTintList(ColorStateList.valueOf(Theme.withAlpha(active.primary, 0.16f)));
+        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            @Override
+            public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
+                transValue.setText((30 + progress) + "%");
+            }
+
+            @Override
+            public void onStartTrackingTouch(SeekBar seekBar) {
+            }
+
+            @Override
+            public void onStopTrackingTouch(SeekBar seekBar) {
+                Haptics.soft(host);
+                state.setTransparency(0.3f + seekBar.getProgress() * 0.01f);
+            }
+        });
+        card.addView(bar);
+
+        LinearLayout transEnds = Ui.row(context);
+        transEnds.setLayoutParams(Ui.matchWrap());
+        transEnds.addView(Ui.medium(context, "更实", 10.5f, Theme.TEXT_TERTIARY), Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        transEnds.addView(Ui.medium(context, "更通透", 10.5f, Theme.TEXT_TERTIARY));
+        card.addView(transEnds);
+
+        TextView transNote = Ui.text(context, "100% 保持现在的纯液态玻璃效果；调低后卡片更实、背景光斑与点缀图案变淡，文字更清楚。", 10.8f, Theme.TEXT_TERTIARY, Ui.REGULAR);
+        transNote.setLineSpacing(Ui.dp(context, 2), 1f);
+        Ui.margins(transNote, 0, Ui.dp(context, 6), 0, 0);
+        card.addView(transNote);
         return card;
+    }
+
+    /** 主题配色在色板上的小标记（普通配色留空，与背景图案呼应）。 */
+    private String motifGlyph(String motif) {
+        if ("bow".equals(motif) || "hearts".equals(motif)) return "♥";
+        if ("stars".equals(motif)) return "★";
+        if ("paw".equals(motif)) return "❀";
+        return "";
     }
 
     // MARK: - 关于
 
     private View aboutCard() {
         Context context = host;
-        String version = "2.0.0";
-        int code = 4;
+        String version = "2.1.0";
+        int code = 5;
         try {
             PackageInfo info = context.getPackageManager().getPackageInfo(context.getPackageName(), 0);
             version = info.versionName;
@@ -456,7 +584,7 @@ public final class SettingsPage extends ScrollView implements TabPage {
 
     // MARK: - 控件辅助
 
-    private Switch toggle(boolean checked, Theme.Palette palette, CompoundButton.OnCheckedChangeListener listener) {
+    private Switch toggle(boolean checked, Theme.Palette palette, final CompoundButton.OnCheckedChangeListener listener) {
         Switch toggle = new Switch(host);
         toggle.setShowText(false);
         int[][] states = new int[][]{
@@ -466,7 +594,13 @@ public final class SettingsPage extends ScrollView implements TabPage {
         toggle.setThumbTintList(new ColorStateList(states, new int[]{palette.primary, 0xFFC9D0DC}));
         toggle.setTrackTintList(new ColorStateList(states, new int[]{Theme.withAlpha(palette.primary, 0.42f), 0x2E000000}));
         toggle.setChecked(checked);
-        toggle.setOnCheckedChangeListener(listener);
+        toggle.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+                Haptics.tick(host);
+                listener.onCheckedChanged(buttonView, isChecked);
+            }
+        });
         return toggle;
     }
 
@@ -491,7 +625,13 @@ public final class SettingsPage extends ScrollView implements TabPage {
         if (!enabled) row.setAlpha(0.42f);
         if (enabled && onClick != null) {
             row.setClickable(true);
-            row.setOnClickListener(onClick);
+            row.setOnClickListener(new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Haptics.tick(host);
+                    onClick.onClick(v);
+                }
+            });
         }
         return row;
     }

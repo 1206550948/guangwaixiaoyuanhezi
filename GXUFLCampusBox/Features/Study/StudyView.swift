@@ -59,7 +59,7 @@ struct StudyView: View {
                 Text("\(model.pendingMemos.count)")
                     .font(.system(size: 25, weight: .bold, design: .rounded))
                     .monospacedDigit()
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Text("待完成")
                     .font(.system(size: 10, weight: .semibold, design: .rounded))
                     .foregroundStyle(.secondary)
@@ -93,7 +93,7 @@ struct StudyView: View {
             HStack(spacing: 8) {
                 Label("成绩", systemImage: "graduationcap.fill")
                     .font(.system(size: 15.5, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Spacer(minLength: 6)
                 if opensSheet {
                     HStack(spacing: 4) {
@@ -143,7 +143,7 @@ struct StudyView: View {
                     VStack(alignment: .leading, spacing: 3) {
                         Text("登录教务后查看成绩")
                             .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.appInk)
                         Text("成绩由学校教务系统发布，登录过期时会在这里提醒。")
                             .font(.system(size: 11.5, weight: .medium))
                             .foregroundStyle(.secondary)
@@ -168,7 +168,7 @@ struct StudyView: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text("正在获取成绩…")
                             .font(.system(size: 14, weight: .semibold, design: .rounded))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.appInk)
                         Text("从学校教务系统读取，不会使用示例数据。")
                             .font(.system(size: 11, weight: .medium))
                             .foregroundStyle(.secondary)
@@ -185,7 +185,7 @@ struct StudyView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("成绩暂时没有加载出来")
                                 .font(.system(size: 14.5, weight: .bold, design: .rounded))
-                                .foregroundStyle(.primary)
+                                .foregroundStyle(.appInk)
                             Text(message)
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(.secondary)
@@ -210,7 +210,7 @@ struct StudyView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("还没有已发布成绩")
                                 .font(.system(size: 14.5, weight: .bold, design: .rounded))
-                                .foregroundStyle(.primary)
+                                .foregroundStyle(.appInk)
                             Text("当前账号暂时没有可显示的记录。")
                                 .font(.system(size: 11, weight: .medium))
                                 .foregroundStyle(.secondary)
@@ -239,7 +239,7 @@ struct StudyView: View {
                     Text(stats.average.map { String(format: "%.1f", $0) } ?? "—")
                         .font(.system(size: 46, weight: .bold, design: .rounded))
                         .monospacedDigit()
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
                     Text("分")
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(.secondary)
@@ -277,7 +277,7 @@ struct StudyView: View {
             HStack {
                 Text("备忘录")
                     .font(.system(size: 18, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Spacer()
                 Button {
                     Haptics.selection()
@@ -365,7 +365,7 @@ struct StudyView: View {
             VStack(alignment: .leading, spacing: 4) {
                 Text(memo.title)
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                     .strikethrough(memo.isDone, color: Color.secondary)
                     .multilineTextAlignment(.leading)
 

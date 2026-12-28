@@ -154,7 +154,7 @@ struct ScheduleView: View {
                 .foregroundStyle(Color.orange)
             Text(message)
                 .font(.system(size: 11.5, weight: .medium))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 6)
             Button("重试") {
@@ -213,7 +213,7 @@ struct ScheduleView: View {
                 .foregroundStyle(model.palette.primary)
             Text("接入你的真实课表")
                 .font(.system(size: 21, weight: .bold, design: .rounded))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
             Text("登录学校统一认证后，原生 App 会直接拉取本学期课程、节次时间、考试与成绩，并保存在本机。")
                 .font(.system(size: 12.5, weight: .medium))
                 .foregroundStyle(.secondary)
@@ -262,7 +262,7 @@ struct ScheduleView: View {
             VStack(spacing: 1) {
                 Text("第 \(displayWeek) 周")
                     .font(.system(size: 17, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                     .contentTransition(.numericText())
 
                 if weekOffset == 0 {
@@ -484,7 +484,7 @@ struct ScheduleView: View {
         return VStack(alignment: .leading, spacing: 1) {
             Text(course.name)
                 .font(.system(size: 9.5, weight: .bold, design: .rounded))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
                 .lineLimit(compact ? 2 : 3)
                 .minimumScaleFactor(0.72)
                 .multilineTextAlignment(.leading)
@@ -610,7 +610,7 @@ struct ScheduleView: View {
 
                 Text(placement.exam.name)
                     .font(.system(size: 9.2, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                     .lineLimit(compact ? 2 : 3)
                     .minimumScaleFactor(0.7)
                     .multilineTextAlignment(.leading)
@@ -678,7 +678,7 @@ struct ScheduleView: View {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("考试安排")
                         .font(.system(size: 15, weight: .bold, design: .rounded))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
                     Text(examSummaryText)
                         .font(.system(size: 11, weight: .medium))
                         .foregroundStyle(.secondary)
@@ -741,7 +741,7 @@ struct ScheduleView: View {
                         .minimumScaleFactor(0.75)
                     Text(DateSupport.day(date))
                         .font(.system(size: 20, weight: .bold, design: .rounded))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
                         .monospacedDigit()
                 } else {
                     Text("待定")
@@ -758,7 +758,7 @@ struct ScheduleView: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(exam.name)
                     .font(.system(size: 15, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                     .lineLimit(2)
                     .multilineTextAlignment(.leading)
 
@@ -798,7 +798,7 @@ struct ScheduleView: View {
                 .foregroundStyle(.secondary)
             Text(title)
                 .font(.system(size: 14.5, weight: .bold, design: .rounded))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
             Text(message)
                 .font(.system(size: 11.5, weight: .medium))
                 .foregroundStyle(.secondary)

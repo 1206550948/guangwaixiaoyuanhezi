@@ -94,42 +94,117 @@ public final class ElectricityClient {
         return token;
     }
 
-    /** 拉取电表树并摊平成叶子电表列表（约 7000 多个房间）。 */
-    public List<Meter> fetchMeters(String token) throws ApiException {
-        Map<String, Object> result = postResult("/user/ele/tree", new LinkedHashMap<String, String>(), token);
-        List<Meter> meters = new ArrayList<Meter>();
-        flatten(Json.asList(result.get("tree")), new ArrayList<String>(), meters);
-        if (meters.isEmpty()) throw new ApiException(ApiException.BAD_RESPONSE, "电费系统没有返回电表数据");
-        return meters;
+    /**
+     * 电表树的一个节点：校区 → 楼栋 / 园区 → 房间分组 → 叶子电表。
+     * 保留原始层级，供「选择电表」逐级点选；{@link #isMeter} 为 true 的叶子才可查询余额。
+     */
+    public static final class Node {
+        public String name = "";
+        public String system = "";
+        public String value = "";
+        /** 从根到当前节点的完整路径，如「空港校区1 / 弘毅园1号楼 / 328 / 弘毅园B1-328」。 */
+        public String path = "";
+        public boolean isMeter;
+        public final List<Node> children = new ArrayList<Node>();
     }
 
-    private static void flatten(List<Object> nodes, List<String> parents, List<Meter> out) {
+    /** 拉取电表树（保留层级）。 */
+    public List<Node> fetchTree(String token) throws ApiException {
+        Map<String, Object> result = postResult("/user/ele/tree", new LinkedHashMap<String, String>(), token);
+        List<Node> tree = parseTree(Json.asList(result.get("tree")), new ArrayList<String>());
+        if (tree.isEmpty()) throw new ApiException(ApiException.BAD_RESPONSE, "电费系统没有返回电表数据");
+        return tree;
+    }
+
+    private static List<Node> parseTree(List<Object> nodes, List<String> parents) {
+        List<Node> out = new ArrayList<Node>();
         for (Object raw : nodes) {
             if (!(raw instanceof Map)) continue;
-            Map<String, Object> node = Json.asMap(raw);
-            String name = Json.str(node, "name");
+            Map<String, Object> map = Json.asMap(raw);
+            String name = Json.str(map, "name");
             List<String> path = new ArrayList<String>(parents);
             if (!name.isEmpty()) path.add(name);
-            List<Object> children = Json.asList(node.get("children"));
-            if (!children.isEmpty()) {
-                flatten(children, path, out);
-                continue;
-            }
-            String value = Json.str(node, "value");
-            String system = Json.str(node, "system");
-            if (value.isEmpty() || system.isEmpty()) continue;
-            Meter meter = new Meter();
-            meter.id = value;
-            meter.system = system;
-            meter.name = name.isEmpty() ? value : name;
+            Node node = new Node();
+            node.name = name;
+            node.system = Json.str(map, "system");
+            node.value = Json.str(map, "value");
+            node.children.addAll(parseTree(Json.asList(map.get("children")), path));
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < path.size(); i++) {
                 if (i > 0) sb.append(" / ");
                 sb.append(path.get(i));
             }
-            meter.path = sb.toString();
-            out.add(meter);
+            node.path = sb.length() > 0 ? sb.toString() : node.value;
+            node.isMeter = node.children.isEmpty() && !node.value.isEmpty() && !node.system.isEmpty();
+            out.add(node);
         }
+        return out;
+    }
+
+    /** 叶子节点转成可查询的电表。 */
+    public static Meter toMeter(Node node) {
+        Meter meter = new Meter();
+        meter.id = node.value;
+        meter.system = node.system;
+        meter.name = node.name.isEmpty() ? node.value : node.name;
+        meter.path = node.path;
+        return meter;
+    }
+
+    /** 把电表树摊平成叶子电表列表（约 7000 多个房间），用于按房间号搜索。 */
+    public static List<Meter> flatten(List<Node> tree) {
+        List<Meter> meters = new ArrayList<Meter>();
+        if (tree == null) return meters;
+        for (Node node : tree) {
+            if (node.isMeter) {
+                meters.add(toMeter(node));
+            } else if (!node.children.isEmpty()) {
+                meters.addAll(flatten(node.children));
+            }
+        }
+        return meters;
+    }
+
+    /** 拉取电表树并摊平成叶子电表列表（约 7000 多个房间）。 */
+    public List<Meter> fetchMeters(String token) throws ApiException {
+        List<Meter> meters = flatten(fetchTree(token));
+        if (meters.isEmpty()) throw new ApiException(ApiException.BAD_RESPONSE, "电费系统没有返回电表数据");
+        return meters;
+    }
+
+    /**
+     * 在某一层按关键词筛选：节点名称命中，或下级还有命中的电表（哪怕在当前层直接输入房间号也能一路筛下去）。
+     * 关键词为空时原样返回整层。
+     */
+    public static List<Node> filter(List<Node> nodes, String query) {
+        List<Node> out = new ArrayList<Node>();
+        if (nodes == null) return out;
+        String term = query == null ? "" : query.trim().toLowerCase(Locale.ROOT);
+        if (term.isEmpty()) {
+            out.addAll(nodes);
+            return out;
+        }
+        String[] tokens = term.split("[\\s/|,，]+");
+        for (Node node : nodes) {
+            if (matches(node, tokens)) out.add(node);
+        }
+        return out;
+    }
+
+    private static boolean matches(Node node, String[] tokens) {
+        String name = node.name.toLowerCase(Locale.ROOT);
+        boolean all = true;
+        for (String token : tokens) {
+            if (!token.isEmpty() && !name.contains(token)) {
+                all = false;
+                break;
+            }
+        }
+        if (all) return true;
+        for (Node child : node.children) {
+            if (matches(child, tokens)) return true;
+        }
+        return false;
     }
 
     /** 查询某个电表的实时余额。 */

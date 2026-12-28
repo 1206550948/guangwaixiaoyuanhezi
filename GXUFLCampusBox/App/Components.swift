@@ -15,7 +15,7 @@ struct ScreenHeading: View {
             Text(title)
                 .font(.system(size: 32, weight: .bold, design: .rounded))
                 .tracking(-0.4)
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
             Text(subtitle)
                 .font(.system(size: 13.5, weight: .medium))
                 .foregroundStyle(.secondary)
@@ -41,7 +41,7 @@ struct SheetHeader: View {
                     .font(.system(size: 27, weight: .bold, design: .rounded))
                     .lineLimit(2)
                     .minimumScaleFactor(0.8)
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
             }
             Spacer(minLength: 8)
             Button {
@@ -96,7 +96,7 @@ struct MetricTile: View {
                 .font(.system(size: 17, weight: .bold, design: .rounded))
                 .lineLimit(1)
                 .minimumScaleFactor(0.72)
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
@@ -124,7 +124,7 @@ struct InfoRow: View {
             Text(value.isEmpty ? "—" : value)
                 .font(.system(size: 13, weight: .semibold, design: .rounded))
                 .multilineTextAlignment(.trailing)
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
         }
     }
 }
@@ -143,7 +143,7 @@ struct EmptyStateCard: View {
                 .background(Circle().fill(Color.primary.opacity(0.06)))
             Text(title)
                 .font(.system(size: 17, weight: .bold, design: .rounded))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
             Text(message)
                 .font(.system(size: 12.5, weight: .medium))
                 .foregroundStyle(.secondary)

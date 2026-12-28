@@ -6,6 +6,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -282,6 +283,7 @@ public final class CampusPage extends ScrollView implements TabPage {
                 new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
+                        Haptics.tick(v.getContext());
                         state.queryElectricity(room.getText().toString());
                     }
                 });
@@ -291,6 +293,41 @@ public final class CampusPage extends ScrollView implements TabPage {
         qp.leftMargin = Ui.dp(context, 8);
         inputRow.addView(queryButton, qp);
         card.addView(inputRow);
+
+        // 不知道怎么填房间号时：点这里按「校区 → 楼栋 / 园区 → 房间 → 电表」逐级选择
+        LinearLayout pickerRow = Ui.row(context);
+        pickerRow.setLayoutParams(Ui.matchWrap());
+        pickerRow.setGravity(Gravity.CENTER_VERTICAL);
+        Ui.paddingDp(pickerRow, 12, 10, 12, 10);
+        Ui.margins(pickerRow, 0, Ui.dp(context, 9), 0, 0);
+        pickerRow.setBackground(Ui.rounded(context, Theme.withAlpha(palette.primary, 0.07f), 16, 0, 0));
+
+        LinearLayout pickerCol = Ui.column(context);
+        pickerCol.addView(Ui.medium(context, "选择电表", 13.5f, Theme.TEXT));
+        String pickerSubtitle;
+        if (state.electricityBalance != null && state.electricityBalance.meter != null) {
+            pickerSubtitle = state.electricityBalance.meter.path;
+        } else if (!state.electricityRoom.isEmpty()) {
+            pickerSubtitle = "上次查询：" + state.electricityRoom;
+        } else {
+            pickerSubtitle = "按校区 / 楼栋 / 房间逐级挑选，不用记房间号";
+        }
+        TextView pickerMeta = Ui.text(context, pickerSubtitle, 10.8f, Theme.TEXT_SECONDARY, Ui.REGULAR);
+        pickerMeta.setSingleLine(true);
+        pickerMeta.setEllipsize(TextUtils.TruncateAt.MIDDLE);
+        Ui.margins(pickerMeta, 0, Ui.dp(context, 2), 0, 0);
+        pickerCol.addView(pickerMeta);
+        pickerRow.addView(pickerCol, Ui.lp(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
+        pickerRow.addView(Ui.medium(context, "›", 18f, Theme.TEXT_TERTIARY));
+        pickerRow.setClickable(true);
+        pickerRow.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Haptics.tick(v.getContext());
+                Dialogs.showMeterPicker(host);
+            }
+        });
+        card.addView(pickerRow);
 
         if (state.electricityLoading) {
             TextView loading = Ui.medium(context, "正在查找电表并读取余额…", 12f, Theme.TEXT_SECONDARY);
@@ -324,6 +361,7 @@ public final class CampusPage extends ScrollView implements TabPage {
                 row.setOnClickListener(new View.OnClickListener() {
                     @Override
                     public void onClick(View v) {
+                        Haptics.tick(v.getContext());
                         state.selectElectricityMeter(meter);
                     }
                 });

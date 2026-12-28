@@ -135,7 +135,7 @@ struct MemoEditorSheet: View {
                         HStack {
                             Text("提前")
                                 .font(.system(size: 14, weight: .semibold, design: .rounded))
-                                .foregroundStyle(.primary)
+                                .foregroundStyle(.appInk)
                             Spacer()
                             Picker("提前提醒", selection: $reminderMinutes) {
                                 Text("10 分钟").tag(10)

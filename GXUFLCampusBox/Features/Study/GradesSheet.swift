@@ -245,7 +245,7 @@ struct GradesSheet: View {
                     Text(stats.average.map { String(format: "%.1f", $0) } ?? "—")
                         .font(.system(size: 54, weight: .bold, design: .rounded))
                         .monospacedDigit()
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
                     Text("分")
                         .font(.system(size: 14, weight: .semibold))
                         .foregroundStyle(.secondary)
@@ -290,7 +290,7 @@ struct GradesSheet: View {
             VStack(alignment: .leading, spacing: 5) {
                 Text(record.course)
                     .font(.system(size: 15.5, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                     .multilineTextAlignment(.leading)
                     .fixedSize(horizontal: false, vertical: true)
 

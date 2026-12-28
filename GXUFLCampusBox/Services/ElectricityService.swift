@@ -36,6 +36,21 @@ struct ElectricityMeter: Identifiable, Hashable {
     let path: String
 }
 
+/// 电表树里的一个节点：校区 → 楼栋 / 园区 → 房间分组 → 叶子电表。
+/// 保留原始层级供「选择电表」逐级点选；只有叶子节点（`meter != nil`）才能查询余额。
+struct ElectricityNode: Identifiable {
+    let id: String
+    let name: String
+    let system: String
+    let value: String
+    /// 从根到当前节点的完整路径，如「空港校区1 / 弘毅园1号楼 / 328 / 弘毅园B1-328」。
+    let path: String
+    let children: [ElectricityNode]
+    let meter: ElectricityMeter?
+
+    var title: String { name.isEmpty ? value : name }
+}
+
 struct ElectricityBalance: Hashable {
     let balance: Double
     let time: String
@@ -63,17 +78,59 @@ enum ElectricityService {
         return token
     }
 
-    /// 拉取电表树并摊平成叶子电表列表（约 7400 个房间）。
-    static func fetchMeters(token: String) async throws -> [ElectricityMeter] {
+    /// 拉取电表树（保留「校区 → 楼栋 / 园区 → 房间 → 电表」的层级），供「选择电表」逐级挑选。
+    static func fetchTree(token: String) async throws -> [ElectricityNode] {
         let result = try await post(path: "/user/ele/tree", form: [:], token: token)
-        var meters: [ElectricityMeter] = []
-        if let tree = result["tree"] as? [Any] {
-            flatten(tree, parents: [], into: &meters)
+        let tree = parseTree(result["tree"] as? [Any] ?? [], parents: [], indexPath: "")
+        guard !tree.isEmpty else {
+            throw ElectricityError.badResponse("电费系统没有返回电表数据")
         }
+        return tree
+    }
+
+    /// 拉取电表树并摊平成叶子电表列表（约 7400 个房间），用于按房间号搜索。
+    static func fetchMeters(token: String) async throws -> [ElectricityMeter] {
+        let meters = flatten(try await fetchTree(token: token))
         guard !meters.isEmpty else {
             throw ElectricityError.badResponse("电费系统没有返回电表数据")
         }
         return meters
+    }
+
+    /// 把电表树摊平成叶子电表列表（约 7400 个房间）。
+    static func flatten(_ nodes: [ElectricityNode]) -> [ElectricityMeter] {
+        var out: [ElectricityMeter] = []
+        for node in nodes {
+            if let meter = node.meter { out.append(meter) }
+            if !node.children.isEmpty { out.append(contentsOf: flatten(node.children)) }
+        }
+        return out
+    }
+
+    /// 在某一层按关键词筛选：节点名称命中，或下级还有命中的电表（在当前层直接输入房间号也能一路筛下去）。
+    /// 关键词为空时原样返回整层。
+    static func filter(_ nodes: [ElectricityNode], keyword: String) -> [ElectricityNode] {
+        let term = keyword.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !term.isEmpty else { return nodes }
+        let tokens = term
+            .components(separatedBy: CharacterSet(charactersIn: " /|,，"))
+            .map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            .filter { !$0.isEmpty }
+        guard !tokens.isEmpty else { return nodes }
+        return nodes.filter { matches($0, tokens: tokens) }
+    }
+
+    /// 统计节点下的电表数量，用于选择列表里的「N 个电表」。
+    static func countMeters(_ node: ElectricityNode) -> Int {
+        if node.meter != nil { return 1 }
+        return node.children.reduce(0) { $0 + countMeters($1) }
+    }
+
+    private static func matches(_ node: ElectricityNode, tokens: [String]) -> Bool {
+        let name = node.name.lowercased()
+        if tokens.allSatisfy({ name.contains($0) }) { return true }
+        for child in node.children where matches(child, tokens: tokens) { return true }
+        return false
     }
 
     /// 查询某个电表的实时余额。
@@ -180,25 +237,37 @@ enum ElectricityService {
         return payload["result"] as? [String: Any] ?? [:]
     }
 
-    private static func flatten(_ nodes: [Any], parents: [String], into out: inout [ElectricityMeter]) {
-        for case let node as [String: Any] in nodes {
+    private static func parseTree(_ nodes: [Any], parents: [String], indexPath: String) -> [ElectricityNode] {
+        var out: [ElectricityNode] = []
+        for (index, raw) in nodes.enumerated() {
+            guard let node = raw as? [String: Any] else { continue }
             let name = string(node["name"]) ?? ""
             var path = parents
             if !name.isEmpty { path.append(name) }
-            if let children = node["children"] as? [Any], !children.isEmpty {
-                flatten(children, parents: path, into: &out)
-                continue
-            }
-            let value = string(node["value"]) ?? ""
             let system = string(node["system"]) ?? ""
-            guard !value.isEmpty, !system.isEmpty else { continue }
-            out.append(ElectricityMeter(
-                id: value,
+            let value = string(node["value"]) ?? ""
+            let id = indexPath.isEmpty ? "\(index)" : "\(indexPath)-\(index)"
+            let children = parseTree(node["children"] as? [Any] ?? [], parents: path, indexPath: id)
+            var meter: ElectricityMeter?
+            if children.isEmpty, !value.isEmpty, !system.isEmpty {
+                meter = ElectricityMeter(
+                    id: value,
+                    system: system,
+                    name: name.isEmpty ? value : name,
+                    path: path.joined(separator: " / ")
+                )
+            }
+            out.append(ElectricityNode(
+                id: id,
+                name: name,
                 system: system,
-                name: name.isEmpty ? value : name,
-                path: path.joined(separator: " / ")
+                value: value,
+                path: path.isEmpty ? value : path.joined(separator: " / "),
+                children: children,
+                meter: meter
             ))
         }
+        return out
     }
 
     private static func formEncode(_ value: String) -> String {

@@ -103,7 +103,7 @@ struct HotWaterSheet: View {
                 .padding(.top, 1)
             Text(text)
                 .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
                 .lineSpacing(2)
                 .fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
@@ -254,7 +254,7 @@ struct HotWaterSheet: View {
                     .foregroundStyle(.secondary)
                 Text(water.maskedPhone)
                     .font(.system(size: 14, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
             }
             Spacer(minLength: 6)
             Button(confirmClear ? "再点一次确认清除" : "清除本机登录") {
@@ -333,7 +333,7 @@ struct HotWaterSheet: View {
                     } label: {
                         Text("取消，保留原来的水表")
                             .font(.system(size: 11.5, weight: .semibold, design: .rounded))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.appInk)
                             .frame(maxWidth: .infinity)
                             .padding(.vertical, 9)
                     }
@@ -433,7 +433,7 @@ struct HotWaterSheet: View {
                 HStack(spacing: 6) {
                     Text(candidate.displayTitle)
                         .font(.system(size: 13, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
                         .lineLimit(1)
                         .minimumScaleFactor(0.8)
                     if showsSuffix {
@@ -506,7 +506,7 @@ struct HotWaterSheet: View {
                     VStack(alignment: .leading, spacing: 2) {
                         Text(water.deviceLabel)
                             .font(.system(size: 15, weight: .bold, design: .rounded))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.appInk)
                             .fixedSize(horizontal: false, vertical: true)
                         Text(water.deviceLocation)
                             .font(.system(size: 10.5, weight: .medium))
@@ -529,7 +529,7 @@ struct HotWaterSheet: View {
                             .foregroundStyle(.secondary)
                         Text(water.balanceText)
                             .font(.system(size: 26, weight: .bold, design: .rounded))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.appInk)
                             .monospacedDigit()
                     }
                     Spacer(minLength: 8)
@@ -556,7 +556,7 @@ struct HotWaterSheet: View {
                         Spacer(minLength: 6)
                         Text(water.activeOrderNo)
                             .font(.system(size: 10.5, weight: .semibold, design: .monospaced))
-                            .foregroundStyle(.primary)
+                            .foregroundStyle(.appInk)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
                     }
@@ -605,7 +605,7 @@ struct HotWaterSheet: View {
             HStack(spacing: 8) {
                 Text("附近蓝牙水表")
                     .font(.system(size: 14.5, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                 Spacer(minLength: 6)
                 Button {
                     Haptics.selection()
@@ -683,7 +683,7 @@ struct HotWaterSheet: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
                     .font(.system(size: 13, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.primary)
+                    .foregroundStyle(.appInk)
                     .lineLimit(1)
                 Text(meta)
                     .font(.system(size: 10, weight: .medium))
@@ -792,7 +792,7 @@ struct HotWaterSheet: View {
                             confirmOpen = false
                         }
                         .font(.system(size: 12.5, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.primary)
+                        .foregroundStyle(.appInk)
                         .padding(.horizontal, 16)
                         .padding(.vertical, 10)
                         .buttonStyle(.glass)
@@ -842,7 +842,7 @@ struct HotWaterSheet: View {
                 .background(Circle().fill(app.palette.primary.opacity(0.12)))
             Text(title)
                 .font(.system(size: 15, weight: .bold, design: .rounded))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
         }
     }
 
@@ -864,7 +864,7 @@ struct HotWaterSheet: View {
                 .frame(width: 17)
             content()
                 .font(.system(size: 14, weight: .medium))
-                .foregroundStyle(.primary)
+                .foregroundStyle(.appInk)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(.horizontal, 12)
