@@ -1,0 +1,7741 @@
+{
+ "books": [
+  {
+   "id": "base1",
+   "title": "新生代英语基础教程 1",
+   "subtitle": "第二版 · 基础篇",
+   "units": [
+    {
+     "id": "base1-unit-1",
+     "title": "Unit 1",
+     "words": [
+      {
+       "english": "coke",
+       "chinese": "可口可乐",
+       "partOfSpeech": "n.",
+       "example": "Would you like some ice in your coke?",
+       "translation": "你的可乐中要放些冰块吗？",
+       "acceptedChinese": [
+        "可口可乐"
+       ],
+       "acceptedEnglish": [
+        "coke"
+       ]
+      },
+      {
+       "english": "diner",
+       "chinese": "小餐馆；小饭店",
+       "partOfSpeech": "n.",
+       "example": "We had a meal in a diner.",
+       "translation": "我们在一家小餐馆吃了顿饭。",
+       "acceptedChinese": [
+        "小餐馆；小饭店",
+        "小餐馆",
+        "小饭店"
+       ],
+       "acceptedEnglish": [
+        "diner"
+       ]
+      },
+      {
+       "english": "engineer",
+       "chinese": "工程师",
+       "partOfSpeech": "n.",
+       "example": "He is a famous engineer.",
+       "translation": "他是一位著名的工程师。",
+       "acceptedChinese": [
+        "工程师"
+       ],
+       "acceptedEnglish": [
+        "engineer"
+       ]
+      },
+      {
+       "english": "familiar",
+       "chinese": "熟悉的",
+       "partOfSpeech": "adj.",
+       "example": "The boys are familiar with each other.",
+       "translation": "男孩们彼此很熟悉。",
+       "acceptedChinese": [
+        "熟悉的"
+       ],
+       "acceptedEnglish": [
+        "familiar"
+       ]
+      },
+      {
+       "english": "hamburger",
+       "chinese": "汉堡包",
+       "partOfSpeech": "n.",
+       "example": "She ate two hamburgers.",
+       "translation": "她吃了两个汉堡包。",
+       "acceptedChinese": [
+        "汉堡包"
+       ],
+       "acceptedEnglish": [
+        "hamburger"
+       ]
+      },
+      {
+       "english": "instructor",
+       "chinese": "教练；大学讲师",
+       "partOfSpeech": "n.",
+       "example": "My father is a football instructor.",
+       "translation": "我父亲是一名足球教练。",
+       "acceptedChinese": [
+        "教练；大学讲师",
+        "教练",
+        "大学讲师"
+       ],
+       "acceptedEnglish": [
+        "instructor"
+       ]
+      },
+      {
+       "english": "Ireland",
+       "chinese": "爱尔兰",
+       "partOfSpeech": "",
+       "example": "Tom lives in Ireland.",
+       "translation": "汤姆住在爱尔兰。",
+       "acceptedChinese": [
+        "爱尔兰"
+       ],
+       "acceptedEnglish": [
+        "ireland"
+       ]
+      },
+      {
+       "english": "Japan",
+       "chinese": "日本",
+       "partOfSpeech": "",
+       "example": "My teacher is from Japan.",
+       "translation": "我的老师来自日本。",
+       "acceptedChinese": [
+        "日本"
+       ],
+       "acceptedEnglish": [
+        "japan"
+       ]
+      },
+      {
+       "english": "waitress",
+       "chinese": "女服务员",
+       "partOfSpeech": "n.",
+       "example": "I will ask the waitress for the bill.",
+       "translation": "我要让女服务员把账单拿来。",
+       "acceptedChinese": [
+        "女服务员"
+       ],
+       "acceptedEnglish": [
+        "waitress"
+       ]
+      },
+      {
+       "english": "chill",
+       "chinese": "放松；冷静",
+       "partOfSpeech": "v.",
+       "example": "We went home and chilled in front of the TV.",
+       "translation": "我们回到家，看电视放松一下。",
+       "acceptedChinese": [
+        "放松；冷静",
+        "放松",
+        "冷静"
+       ],
+       "acceptedEnglish": [
+        "chill"
+       ]
+      },
+      {
+       "english": "married",
+       "chinese": "已婚的",
+       "partOfSpeech": "adj.",
+       "example": "Is he married?",
+       "translation": "他结婚了吗？",
+       "acceptedChinese": [
+        "已婚的"
+       ],
+       "acceptedEnglish": [
+        "married"
+       ]
+      },
+      {
+       "english": "math",
+       "chinese": "数学",
+       "partOfSpeech": "n.",
+       "example": "Tom is good at math.",
+       "translation": "汤姆擅长数学。",
+       "acceptedChinese": [
+        "数学"
+       ],
+       "acceptedEnglish": [
+        "math"
+       ]
+      },
+      {
+       "english": "move",
+       "chinese": "搬家；移动",
+       "partOfSpeech": "n.",
+       "example": "What’s the date of your move?",
+       "translation": "你什么时候搬家？",
+       "acceptedChinese": [
+        "搬家；移动",
+        "搬家",
+        "移动"
+       ],
+       "acceptedEnglish": [
+        "move"
+       ]
+      },
+      {
+       "english": "semester",
+       "chinese": "一学期；半学年",
+       "partOfSpeech": "n.",
+       "example": "In the first semester, you will take three subjects.",
+       "translation": "你在第一学期要选三门课。",
+       "acceptedChinese": [
+        "一学期；半学年",
+        "一学期",
+        "半学年"
+       ],
+       "acceptedEnglish": [
+        "semester"
+       ]
+      },
+      {
+       "english": "at one’s service",
+       "chinese": "听候吩咐；乐意效劳",
+       "partOfSpeech": "",
+       "example": "If you need any help, I’m at your service.",
+       "translation": "如果你需要什么帮助的话，我乐意为你效劳。",
+       "acceptedChinese": [
+        "听候吩咐；乐意效劳",
+        "听候吩咐",
+        "乐意效劳"
+       ],
+       "acceptedEnglish": [
+        "at one’s service",
+        "at one's service"
+       ]
+      },
+      {
+       "english": "look forward to",
+       "chinese": "期望；期待",
+       "partOfSpeech": "",
+       "example": "I am looking forward to seeing you.",
+       "translation": "我期待见到你。",
+       "acceptedChinese": [
+        "期望；期待",
+        "期望",
+        "期待"
+       ],
+       "acceptedEnglish": [
+        "look forward to"
+       ]
+      },
+      {
+       "english": "not yet",
+       "chinese": "还没有",
+       "partOfSpeech": "",
+       "example": "A: Has he come?",
+       "translation": "他来了吗？ B: Not yet. 还没有。",
+       "acceptedChinese": [
+        "还没有"
+       ],
+       "acceptedEnglish": [
+        "not yet"
+       ]
+      },
+      {
+       "english": "company",
+       "chinese": "公司",
+       "partOfSpeech": "n.",
+       "example": "It is the largest computer company in the world.",
+       "translation": "这是全球最大的计算机公司。",
+       "acceptedChinese": [
+        "公司"
+       ],
+       "acceptedEnglish": [
+        "company"
+       ]
+      },
+      {
+       "english": "interview",
+       "chinese": "面试；采访",
+       "partOfSpeech": "v. & n.",
+       "example": "He has an interview next week.",
+       "translation": "他下周有一个面试。",
+       "acceptedChinese": [
+        "面试；采访",
+        "面试",
+        "采访"
+       ],
+       "acceptedEnglish": [
+        "interview"
+       ]
+      },
+      {
+       "english": "interviewee",
+       "chinese": "参加面试者；被采访者",
+       "partOfSpeech": "n.",
+       "example": "This interviewee was asked many questions.",
+       "translation": "这位面试者被问了许多问题。",
+       "acceptedChinese": [
+        "参加面试者；被采访者",
+        "参加面试者",
+        "被采访者"
+       ],
+       "acceptedEnglish": [
+        "interviewee"
+       ]
+      },
+      {
+       "english": "platform",
+       "chinese": "月台；站台",
+       "partOfSpeech": "n.",
+       "example": "The train will depart from Platform 6.",
+       "translation": "这辆火车将从六号站台开出。",
+       "acceptedChinese": [
+        "月台；站台",
+        "月台",
+        "站台"
+       ],
+       "acceptedEnglish": [
+        "platform"
+       ]
+      },
+      {
+       "english": "push",
+       "chinese": "推；推开",
+       "partOfSpeech": "v.",
+       "example": "We pushed the piano but it didn’t move.",
+       "translation": "我们使劲推钢琴，但它一动不动。",
+       "acceptedChinese": [
+        "推；推开",
+        "推",
+        "推开"
+       ],
+       "acceptedEnglish": [
+        "push"
+       ]
+      },
+      {
+       "english": "seat",
+       "chinese": "座位",
+       "partOfSpeech": "n.",
+       "example": "She sat in her seat.",
+       "translation": "她坐在自己的座位上。",
+       "acceptedChinese": [
+        "座位"
+       ],
+       "acceptedEnglish": [
+        "seat"
+       ]
+      },
+      {
+       "english": "station",
+       "chinese": "车站",
+       "partOfSpeech": "n.",
+       "example": "Is there a waiting room in the station？",
+       "translation": "车站里有候车室吗？",
+       "acceptedChinese": [
+        "车站"
+       ],
+       "acceptedEnglish": [
+        "station"
+       ]
+      },
+      {
+       "english": "in a hurry",
+       "chinese": "匆忙；急忙",
+       "partOfSpeech": "",
+       "example": "He had to leave in a hurry.",
+       "translation": "他不得不赶快离开了。",
+       "acceptedChinese": [
+        "匆忙；急忙",
+        "匆忙",
+        "急忙"
+       ],
+       "acceptedEnglish": [
+        "in a hurry"
+       ]
+      },
+      {
+       "english": "push past sb.",
+       "chinese": "从某人身边挤过去",
+       "partOfSpeech": "",
+       "example": "She pushed past him and went to the door.",
+       "translation": "她从他身边挤过去，走向门口。",
+       "acceptedChinese": [
+        "从某人身边挤过去"
+       ],
+       "acceptedEnglish": [
+        "push past sb.",
+        "push past sb"
+       ]
+      },
+      {
+       "english": "So what?",
+       "chinese": "那又怎样？",
+       "partOfSpeech": "",
+       "example": "A: He doesn’t like you.",
+       "translation": "他不喜欢你。 B: So what? 那又怎样？",
+       "acceptedChinese": [
+        "那又怎样？"
+       ],
+       "acceptedEnglish": [
+        "so what?"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base1-unit-2",
+     "title": "Unit 2",
+     "words": [
+      {
+       "english": "cancel",
+       "chinese": "取消；撤销",
+       "partOfSpeech": "v.",
+       "example": "All fights have been canceled because of bad weather.",
+       "translation": "因天气恶劣，所有航班均被取消。 I have to cancel our meeting tomorrow. 我得取消我们明天的会议。",
+       "acceptedChinese": [
+        "取消；撤销",
+        "取消",
+        "撤销"
+       ],
+       "acceptedEnglish": [
+        "cancel"
+       ]
+      },
+      {
+       "english": "poncho",
+       "chinese": "披风；斗篷",
+       "partOfSpeech": "n.",
+       "example": "Tom bought a waterproof poncho.",
+       "translation": "汤姆买了件防雨披风。",
+       "acceptedChinese": [
+        "披风；斗篷",
+        "披风",
+        "斗篷"
+       ],
+       "acceptedEnglish": [
+        "poncho"
+       ]
+      },
+      {
+       "english": "rainy",
+       "chinese": "多雨的",
+       "partOfSpeech": "adj.",
+       "example": "I hate rainy weather.",
+       "translation": "我讨厌雨天。",
+       "acceptedChinese": [
+        "多雨的"
+       ],
+       "acceptedEnglish": [
+        "rainy"
+       ]
+      },
+      {
+       "english": "storm",
+       "chinese": "暴风雨",
+       "partOfSpeech": "n.",
+       "example": "The storm broke at five o’clock.",
+       "translation": "五点钟时，暴风雨突然来袭。",
+       "acceptedChinese": [
+        "暴风雨"
+       ],
+       "acceptedEnglish": [
+        "storm"
+       ]
+      },
+      {
+       "english": "sunny",
+       "chinese": "阳光充足的",
+       "partOfSpeech": "adj.",
+       "example": "It was a sunny day.",
+       "translation": "那是一个阳光明媚的日子。",
+       "acceptedChinese": [
+        "阳光充足的"
+       ],
+       "acceptedEnglish": [
+        "sunny"
+       ]
+      },
+      {
+       "english": "umbrella",
+       "chinese": "雨伞；遮阳伞",
+       "partOfSpeech": "n.",
+       "example": "I put up my umbrella.",
+       "translation": "我撑开了伞。",
+       "acceptedChinese": [
+        "雨伞；遮阳伞",
+        "雨伞",
+        "遮阳伞"
+       ],
+       "acceptedEnglish": [
+        "umbrella"
+       ]
+      },
+      {
+       "english": "windy",
+       "chinese": "风大的；多风的",
+       "partOfSpeech": "adj.",
+       "example": "It’s rather windy today.",
+       "translation": "今天风很大。",
+       "acceptedChinese": [
+        "风大的；多风的",
+        "风大的",
+        "多风的"
+       ],
+       "acceptedEnglish": [
+        "windy"
+       ]
+      },
+      {
+       "english": "FM",
+       "chinese": "调频",
+       "partOfSpeech": "",
+       "example": "I can get lots of FM stations on this radio.",
+       "translation": "用这台收音机我能收到许多调频电台。",
+       "acceptedChinese": [
+        "调频"
+       ],
+       "acceptedEnglish": [
+        "fm"
+       ]
+      },
+      {
+       "english": "radio station",
+       "chinese": "广播电台",
+       "partOfSpeech": "",
+       "example": "This radio station recently pumps out pop music.",
+       "translation": "这家广播电台近来连续播放流行音乐。",
+       "acceptedChinese": [
+        "广播电台"
+       ],
+       "acceptedEnglish": [
+        "radio station"
+       ]
+      },
+      {
+       "english": "weather forecast",
+       "chinese": "天气预报",
+       "partOfSpeech": "",
+       "example": "Sometimes the weather forecast is accurate, sometimes not.",
+       "translation": "天气预报有时准，有时不准。",
+       "acceptedChinese": [
+        "天气预报"
+       ],
+       "acceptedEnglish": [
+        "weather forecast"
+       ]
+      },
+      {
+       "english": "blow",
+       "chinese": "风吹；刮风",
+       "partOfSpeech": "v.",
+       "example": "It was blowing hard.",
+       "translation": "风刮得厉害。",
+       "acceptedChinese": [
+        "风吹；刮风",
+        "风吹",
+        "刮风"
+       ],
+       "acceptedEnglish": [
+        "blow"
+       ]
+      },
+      {
+       "english": "except",
+       "chinese": "除……之外",
+       "partOfSpeech": "prep.",
+       "example": "We work every day except Sunday.",
+       "translation": "我们除星期天外每天都工作。 They all came except Matt. 除马特外他们都来了。",
+       "acceptedChinese": [
+        "除……之外"
+       ],
+       "acceptedEnglish": [
+        "except"
+       ]
+      },
+      {
+       "english": "gosh int.",
+       "chinese": "啊呀；天啊（表示惊讶）",
+       "partOfSpeech": "",
+       "example": "Gosh, it’s cold out today.",
+       "translation": "天哪，今天外面好冷。 Gosh, is that the time? 啊呀，都这会儿啦？",
+       "acceptedChinese": [
+        "啊呀；天啊",
+        "啊呀",
+        "天啊",
+        "啊呀；天啊（表示惊讶）"
+       ],
+       "acceptedEnglish": [
+        "gosh int.",
+        "gosh int"
+       ]
+      },
+      {
+       "english": "set",
+       "chinese": "（起跑前）就位",
+       "partOfSpeech": "v.",
+       "example": "They have set themselves for this competition.",
+       "translation": "他们已经各就各位。",
+       "acceptedChinese": [
+        "就位",
+        "（起跑前）就位"
+       ],
+       "acceptedEnglish": [
+        "set"
+       ]
+      },
+      {
+       "english": "shoot int.",
+       "chinese": "糟糕；倒霉（用于表示懊恼或失望）",
+       "partOfSpeech": "",
+       "example": "Shoot! I’ve forgotten my book.",
+       "translation": "倒霉，我忘了带书。 Shoot! I forget to buy milk. 倒霉，我忘了买牛奶。",
+       "acceptedChinese": [
+        "糟糕；倒霉",
+        "糟糕",
+        "倒霉",
+        "糟糕；倒霉（用于表示懊恼或失望）"
+       ],
+       "acceptedEnglish": [
+        "shoot int.",
+        "shoot int"
+       ]
+      },
+      {
+       "english": "thunder",
+       "chinese": "雷声",
+       "partOfSpeech": "n.",
+       "example": "There’s thunder in the air.",
+       "translation": "打雷了。",
+       "acceptedChinese": [
+        "雷声"
+       ],
+       "acceptedEnglish": [
+        "thunder"
+       ]
+      },
+      {
+       "english": "wet",
+       "chinese": "潮湿的；多雨的",
+       "partOfSpeech": "adj.",
+       "example": "I’ve washed your shirt but it’s still wet.",
+       "translation": "我洗了你的衬衫，不过现在还是湿的。",
+       "acceptedChinese": [
+        "潮湿的；多雨的",
+        "潮湿的",
+        "多雨的"
+       ],
+       "acceptedEnglish": [
+        "wet"
+       ]
+      },
+      {
+       "english": "whew int.",
+       "chinese": "哟；哎呀（表示惊讶、厌恶等）",
+       "partOfSpeech": "",
+       "example": "Ten grand? Whew!",
+       "translation": "一万英镑? 哟！ Whew, it was hot. 哟, 太热了。",
+       "acceptedChinese": [
+        "哟；哎呀",
+        "哟",
+        "哎呀",
+        "哟；哎呀（表示惊讶、厌恶等）"
+       ],
+       "acceptedEnglish": [
+        "whew int.",
+        "whew int"
+       ]
+      },
+      {
+       "english": "wreck",
+       "chinese": "毁坏；损坏",
+       "partOfSpeech": "v.",
+       "example": "The building had been wrecked by the explosion.",
+       "translation": "这个建筑在这次爆炸中毁于一旦。",
+       "acceptedChinese": [
+        "毁坏；损坏",
+        "毁坏",
+        "损坏"
+       ],
+       "acceptedEnglish": [
+        "wreck"
+       ]
+      },
+      {
+       "english": "agree with sb.",
+       "chinese": "同意某人（的意见）",
+       "partOfSpeech": "",
+       "example": "I agree with the comments in you email.",
+       "translation": "我同意你邮件里的话。 Hardly anyone agreed with her. 几乎没有人同意她的意见。",
+       "acceptedChinese": [
+        "同意某人",
+        "同意某人（的意见）"
+       ],
+       "acceptedEnglish": [
+        "agree with sb.",
+        "agree with sb"
+       ]
+      },
+      {
+       "english": "get worse",
+       "chinese": "变糟",
+       "partOfSpeech": "",
+       "example": "His hearing is getting worse.",
+       "translation": "他的听觉越来越差了。 The patient is getting worse this morning. 今天早晨病人的情况恶化了。",
+       "acceptedChinese": [
+        "变糟"
+       ],
+       "acceptedEnglish": [
+        "get worse"
+       ]
+      },
+      {
+       "english": "inside out",
+       "chinese": "里面朝外；翻面地",
+       "partOfSpeech": "",
+       "example": "Dry the cup inside out with a cloth.",
+       "translation": "用抹布把杯子里里外外都弄干。 He wore his coat inside out. 他反穿着上衣。",
+       "acceptedChinese": [
+        "里面朝外；翻面地",
+        "里面朝外",
+        "翻面地"
+       ],
+       "acceptedEnglish": [
+        "inside out"
+       ]
+      },
+      {
+       "english": "brightly",
+       "chinese": "明媚地；灿烂地",
+       "partOfSpeech": "adv.",
+       "example": "You should eat more brightly colored fruits and vegetables.",
+       "translation": "你应该多吃色彩鲜艳的水果和蔬菜。",
+       "acceptedChinese": [
+        "明媚地；灿烂地",
+        "明媚地",
+        "灿烂地"
+       ],
+       "acceptedEnglish": [
+        "brightly"
+       ]
+      },
+      {
+       "english": "Britain",
+       "chinese": "英国",
+       "partOfSpeech": "",
+       "example": "Tom comes from Britain.",
+       "translation": "汤姆来自英国。",
+       "acceptedChinese": [
+        "英国"
+       ],
+       "acceptedEnglish": [
+        "britain"
+       ]
+      },
+      {
+       "english": "British",
+       "chinese": "英国的；英国人的",
+       "partOfSpeech": "adj.",
+       "example": "He was born in Japan, but his parents are British.",
+       "translation": "他出生在日本，但父母是英国人。",
+       "acceptedChinese": [
+        "英国的；英国人的",
+        "英国的",
+        "英国人的"
+       ],
+       "acceptedEnglish": [
+        "british"
+       ]
+      },
+      {
+       "english": "ceremony",
+       "chinese": "典礼；仪式",
+       "partOfSpeech": "n.",
+       "example": "I will attend Tom’s wedding ceremony tomorrow.",
+       "translation": "我明天要参加汤姆的结婚典礼。",
+       "acceptedChinese": [
+        "典礼；仪式",
+        "典礼",
+        "仪式"
+       ],
+       "acceptedEnglish": [
+        "ceremony"
+       ]
+      },
+      {
+       "english": "funny",
+       "chinese": "有趣的；好笑的",
+       "partOfSpeech": "adj.",
+       "example": "Do you remember any funny stories about work?",
+       "translation": "你能想起来工作上的什么趣事吗？ I know he is just being funny. 我知道他只不过在逗乐子。",
+       "acceptedChinese": [
+        "有趣的；好笑的",
+        "有趣的",
+        "好笑的"
+       ],
+       "acceptedEnglish": [
+        "funny"
+       ]
+      },
+      {
+       "english": "official",
+       "chinese": "官方的，正式的",
+       "partOfSpeech": "adj.",
+       "example": "You will have to get official permission first.",
+       "translation": "你必须先得到正式的许可。",
+       "acceptedChinese": [
+        "官方的，正式的",
+        "官方的",
+        "正式的"
+       ],
+       "acceptedEnglish": [
+        "official"
+       ]
+      },
+      {
+       "english": "spy",
+       "chinese": "间谍；密探",
+       "partOfSpeech": "n.",
+       "example": "He was a foreign spy.",
+       "translation": "他是个外国间谍。",
+       "acceptedChinese": [
+        "间谍；密探",
+        "间谍",
+        "密探"
+       ],
+       "acceptedEnglish": [
+        "spy"
+       ]
+      },
+      {
+       "english": "terrible",
+       "chinese": "糟糕的；可怕的",
+       "partOfSpeech": "adj.",
+       "example": "It was a terrible experience.",
+       "translation": "这是一次糟糕的经历。 The food was terrible. 食物糟透了。",
+       "acceptedChinese": [
+        "糟糕的；可怕的",
+        "糟糕的",
+        "可怕的"
+       ],
+       "acceptedEnglish": [
+        "terrible"
+       ]
+      },
+      {
+       "english": "usual",
+       "chinese": "通常的；惯常的",
+       "partOfSpeech": "adj.",
+       "example": "He asked some usual questions",
+       "translation": "他问了一些寻常的问题。 We will meet at the usual time. 我们还是在老时间见面。",
+       "acceptedChinese": [
+        "通常的；惯常的",
+        "通常的",
+        "惯常的"
+       ],
+       "acceptedEnglish": [
+        "usual"
+       ]
+      },
+      {
+       "english": "waterproof",
+       "chinese": "防水的",
+       "partOfSpeech": "adj.",
+       "example": "I need to buy a waterproof clothing.",
+       "translation": "我需要买一件防水衣。 An umbrella should be waterproof. 雨伞应能防水。",
+       "acceptedChinese": [
+        "防水的"
+       ],
+       "acceptedEnglish": [
+        "waterproof"
+       ]
+      },
+      {
+       "english": "weapon",
+       "chinese": "武器；兵器",
+       "partOfSpeech": "n.",
+       "example": "The police are still looking for the murder weapon.",
+       "translation": "警方还在寻找凶器。",
+       "acceptedChinese": [
+        "武器；兵器",
+        "武器",
+        "兵器"
+       ],
+       "acceptedEnglish": [
+        "weapon"
+       ]
+      },
+      {
+       "english": "rain cats and dogs",
+       "chinese": "倾盆大雨",
+       "partOfSpeech": "",
+       "example": "It rains cats and dogs.",
+       "translation": "大雨倾盆。",
+       "acceptedChinese": [
+        "倾盆大雨"
+       ],
+       "acceptedEnglish": [
+        "rain cats and dogs"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base1-unit-3",
+     "title": "Unit 3",
+     "words": [
+      {
+       "english": "delicious",
+       "chinese": "美味的；可口的",
+       "partOfSpeech": "adj.",
+       "example": "The beef tastes delicious.",
+       "translation": "牛肉美味可口。",
+       "acceptedChinese": [
+        "美味的；可口的",
+        "美味的",
+        "可口的"
+       ],
+       "acceptedEnglish": [
+        "delicious"
+       ]
+      },
+      {
+       "english": "dessert",
+       "chinese": "甜食；甜点",
+       "partOfSpeech": "n.",
+       "example": "What’s for dessert?",
+       "translation": "餐后甜点吃什么？",
+       "acceptedChinese": [
+        "甜食；甜点",
+        "甜食",
+        "甜点"
+       ],
+       "acceptedEnglish": [
+        "dessert"
+       ]
+      },
+      {
+       "english": "pasta",
+       "chinese": "意大利面食",
+       "partOfSpeech": "n.",
+       "example": "The Wuhan people prefer hot dry noodles to pasta for breakfast.",
+       "translation": "武汉人早餐的时候更喜欢吃热干面，而不是意大利面。",
+       "acceptedChinese": [
+        "意大利面食"
+       ],
+       "acceptedEnglish": [
+        "pasta"
+       ]
+      },
+      {
+       "english": "salad",
+       "chinese": "色拉",
+       "partOfSpeech": "n.",
+       "example": "I am not fond of salad.",
+       "translation": "我不喜欢吃沙拉。",
+       "acceptedChinese": [
+        "色拉"
+       ],
+       "acceptedEnglish": [
+        "salad"
+       ]
+      },
+      {
+       "english": "soda",
+       "chinese": "汽水；苏打水",
+       "partOfSpeech": "n.",
+       "example": "He had a soda just now.",
+       "translation": "他刚刚喝了一瓶汽水。",
+       "acceptedChinese": [
+        "汽水；苏打水",
+        "汽水",
+        "苏打水"
+       ],
+       "acceptedEnglish": [
+        "soda"
+       ]
+      },
+      {
+       "english": "sugar",
+       "chinese": "糖",
+       "partOfSpeech": "n.",
+       "example": "How many sugars do you need in your tea?",
+       "translation": "你茶里要放几块方糖？",
+       "acceptedChinese": [
+        "糖"
+       ],
+       "acceptedEnglish": [
+        "sugar"
+       ]
+      },
+      {
+       "english": "vegetable",
+       "chinese": "蔬 菜",
+       "partOfSpeech": "n.",
+       "example": "The children don’t eat enough vegetables.",
+       "translation": "孩子们吃的蔬菜不够。",
+       "acceptedChinese": [
+        "蔬 菜"
+       ],
+       "acceptedEnglish": [
+        "vegetable"
+       ]
+      },
+      {
+       "english": "French fries",
+       "chinese": "炸马铃薯条",
+       "partOfSpeech": "",
+       "example": "Tom likes French fries.",
+       "translation": "汤姆喜欢吃炸马铃薯条。",
+       "acceptedChinese": [
+        "炸马铃薯条"
+       ],
+       "acceptedEnglish": [
+        "french fries"
+       ]
+      },
+      {
+       "english": "iced tea",
+       "chinese": "冰茶",
+       "partOfSpeech": "",
+       "example": "Give me a cup of iced tea.",
+       "translation": "给我一杯冰茶。",
+       "acceptedChinese": [
+        "冰茶"
+       ],
+       "acceptedEnglish": [
+        "iced tea"
+       ]
+      },
+      {
+       "english": "lose weight",
+       "chinese": "减肥",
+       "partOfSpeech": "",
+       "example": "She is trying to lose weight.",
+       "translation": "她正在设法减肥。",
+       "acceptedChinese": [
+        "减肥"
+       ],
+       "acceptedEnglish": [
+        "lose weight"
+       ]
+      },
+      {
+       "english": "cheeseburger",
+       "chinese": "干酪汉堡包",
+       "partOfSpeech": "n.",
+       "example": "I ordered a cheeseburger.",
+       "translation": "我点了一个干酪汉堡包。",
+       "acceptedChinese": [
+        "干酪汉堡包"
+       ],
+       "acceptedEnglish": [
+        "cheeseburger"
+       ]
+      },
+      {
+       "english": "chip",
+       "chinese": "（ 常用复数）炸薯片",
+       "partOfSpeech": "n.",
+       "example": "All main courses are served with chips.",
+       "translation": "所有的主菜都配有炸薯片。",
+       "acceptedChinese": [
+        "炸薯片",
+        "（ 常用复数）炸薯片"
+       ],
+       "acceptedEnglish": [
+        "chip"
+       ]
+      },
+      {
+       "english": "menu",
+       "chinese": "菜单",
+       "partOfSpeech": "n.",
+       "example": "What’s on the menu?",
+       "translation": "菜单上有什么菜？",
+       "acceptedChinese": [
+        "菜单"
+       ],
+       "acceptedEnglish": [
+        "menu"
+       ]
+      },
+      {
+       "english": "sauce",
+       "chinese": "酱汁；调味汁",
+       "partOfSpeech": "n.",
+       "example": "I want orange sauce.",
+       "translation": "我想要橘子酱。",
+       "acceptedChinese": [
+        "酱汁；调味汁",
+        "酱汁",
+        "调味汁"
+       ],
+       "acceptedEnglish": [
+        "sauce"
+       ]
+      },
+      {
+       "english": "slice",
+       "chinese": "薄片；切片 v. 把（食物）切成薄片",
+       "partOfSpeech": "n.",
+       "example": "Please cut the bread in thin slices.",
+       "translation": "请把面包切成薄片。",
+       "acceptedChinese": [
+        "薄片；切片 v. 把切成薄片",
+        "薄片",
+        "切片 v. 把切成薄片",
+        "薄片；切片 v. 把（食物）切成薄片"
+       ],
+       "acceptedEnglish": [
+        "slice"
+       ]
+      },
+      {
+       "english": "special",
+       "chinese": "特色菜；特价",
+       "partOfSpeech": "n.",
+       "example": "There are daily specials to choose from.",
+       "translation": "每天有特色菜供选择。",
+       "acceptedChinese": [
+        "特色菜；特价",
+        "特色菜",
+        "特价"
+       ],
+       "acceptedEnglish": [
+        "special"
+       ]
+      },
+      {
+       "english": "taco",
+       "chinese": "墨西哥玉米薄饼卷",
+       "partOfSpeech": "n.",
+       "example": "My favorite food is taco.",
+       "translation": "我最爱的食物是墨西哥玉米薄饼卷。",
+       "acceptedChinese": [
+        "墨西哥玉米薄饼卷"
+       ],
+       "acceptedEnglish": [
+        "taco"
+       ]
+      },
+      {
+       "english": "thirsty",
+       "chinese": "口渴的",
+       "partOfSpeech": "adj.",
+       "example": "I am so thirsty and I need water.",
+       "translation": "我好渴我需要喝水。",
+       "acceptedChinese": [
+        "口渴的"
+       ],
+       "acceptedEnglish": [
+        "thirsty"
+       ]
+      },
+      {
+       "english": "vanilla",
+       "chinese": "香草味的",
+       "partOfSpeech": "adj.",
+       "example": "Ann likes vanilla ice cream.",
+       "translation": "安娜喜欢香草味的冰淇淋。",
+       "acceptedChinese": [
+        "香草味的"
+       ],
+       "acceptedEnglish": [
+        "vanilla"
+       ]
+      },
+      {
+       "english": "a slice of",
+       "chinese": "一片",
+       "partOfSpeech": "",
+       "example": "Anna ate a slice of bread and butter for breakfast.",
+       "translation": "安娜早餐吃了一片涂黄油的面包。",
+       "acceptedChinese": [
+        "一片"
+       ],
+       "acceptedEnglish": [
+        "a slice of"
+       ]
+      },
+      {
+       "english": "knock yourself out",
+       "chinese": "随便；别客气",
+       "partOfSpeech": "",
+       "example": "—Could you give me your pencil for a while?",
+       "translation": "能借你的铅笔用一下吗？ —Knock yourself out. My pencil is on the table. 随意，我的铅笔就在桌子上。",
+       "acceptedChinese": [
+        "随便；别客气",
+        "随便",
+        "别客气"
+       ],
+       "acceptedEnglish": [
+        "knock yourself out"
+       ]
+      },
+      {
+       "english": "bake",
+       "chinese": "烤；烘",
+       "partOfSpeech": "v.",
+       "example": "I am baking a cake for my mother.",
+       "translation": "我在给我妈妈做蛋糕。",
+       "acceptedChinese": [
+        "烤；烘",
+        "烤",
+        "烘"
+       ],
+       "acceptedEnglish": [
+        "bake"
+       ]
+      },
+      {
+       "english": "cocoa",
+       "chinese": "可可粉；可可饮料",
+       "partOfSpeech": "n.",
+       "example": "I want a mug of cocoa.",
+       "translation": "我要一大杯热可可饮料。",
+       "acceptedChinese": [
+        "可可粉；可可饮料",
+        "可可粉",
+        "可可饮料"
+       ],
+       "acceptedEnglish": [
+        "cocoa"
+       ]
+      },
+      {
+       "english": "contain",
+       "chinese": "包含；含有",
+       "partOfSpeech": "v.",
+       "example": "The can contains milk.",
+       "translation": "罐里装的是牛奶。 This drink doesn’t contain any alcohol. 这种饮料不含任何酒精。",
+       "acceptedChinese": [
+        "包含；含有",
+        "包含",
+        "含有"
+       ],
+       "acceptedEnglish": [
+        "contain"
+       ]
+      },
+      {
+       "english": "ingredient",
+       "chinese": "（烹调用的）食材",
+       "partOfSpeech": "n.",
+       "example": "Combine all the ingredients in a large bowl.",
+       "translation": "把所有原料都放在一个大碗里。",
+       "acceptedChinese": [
+        "食材",
+        "（烹调用的）食材"
+       ],
+       "acceptedEnglish": [
+        "ingredient"
+       ]
+      },
+      {
+       "english": "luxury",
+       "chinese": "奢华；奢侈",
+       "partOfSpeech": "n.",
+       "example": "He stays in a luxury hotel.",
+       "translation": "他住在一个豪华酒店。",
+       "acceptedChinese": [
+        "奢华；奢侈",
+        "奢华",
+        "奢侈"
+       ],
+       "acceptedEnglish": [
+        "luxury"
+       ]
+      },
+      {
+       "english": "natural",
+       "chinese": "天然的；自然的",
+       "partOfSpeech": "adj.",
+       "example": "All the fibers are natural.",
+       "translation": "所有这些纤维都是天然的。",
+       "acceptedChinese": [
+        "天然的；自然的",
+        "天然的",
+        "自然的"
+       ],
+       "acceptedEnglish": [
+        "natural"
+       ]
+      },
+      {
+       "english": "nut",
+       "chinese": "坚果（仁）",
+       "partOfSpeech": "n.",
+       "example": "Please buy some nuts.",
+       "translation": "请买些坚果。",
+       "acceptedChinese": [
+        "坚果",
+        "坚果（仁）"
+       ],
+       "acceptedEnglish": [
+        "nut"
+       ]
+      },
+      {
+       "english": "oak",
+       "chinese": "橡木；橡树",
+       "partOfSpeech": "n.",
+       "example": "Ships used to be made of oak.",
+       "translation": "以前的船是由橡木制成的。",
+       "acceptedChinese": [
+        "橡木；橡树",
+        "橡木",
+        "橡树"
+       ],
+       "acceptedEnglish": [
+        "oak"
+       ]
+      },
+      {
+       "english": "organic",
+       "chinese": "有机的；不使用化肥的",
+       "partOfSpeech": "adj.",
+       "example": "I want to buy some organic vegetables.",
+       "translation": "我想买一些有机蔬菜。",
+       "acceptedChinese": [
+        "有机的；不使用化肥的",
+        "有机的",
+        "不使用化肥的"
+       ],
+       "acceptedEnglish": [
+        "organic"
+       ]
+      },
+      {
+       "english": "pesticide",
+       "chinese": "杀虫剂；农药",
+       "partOfSpeech": "n.",
+       "example": "We have to use pesticide.",
+       "translation": "我们需要使用杀虫剂。",
+       "acceptedChinese": [
+        "杀虫剂；农药",
+        "杀虫剂",
+        "农药"
+       ],
+       "acceptedEnglish": [
+        "pesticide"
+       ]
+      },
+      {
+       "english": "ripen",
+       "chinese": "（使）成熟",
+       "partOfSpeech": "v.",
+       "example": "The grapes has ripened on the vine.",
+       "translation": "藤上的葡萄熟了。",
+       "acceptedChinese": [
+        "成熟",
+        "（使）成熟"
+       ],
+       "acceptedEnglish": [
+        "ripen"
+       ]
+      },
+      {
+       "english": "salmon",
+       "chinese": "鲑鱼（肉）；三文鱼（肉）",
+       "partOfSpeech": "n.",
+       "example": "Tom caught a salmon yesterday.",
+       "translation": "汤姆昨天抓到了一条鲑鱼。",
+       "acceptedChinese": [
+        "鲑鱼；三文鱼",
+        "鲑鱼",
+        "三文鱼",
+        "鲑鱼（肉）；三文鱼（肉）"
+       ],
+       "acceptedEnglish": [
+        "salmon"
+       ]
+      },
+      {
+       "english": "smoked",
+       "chinese": "烟熏的",
+       "partOfSpeech": "adj.",
+       "example": "He is cooking smoked sausage.",
+       "translation": "他正在做熏香肠。",
+       "acceptedChinese": [
+        "烟熏的"
+       ],
+       "acceptedEnglish": [
+        "smoked"
+       ]
+      },
+      {
+       "english": "vitamin",
+       "chinese": "维生素",
+       "partOfSpeech": "n.",
+       "example": "Vitamin is very important to our health.",
+       "translation": "维生素对我们的健康很重要。",
+       "acceptedChinese": [
+        "维生素"
+       ],
+       "acceptedEnglish": [
+        "vitamin"
+       ]
+      },
+      {
+       "english": "baked beans（",
+       "chinese": "加番茄酱的）烘豆",
+       "partOfSpeech": "",
+       "example": "I ordered baked beans.",
+       "translation": "我点了烘豆。",
+       "acceptedChinese": [
+        "加番茄酱的）烘豆"
+       ],
+       "acceptedEnglish": [
+        "baked beans（"
+       ]
+      },
+      {
+       "english": "free from",
+       "chinese": "没有；免于",
+       "partOfSpeech": "",
+       "example": "You are free from blame.",
+       "translation": "你没有过错。 This food is free from artificial colors. 这个食物不含人工色素。",
+       "acceptedChinese": [
+        "没有；免于",
+        "没有",
+        "免于"
+       ],
+       "acceptedEnglish": [
+        "free from"
+       ]
+      },
+      {
+       "english": "in the wild",
+       "chinese": "处于野生状态",
+       "partOfSpeech": "",
+       "example": "This animal lives out in the wild.",
+       "translation": "这个动物生活在野外。",
+       "acceptedChinese": [
+        "处于野生状态"
+       ],
+       "acceptedEnglish": [
+        "in the wild"
+       ]
+      },
+      {
+       "english": "rich in",
+       "chinese": "富含",
+       "partOfSpeech": "",
+       "example": "This country is rich in resources.",
+       "translation": "这个国家资源丰富。",
+       "acceptedChinese": [
+        "富含"
+       ],
+       "acceptedEnglish": [
+        "rich in"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base1-unit-4",
+     "title": "Unit 4",
+     "words": [
+      {
+       "english": "actually",
+       "chinese": "实际上；事实上",
+       "partOfSpeech": "adv.",
+       "example": "What did she actually say?",
+       "translation": "她到底是怎么说的？ It’s not actually raining now. 其实现在并没有下雨。",
+       "acceptedChinese": [
+        "实际上；事实上",
+        "实际上",
+        "事实上"
+       ],
+       "acceptedEnglish": [
+        "actually"
+       ]
+      },
+      {
+       "english": "discount",
+       "chinese": "折扣",
+       "partOfSpeech": "n.",
+       "example": "They were selling everything at a discount.",
+       "translation": "他们销售的所有商品都打折。",
+       "acceptedChinese": [
+        "折扣"
+       ],
+       "acceptedEnglish": [
+        "discount"
+       ]
+      },
+      {
+       "english": "jacket",
+       "chinese": "夹克；上衣",
+       "partOfSpeech": "n.",
+       "example": "Tom wants to buy a jacket.",
+       "translation": "汤姆想买一件夹克。",
+       "acceptedChinese": [
+        "夹克；上衣",
+        "夹克",
+        "上衣"
+       ],
+       "acceptedEnglish": [
+        "jacket"
+       ]
+      },
+      {
+       "english": "manager",
+       "chinese": "经理；管理者",
+       "partOfSpeech": "n.",
+       "example": "He is a bank manager",
+       "translation": "他是银行经理。",
+       "acceptedChinese": [
+        "经理；管理者",
+        "经理",
+        "管理者"
+       ],
+       "acceptedEnglish": [
+        "manager"
+       ]
+      },
+      {
+       "english": "pants",
+       "chinese": "裤子",
+       "partOfSpeech": "n.",
+       "example": "She was wearing blue pants.",
+       "translation": "她穿着蓝色的裤子。",
+       "acceptedChinese": [
+        "裤子"
+       ],
+       "acceptedEnglish": [
+        "pants"
+       ]
+      },
+      {
+       "english": "price",
+       "chinese": "价格；价钱",
+       "partOfSpeech": "n.",
+       "example": "What’s the price of this book?",
+       "translation": "这本书多少钱？",
+       "acceptedChinese": [
+        "价格；价钱",
+        "价格",
+        "价钱"
+       ],
+       "acceptedEnglish": [
+        "price"
+       ]
+      },
+      {
+       "english": "salesclerk",
+       "chinese": "售货员；店员",
+       "partOfSpeech": "n.",
+       "example": "I got a part-time job as a clerk.",
+       "translation": "我找到一个售货员的兼职工作。",
+       "acceptedChinese": [
+        "售货员；店员",
+        "售货员",
+        "店员"
+       ],
+       "acceptedEnglish": [
+        "salesclerk"
+       ]
+      },
+      {
+       "english": "a good deal",
+       "chinese": "合算的买卖",
+       "partOfSpeech": "",
+       "example": "I got a good deal on the car.",
+       "translation": "我这辆小汽车买得很划算。",
+       "acceptedChinese": [
+        "合算的买卖"
+       ],
+       "acceptedEnglish": [
+        "a good deal"
+       ]
+      },
+      {
+       "english": "check out sth.",
+       "chinese": "看一看；检查",
+       "partOfSpeech": "",
+       "example": "Check out the new website. It’s so good.",
+       "translation": "看一看这新网站，简直太棒了。",
+       "acceptedChinese": [
+        "看一看；检查",
+        "看一看",
+        "检查"
+       ],
+       "acceptedEnglish": [
+        "check out sth.",
+        "check out sth"
+       ]
+      },
+      {
+       "english": "definitely",
+       "chinese": "确定地；肯定地",
+       "partOfSpeech": "adv.",
+       "example": "I definitely remember sending the letter.",
+       "translation": "我记得这封信肯定发出去了。",
+       "acceptedChinese": [
+        "确定地；肯定地",
+        "确定地",
+        "肯定地"
+       ],
+       "acceptedEnglish": [
+        "definitely"
+       ]
+      },
+      {
+       "english": "exactly",
+       "chinese": "正是如此；精确地",
+       "partOfSpeech": "adv.",
+       "example": "That’s exactly what I expected.",
+       "translation": "这正是我所期待的。",
+       "acceptedChinese": [
+        "正是如此；精确地",
+        "正是如此",
+        "精确地"
+       ],
+       "acceptedEnglish": [
+        "exactly"
+       ]
+      },
+      {
+       "english": "introduce",
+       "chinese": "介绍；提出",
+       "partOfSpeech": "v.",
+       "example": "Let me introduce myself. I am Anna.",
+       "translation": "自我介绍一下，我是安娜。",
+       "acceptedChinese": [
+        "介绍；提出",
+        "介绍",
+        "提出"
+       ],
+       "acceptedEnglish": [
+        "introduce"
+       ]
+      },
+      {
+       "english": "medium",
+       "chinese": "中号的；中等的",
+       "partOfSpeech": "adj.",
+       "example": "—What size shirt does he wear? —Medium.",
+       "translation": "—他穿多大号的衬衫？ —中号。",
+       "acceptedChinese": [
+        "中号的；中等的",
+        "中号的",
+        "中等的"
+       ],
+       "acceptedEnglish": [
+        "medium"
+       ]
+      },
+      {
+       "english": "normal",
+       "chinese": "正常的；正规的",
+       "partOfSpeech": "adj.",
+       "example": "His temperature is normal.",
+       "translation": "他的体温正常。",
+       "acceptedChinese": [
+        "正常的；正规的",
+        "正常的",
+        "正规的"
+       ],
+       "acceptedEnglish": [
+        "normal"
+       ]
+      },
+      {
+       "english": "per",
+       "chinese": "每（表数量、价格、时间等）",
+       "partOfSpeech": "prep.",
+       "example": "He earns $1200 per week.",
+       "translation": "他每周挣1200美元。",
+       "acceptedChinese": [
+        "每",
+        "每（表数量、价格、时间等）"
+       ],
+       "acceptedEnglish": [
+        "per"
+       ]
+      },
+      {
+       "english": "promote",
+       "chinese": "晋升；促销",
+       "partOfSpeech": "v.",
+       "example": "He was promoted to the rank of captain.",
+       "translation": "他被提升为上尉。",
+       "acceptedChinese": [
+        "晋升；促销",
+        "晋升",
+        "促销"
+       ],
+       "acceptedEnglish": [
+        "promote"
+       ]
+      },
+      {
+       "english": "sale",
+       "chinese": "卖；销售",
+       "partOfSpeech": "n. & v.",
+       "example": "The use and sale of guns are illegal.",
+       "translation": "使用和销售枪支是违法的。",
+       "acceptedChinese": [
+        "卖；销售",
+        "卖",
+        "销售"
+       ],
+       "acceptedEnglish": [
+        "sale"
+       ]
+      },
+      {
+       "english": "suit",
+       "chinese": "套装",
+       "partOfSpeech": "n.",
+       "example": "Emily needs to buy a business suit.",
+       "translation": "艾米丽需要买一套商务套装。",
+       "acceptedChinese": [
+        "套装"
+       ],
+       "acceptedEnglish": [
+        "suit"
+       ]
+      },
+      {
+       "english": "tag",
+       "chinese": "标签；标牌",
+       "partOfSpeech": "n.",
+       "example": "Each coat in the store has a tag.",
+       "translation": "店里的每件衣服都有标签。",
+       "acceptedChinese": [
+        "标签；标牌",
+        "标签",
+        "标牌"
+       ],
+       "acceptedEnglish": [
+        "tag"
+       ]
+      },
+      {
+       "english": "technician",
+       "chinese": "技师；技术人员",
+       "partOfSpeech": "n.",
+       "example": "He is a technician.",
+       "translation": "他是一个技师。",
+       "acceptedChinese": [
+        "技师；技术人员",
+        "技师",
+        "技术人员"
+       ],
+       "acceptedEnglish": [
+        "technician"
+       ]
+      },
+      {
+       "english": "depend on",
+       "chinese": "取决于",
+       "partOfSpeech": "",
+       "example": "It would depend on the circumstance.",
+       "translation": "这要视情况而定。",
+       "acceptedChinese": [
+        "取决于"
+       ],
+       "acceptedEnglish": [
+        "depend on"
+       ]
+      },
+      {
+       "english": "dress shirt（",
+       "chinese": "男士）礼服衬衫",
+       "partOfSpeech": "",
+       "example": "I bought a dress shirt for my boy friend.",
+       "translation": "我给我男友买了一件礼服衬衫。",
+       "acceptedChinese": [
+        "男士）礼服衬衫"
+       ],
+       "acceptedEnglish": [
+        "dress shirt（"
+       ]
+      },
+      {
+       "english": "go with",
+       "chinese": "与……相配",
+       "partOfSpeech": "",
+       "example": "These shoes don’t go with the dress.",
+       "translation": "这双鞋子与这身服装不搭。",
+       "acceptedChinese": [
+        "与……相配"
+       ],
+       "acceptedEnglish": [
+        "go with"
+       ]
+      },
+      {
+       "english": "on sale",
+       "chinese": "促销；减价",
+       "partOfSpeech": "",
+       "example": "The new product is now on sale.",
+       "translation": "新产品现在正在促销。",
+       "acceptedChinese": [
+        "促销；减价",
+        "促销",
+        "减价"
+       ],
+       "acceptedEnglish": [
+        "on sale"
+       ]
+      },
+      {
+       "english": "pay for",
+       "chinese": "支付",
+       "partOfSpeech": "",
+       "example": "I paid good money for this jacket.",
+       "translation": "这件夹克是我花大价钱买的。",
+       "acceptedChinese": [
+        "支付"
+       ],
+       "acceptedEnglish": [
+        "pay for"
+       ]
+      },
+      {
+       "english": "bargain",
+       "chinese": "讲价钱；讨价还价",
+       "partOfSpeech": "v.",
+       "example": "I refuse to bargain over the price.",
+       "translation": "我拒绝讨价还价。",
+       "acceptedChinese": [
+        "讲价钱；讨价还价",
+        "讲价钱",
+        "讨价还价"
+       ],
+       "acceptedEnglish": [
+        "bargain"
+       ]
+      },
+      {
+       "english": "buyer",
+       "chinese": "买主；买方",
+       "partOfSpeech": "n.",
+       "example": "Have you found a buyer for your house?",
+       "translation": "你的房子找到买主了吗？",
+       "acceptedChinese": [
+        "买主；买方",
+        "买主",
+        "买方"
+       ],
+       "acceptedEnglish": [
+        "buyer"
+       ]
+      },
+      {
+       "english": "cash",
+       "chinese": "现金；现款",
+       "partOfSpeech": "n.",
+       "example": "How much cash do you have with you?",
+       "translation": "你身上带着多少现金？",
+       "acceptedChinese": [
+        "现金；现款",
+        "现金",
+        "现款"
+       ],
+       "acceptedEnglish": [
+        "cash"
+       ]
+      },
+      {
+       "english": "seller",
+       "chinese": "卖方",
+       "partOfSpeech": "n.",
+       "example": "The little girl is a flower seller.",
+       "translation": "这个小姑娘是卖花的。",
+       "acceptedChinese": [
+        "卖方"
+       ],
+       "acceptedEnglish": [
+        "seller"
+       ]
+      },
+      {
+       "english": "tip",
+       "chinese": "建议；窍门",
+       "partOfSpeech": "n.",
+       "example": "Thank you for your tips on how to surf the Internet.",
+       "translation": "谢谢你教我如何上网。",
+       "acceptedChinese": [
+        "建议；窍门",
+        "建议",
+        "窍门"
+       ],
+       "acceptedEnglish": [
+        "tip"
+       ]
+      },
+      {
+       "english": "department store",
+       "chinese": "百货公司；百货商店",
+       "partOfSpeech": "",
+       "example": "Tom and I went to the department store today.",
+       "translation": "汤姆和我今天去了百货公司。",
+       "acceptedChinese": [
+        "百货公司；百货商店",
+        "百货公司",
+        "百货商店"
+       ],
+       "acceptedEnglish": [
+        "department store"
+       ]
+      },
+      {
+       "english": "move down to",
+       "chinese": "调低至",
+       "partOfSpeech": "",
+       "example": "We have to move this student down to an easier class.",
+       "translation": "我们得把这个学生调到慢班去。",
+       "acceptedChinese": [
+        "调低至"
+       ],
+       "acceptedEnglish": [
+        "move down to"
+       ]
+      },
+      {
+       "english": "start from",
+       "chinese": "从……开始",
+       "partOfSpeech": "",
+       "example": "This project starts from raising money.",
+       "translation": "这个工程从筹钱开始。 I told him the whole story, from start to finish. 我把这事从头到尾全跟他说了。",
+       "acceptedChinese": [
+        "从……开始"
+       ],
+       "acceptedEnglish": [
+        "start from"
+       ]
+      },
+      {
+       "english": "walk away",
+       "chinese": "走开；离去",
+       "partOfSpeech": "",
+       "example": "When she spoke rudely, he walked away from her.",
+       "translation": "她口出恶语时，他就索性走开。",
+       "acceptedChinese": [
+        "走开；离去",
+        "走开",
+        "离去"
+       ],
+       "acceptedEnglish": [
+        "walk away"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base1-unit-5",
+     "title": "Unit 5",
+     "words": [
+      {
+       "english": "college",
+       "chinese": "大学；专科学校",
+       "partOfSpeech": "n.",
+       "example": "She is at college.",
+       "translation": "她在大学读书。",
+       "acceptedChinese": [
+        "大学；专科学校",
+        "大学",
+        "专科学校"
+       ],
+       "acceptedEnglish": [
+        "college"
+       ]
+      },
+      {
+       "english": "expert",
+       "chinese": "专家；行家",
+       "partOfSpeech": "n.",
+       "example": "He is an expert in economics.",
+       "translation": "他是个经济学专家。",
+       "acceptedChinese": [
+        "专家；行家",
+        "专家",
+        "行家"
+       ],
+       "acceptedEnglish": [
+        "expert"
+       ]
+      },
+      {
+       "english": "hospital",
+       "chinese": "医院",
+       "partOfSpeech": "n.",
+       "example": "I need to go to the hospital.",
+       "translation": "我需要去医院。",
+       "acceptedChinese": [
+        "医院"
+       ],
+       "acceptedEnglish": [
+        "hospital"
+       ]
+      },
+      {
+       "english": "mall",
+       "chinese": "购物中心；商场",
+       "partOfSpeech": "n.",
+       "example": "Let’s go to the mall.",
+       "translation": "我们去商场吧。",
+       "acceptedChinese": [
+        "购物中心；商场",
+        "购物中心",
+        "商场"
+       ],
+       "acceptedEnglish": [
+        "mall"
+       ]
+      },
+      {
+       "english": "miss",
+       "chinese": "错过",
+       "partOfSpeech": "v.",
+       "example": "The house is at the next corner; you can’t miss it.",
+       "translation": "那房子就在下一个拐角，你不会错过的。",
+       "acceptedChinese": [
+        "错过"
+       ],
+       "acceptedEnglish": [
+        "miss"
+       ]
+      },
+      {
+       "english": "schedule",
+       "chinese": "时刻表；日程表",
+       "partOfSpeech": "n.",
+       "example": "What’s your schedule tomorrow?",
+       "translation": "你明天有什么安排？",
+       "acceptedChinese": [
+        "时刻表；日程表",
+        "时刻表",
+        "日程表"
+       ],
+       "acceptedEnglish": [
+        "schedule"
+       ]
+      },
+      {
+       "english": "street",
+       "chinese": "街道；大街",
+       "partOfSpeech": "n.",
+       "example": "She lives in Oxford street.",
+       "translation": "她住在牛津街。",
+       "acceptedChinese": [
+        "街道；大街",
+        "街道",
+        "大街"
+       ],
+       "acceptedEnglish": [
+        "street"
+       ]
+      },
+      {
+       "english": "town",
+       "chinese": "城镇",
+       "partOfSpeech": "n.",
+       "example": "He lives in a small town in China.",
+       "translation": "他住在中国的一个小镇上。",
+       "acceptedChinese": [
+        "城镇"
+       ],
+       "acceptedEnglish": [
+        "town"
+       ]
+      },
+      {
+       "english": "visit",
+       "chinese": "看望；拜访",
+       "partOfSpeech": "v.",
+       "example": "I will visit an old friend today.",
+       "translation": "我今天要去看望一个老朋友。",
+       "acceptedChinese": [
+        "看望；拜访",
+        "看望",
+        "拜访"
+       ],
+       "acceptedEnglish": [
+        "visit"
+       ]
+      },
+      {
+       "english": "campus",
+       "chinese": "（大学的）校园",
+       "partOfSpeech": "n.",
+       "example": "Most students live on campus.",
+       "translation": "大部分学生都住在校园里。",
+       "acceptedChinese": [
+        "校园",
+        "（大学的）校园"
+       ],
+       "acceptedEnglish": [
+        "campus"
+       ]
+      },
+      {
+       "english": "coincidence",
+       "chinese": "巧合；同时发生",
+       "partOfSpeech": "n.",
+       "example": "What a coincidence! I wasn’t expecting to see you here.",
+       "translation": "真巧！我没料到会在这里遇见你。",
+       "acceptedChinese": [
+        "巧合；同时发生",
+        "巧合",
+        "同时发生"
+       ],
+       "acceptedEnglish": [
+        "coincidence"
+       ]
+      },
+      {
+       "english": "community college",
+       "chinese": "社区大学",
+       "partOfSpeech": "",
+       "example": "Ann will go to the community college.",
+       "translation": "安娜要去读社区大学。",
+       "acceptedChinese": [
+        "社区大学"
+       ],
+       "acceptedEnglish": [
+        "community college"
+       ]
+      },
+      {
+       "english": "Galleria Mall",
+       "chinese": "加乐利亚购物中心",
+       "partOfSpeech": "",
+       "example": "Let’s go to the Galleria Mall.",
+       "translation": "一起去加乐利亚购物中心吧。",
+       "acceptedChinese": [
+        "加乐利亚购物中心"
+       ],
+       "acceptedEnglish": [
+        "galleria mall"
+       ]
+      },
+      {
+       "english": "get off",
+       "chinese": "下车",
+       "partOfSpeech": "",
+       "example": "I get off at the next stop.",
+       "translation": "我下一站下车。",
+       "acceptedChinese": [
+        "下车"
+       ],
+       "acceptedEnglish": [
+        "get off"
+       ]
+      },
+      {
+       "english": "get to",
+       "chinese": "到达",
+       "partOfSpeech": "",
+       "example": "You must get to school on time.",
+       "translation": "你必须要准时到校。",
+       "acceptedChinese": [
+        "到达"
+       ],
+       "acceptedEnglish": [
+        "get to"
+       ]
+      },
+      {
+       "english": "get used to",
+       "chinese": "适应；习惯于",
+       "partOfSpeech": "",
+       "example": "Henry gets used to Chinese food.",
+       "translation": "亨利开始习惯了中国食物。",
+       "acceptedChinese": [
+        "适应；习惯于",
+        "适应",
+        "习惯于"
+       ],
+       "acceptedEnglish": [
+        "get used to"
+       ]
+      },
+      {
+       "english": "Maple Street",
+       "chinese": "枫叶街",
+       "partOfSpeech": "",
+       "example": "I went to the Maple Street yesterday.",
+       "translation": "我昨天去了枫叶街。",
+       "acceptedChinese": [
+        "枫叶街"
+       ],
+       "acceptedEnglish": [
+        "maple street"
+       ]
+      },
+      {
+       "english": "Oak Street",
+       "chinese": "橡树街",
+       "partOfSpeech": "",
+       "example": "Dan lives on Oak Street.",
+       "translation": "丹生活在橡树街。",
+       "acceptedChinese": [
+        "橡树街"
+       ],
+       "acceptedEnglish": [
+        "oak street"
+       ]
+      },
+      {
+       "english": "pretty soon",
+       "chinese": "不久；很快",
+       "partOfSpeech": "",
+       "example": "I have to find a new apartment pretty soon.",
+       "translation": "我很快就得找个新住处了。",
+       "acceptedChinese": [
+        "不久；很快",
+        "不久",
+        "很快"
+       ],
+       "acceptedEnglish": [
+        "pretty soon"
+       ]
+      },
+      {
+       "english": "blog",
+       "chinese": "网络日志；博客",
+       "partOfSpeech": "n.",
+       "example": "Tom wrote a blog yesterday.",
+       "translation": "汤姆昨天写了篇博客。",
+       "acceptedChinese": [
+        "网络日志；博客",
+        "网络日志",
+        "博客"
+       ],
+       "acceptedEnglish": [
+        "blog"
+       ]
+      },
+      {
+       "english": "book",
+       "chinese": "预订；预约",
+       "partOfSpeech": "v.",
+       "example": "The flight is full booked.",
+       "translation": "这次航班的票已经全部预订完了。",
+       "acceptedChinese": [
+        "预订；预约",
+        "预订",
+        "预约"
+       ],
+       "acceptedEnglish": [
+        "book"
+       ]
+      },
+      {
+       "english": "cyclist",
+       "chinese": "骑自行车者",
+       "partOfSpeech": "n.",
+       "example": "The road was crowded with cyclists.",
+       "translation": "马路上满是骑自行车的人。",
+       "acceptedChinese": [
+        "骑自行车者"
+       ],
+       "acceptedEnglish": [
+        "cyclist"
+       ]
+      },
+      {
+       "english": "destination",
+       "chinese": "目的地；终点",
+       "partOfSpeech": "n.",
+       "example": "It is a popular holiday destination.",
+       "translation": "这是个受欢迎的度假胜地。",
+       "acceptedChinese": [
+        "目的地；终点",
+        "目的地",
+        "终点"
+       ],
+       "acceptedEnglish": [
+        "destination"
+       ]
+      },
+      {
+       "english": "excellent",
+       "chinese": "极好的；卓越的",
+       "partOfSpeech": "adj.",
+       "example": "It is an excellent book.",
+       "translation": "这是一本极好的书。",
+       "acceptedChinese": [
+        "极好的；卓越的",
+        "极好的",
+        "卓越的"
+       ],
+       "acceptedEnglish": [
+        "excellent"
+       ]
+      },
+      {
+       "english": "list",
+       "chinese": "列出",
+       "partOfSpeech": "v.",
+       "example": "Mother listed the items she wanted to buy.",
+       "translation": "妈妈列出了她想买的东西。",
+       "acceptedChinese": [
+        "列出"
+       ],
+       "acceptedEnglish": [
+        "list"
+       ]
+      },
+      {
+       "english": "network",
+       "chinese": "网络；网状系统",
+       "partOfSpeech": "n.",
+       "example": "We have developed marketing networks.",
+       "translation": "我们已经发展了销售网络。",
+       "acceptedChinese": [
+        "网络；网状系统",
+        "网络",
+        "网状系统"
+       ],
+       "acceptedEnglish": [
+        "network"
+       ]
+      },
+      {
+       "english": "parking",
+       "chinese": "停车",
+       "partOfSpeech": "n.",
+       "example": "There is no parking.",
+       "translation": "此处禁止停车。",
+       "acceptedChinese": [
+        "停车"
+       ],
+       "acceptedEnglish": [
+        "parking"
+       ]
+      },
+      {
+       "english": "path",
+       "chinese": "小道；小径",
+       "partOfSpeech": "n.",
+       "example": "We walked along a garden path.",
+       "translation": "我们走在花园小道上。",
+       "acceptedChinese": [
+        "小道；小径",
+        "小道",
+        "小径"
+       ],
+       "acceptedEnglish": [
+        "path"
+       ]
+      },
+      {
+       "english": "sight",
+       "chinese": "风景；名胜",
+       "partOfSpeech": "n.",
+       "example": "We will go to Paris to see the sights.",
+       "translation": "我们将去巴黎看那里的美景。",
+       "acceptedChinese": [
+        "风景；名胜",
+        "风景",
+        "名胜"
+       ],
+       "acceptedEnglish": [
+        "sight"
+       ]
+      },
+      {
+       "english": "stand",
+       "chinese": "出租车站；公共汽车站",
+       "partOfSpeech": "n.",
+       "example": "We are at a stand for taxis.",
+       "translation": "我们在出租车站等出租车。",
+       "acceptedChinese": [
+        "出租车站；公共汽车站",
+        "出租车站",
+        "公共汽车站"
+       ],
+       "acceptedEnglish": [
+        "stand"
+       ]
+      },
+      {
+       "english": "tourist",
+       "chinese": "游客",
+       "partOfSpeech": "n.",
+       "example": "There are many tourists here.",
+       "translation": "这里有许多游客。",
+       "acceptedChinese": [
+        "游客"
+       ],
+       "acceptedEnglish": [
+        "tourist"
+       ]
+      },
+      {
+       "english": "get around",
+       "chinese": "出行；各处走动",
+       "partOfSpeech": "",
+       "example": "She gets around with the help of a stick.",
+       "translation": "她拄着拐杖四处走动。",
+       "acceptedChinese": [
+        "出行；各处走动",
+        "出行",
+        "各处走动"
+       ],
+       "acceptedEnglish": [
+        "get around"
+       ]
+      },
+      {
+       "english": "cable car",
+       "chinese": "缆车；索道车",
+       "partOfSpeech": "",
+       "example": "Visitors can reach destinations by the cable car in San Francisco.",
+       "translation": "游客在旧金山可乘坐缆车到达目的地。",
+       "acceptedChinese": [
+        "缆车；索道车",
+        "缆车",
+        "索道车"
+       ],
+       "acceptedEnglish": [
+        "cable car"
+       ]
+      },
+      {
+       "english": "San Francisco",
+       "chinese": "旧金山",
+       "partOfSpeech": "",
+       "example": "Jim comes from San Francisco.",
+       "translation": "吉姆来自旧金山。",
+       "acceptedChinese": [
+        "旧金山"
+       ],
+       "acceptedEnglish": [
+        "san francisco"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base1-unit-6",
+     "title": "Unit 6",
+     "words": [
+      {
+       "english": "aspirin",
+       "chinese": "阿司匹林（退热镇痛消炎药）",
+       "partOfSpeech": "n.",
+       "example": "Take a couple of aspirin tablets for headache.",
+       "translation": "头痛服两片阿司匹林。",
+       "acceptedChinese": [
+        "阿司匹林",
+        "阿司匹林（退热镇痛消炎药）"
+       ],
+       "acceptedEnglish": [
+        "aspirin"
+       ]
+      },
+      {
+       "english": "drugstore",
+       "chinese": "药店；药房",
+       "partOfSpeech": "n.",
+       "example": "You can buy this medicine in any drugstore.",
+       "translation": "你可以从任何一家药店买到这种药。",
+       "acceptedChinese": [
+        "药店；药房",
+        "药店",
+        "药房"
+       ],
+       "acceptedEnglish": [
+        "drugstore"
+       ]
+      },
+      {
+       "english": "energy",
+       "chinese": "精力；活力",
+       "partOfSpeech": "n.",
+       "example": "She’s always full of energy.",
+       "translation": "她总是充满活力。",
+       "acceptedChinese": [
+        "精力；活力",
+        "精力",
+        "活力"
+       ],
+       "acceptedEnglish": [
+        "energy"
+       ]
+      },
+      {
+       "english": "exercise",
+       "chinese": "运动；锻炼",
+       "partOfSpeech": "v.",
+       "example": "Swimming is a good exercise.",
+       "translation": "游泳是一项有益的运动。",
+       "acceptedChinese": [
+        "运动；锻炼",
+        "运动",
+        "锻炼"
+       ],
+       "acceptedEnglish": [
+        "exercise"
+       ]
+      },
+      {
+       "english": "fix",
+       "chinese": "解决（问题）",
+       "partOfSpeech": "v.",
+       "example": "I’ve fixed the problem.",
+       "translation": "我已经解决了这个问题。",
+       "acceptedChinese": [
+        "解决",
+        "解决（问题）"
+       ],
+       "acceptedEnglish": [
+        "fix"
+       ]
+      },
+      {
+       "english": "headache",
+       "chinese": "头痛",
+       "partOfSpeech": "n.",
+       "example": "I have a bad headache.",
+       "translation": "我头痛得厉害。",
+       "acceptedChinese": [
+        "头痛"
+       ],
+       "acceptedEnglish": [
+        "headache"
+       ]
+      },
+      {
+       "english": "stress",
+       "chinese": "压力；忧虑",
+       "partOfSpeech": "n.",
+       "example": "Louis suffers from stress.",
+       "translation": "路易斯压力很大。",
+       "acceptedChinese": [
+        "压力；忧虑",
+        "压力",
+        "忧虑"
+       ],
+       "acceptedEnglish": [
+        "stress"
+       ]
+      },
+      {
+       "english": "symptom",
+       "chinese": "症状；征兆",
+       "partOfSpeech": "n.",
+       "example": "Fever is a symptom of illness.",
+       "translation": "发烧是一种病症。",
+       "acceptedChinese": [
+        "症状；征兆",
+        "症状",
+        "征兆"
+       ],
+       "acceptedEnglish": [
+        "symptom"
+       ]
+      },
+      {
+       "english": "vital signs",
+       "chinese": "生命体征",
+       "partOfSpeech": "",
+       "example": "All your vital signs are normal.",
+       "translation": "你的生命体征都很正常。",
+       "acceptedChinese": [
+        "生命体征"
+       ],
+       "acceptedEnglish": [
+        "vital signs"
+       ]
+      },
+      {
+       "english": "appreciate",
+       "chinese": "感激；欣赏",
+       "partOfSpeech": "v.",
+       "example": "Your support is greatly appreciated.",
+       "translation": "十分感谢你的支持。",
+       "acceptedChinese": [
+        "感激；欣赏",
+        "感激",
+        "欣赏"
+       ],
+       "acceptedEnglish": [
+        "appreciate"
+       ]
+      },
+      {
+       "english": "backache",
+       "chinese": "背痛",
+       "partOfSpeech": "n.",
+       "example": "I have a bad backache.",
+       "translation": "我背痛得厉害。",
+       "acceptedChinese": [
+        "背痛"
+       ],
+       "acceptedEnglish": [
+        "backache"
+       ]
+      },
+      {
+       "english": "ibuprofen",
+       "chinese": "布洛芬（镇痛药）",
+       "partOfSpeech": "n.",
+       "example": "You need to take ibuprofen.",
+       "translation": "你需要服用布洛芬。",
+       "acceptedChinese": [
+        "布洛芬",
+        "布洛芬（镇痛药）"
+       ],
+       "acceptedEnglish": [
+        "ibuprofen"
+       ]
+      },
+      {
+       "english": "inability",
+       "chinese": "无法；没能力",
+       "partOfSpeech": "n.",
+       "example": "Some families go without medical treatment because of their inability to pay.",
+       "translation": "有些家庭应无力支付医疗费用而得不到治疗。",
+       "acceptedChinese": [
+        "无法；没能力",
+        "无法",
+        "没能力"
+       ],
+       "acceptedEnglish": [
+        "inability"
+       ]
+      },
+      {
+       "english": "reliever",
+       "chinese": "缓解物",
+       "partOfSpeech": "n.",
+       "example": "Exercise is another great stress-reliever.",
+       "translation": "做运动也是一个很好的减压方式。",
+       "acceptedChinese": [
+        "缓解物"
+       ],
+       "acceptedEnglish": [
+        "reliever"
+       ]
+      },
+      {
+       "english": "prescribe",
+       "chinese": "开（药）；给……开处方",
+       "partOfSpeech": "v.",
+       "example": "The doctor prescribed some pills for me.",
+       "translation": "医生给我开了些药。",
+       "acceptedChinese": [
+        "开；给……开处方",
+        "开",
+        "给……开处方",
+        "开（药）；给……开处方"
+       ],
+       "acceptedEnglish": [
+        "prescribe"
+       ]
+      },
+      {
+       "english": "pulse",
+       "chinese": "脉搏",
+       "partOfSpeech": "n.",
+       "example": "I have a rapid pulse.",
+       "translation": "我的脉搏很快。",
+       "acceptedChinese": [
+        "脉搏"
+       ],
+       "acceptedEnglish": [
+        "pulse"
+       ]
+      },
+      {
+       "english": "all the time",
+       "chinese": "始终；一直",
+       "partOfSpeech": "",
+       "example": "They were laughing all the time.",
+       "translation": "他们一直笑个不停。",
+       "acceptedChinese": [
+        "始终；一直",
+        "始终",
+        "一直"
+       ],
+       "acceptedEnglish": [
+        "all the time"
+       ]
+      },
+      {
+       "english": "as prescribed",
+       "chinese": "按处方（使用）",
+       "partOfSpeech": "",
+       "example": "The effectiveness of the drugs depends heavily upon taking them exactly as prescribed.",
+       "translation": "药效很大程度上取决于是否完全按规定服用。",
+       "acceptedChinese": [
+        "按处方",
+        "按处方（使用）"
+       ],
+       "acceptedEnglish": [
+        "as prescribed"
+       ]
+      },
+      {
+       "english": "at least",
+       "chinese": "至少",
+       "partOfSpeech": "",
+       "example": "He drank at least half a bottle of whisky.",
+       "translation": "他至少喝了半瓶威士忌酒。",
+       "acceptedChinese": [
+        "至少"
+       ],
+       "acceptedEnglish": [
+        "at least"
+       ]
+      },
+      {
+       "english": "heart rate",
+       "chinese": "心率",
+       "partOfSpeech": "",
+       "example": "His heart rate is now normal.",
+       "translation": "他的心率现在正常了。",
+       "acceptedChinese": [
+        "心率"
+       ],
+       "acceptedEnglish": [
+        "heart rate"
+       ]
+      },
+      {
+       "english": "pain reliever",
+       "chinese": "止痛药",
+       "partOfSpeech": "",
+       "example": "He needs to take a pain reliever.",
+       "translation": "他需要服用一片止痛药。",
+       "acceptedChinese": [
+        "止痛药"
+       ],
+       "acceptedEnglish": [
+        "pain reliever"
+       ]
+      },
+      {
+       "english": "take one’s pulse",
+       "chinese": "号脉；把脉",
+       "partOfSpeech": "",
+       "example": "The doctor took my pulse.",
+       "translation": "医生给我把了脉。",
+       "acceptedChinese": [
+        "号脉；把脉",
+        "号脉",
+        "把脉"
+       ],
+       "acceptedEnglish": [
+        "take one’s pulse",
+        "take one's pulse"
+       ]
+      },
+      {
+       "english": "accept",
+       "chinese": "接受；承认",
+       "partOfSpeech": "v.",
+       "example": "They offered me a job and I accepted.",
+       "translation": "他们给我提供了一份工作，我接受了。",
+       "acceptedChinese": [
+        "接受；承认",
+        "接受",
+        "承认"
+       ],
+       "acceptedEnglish": [
+        "accept"
+       ]
+      },
+      {
+       "english": "calm",
+       "chinese": "平静的；心平气和的",
+       "partOfSpeech": "adj.",
+       "example": "He remained calm in an emergency situation.",
+       "translation": "他在情况危急时仍始终保持镇静。",
+       "acceptedChinese": [
+        "平静的；心平气和的",
+        "平静的",
+        "心平气和的"
+       ],
+       "acceptedEnglish": [
+        "calm"
+       ]
+      },
+      {
+       "english": "deal with",
+       "chinese": "对付；处理",
+       "partOfSpeech": "",
+       "example": "He’s good at dealing with pressure.",
+       "translation": "他善于应付压力。",
+       "acceptedChinese": [
+        "对付；处理",
+        "对付",
+        "处理"
+       ],
+       "acceptedEnglish": [
+        "deal with"
+       ]
+      },
+      {
+       "english": "fail",
+       "chinese": "失败；未做到",
+       "partOfSpeech": "v.",
+       "example": "I failed to persuade him.",
+       "translation": "我没能说服他。",
+       "acceptedChinese": [
+        "失败；未做到",
+        "失败",
+        "未做到"
+       ],
+       "acceptedEnglish": [
+        "fail"
+       ]
+      },
+      {
+       "english": "ignore",
+       "chinese": "忽视；不理",
+       "partOfSpeech": "v.",
+       "example": "Henry ignored Jack’s question.",
+       "translation": "亨利对杰克的问题置之不理。",
+       "acceptedChinese": [
+        "忽视；不理",
+        "忽视",
+        "不理"
+       ],
+       "acceptedEnglish": [
+        "ignore"
+       ]
+      },
+      {
+       "english": "indeed",
+       "chinese": "真正地；的确",
+       "partOfSpeech": "adv.",
+       "example": "Thank you very much indeed!",
+       "translation": "真的感谢您！",
+       "acceptedChinese": [
+        "真正地；的确",
+        "真正地",
+        "的确"
+       ],
+       "acceptedEnglish": [
+        "indeed"
+       ]
+      },
+      {
+       "english": "lonely",
+       "chinese": "孤独的；寂寞的",
+       "partOfSpeech": "adj.",
+       "example": "There is a lonely old man.",
+       "translation": "那里有个孤单的老人。",
+       "acceptedChinese": [
+        "孤独的；寂寞的",
+        "孤独的",
+        "寂寞的"
+       ],
+       "acceptedEnglish": [
+        "lonely"
+       ]
+      },
+      {
+       "english": "nervous",
+       "chinese": "紧张的；焦虑不安的",
+       "partOfSpeech": "adj.",
+       "example": "I felt nervous before the interview.",
+       "translation": "面试前我感到非常紧张。",
+       "acceptedChinese": [
+        "紧张的；焦虑不安的",
+        "紧张的",
+        "焦虑不安的"
+       ],
+       "acceptedEnglish": [
+        "nervous"
+       ]
+      },
+      {
+       "english": "politely",
+       "chinese": "有礼貌地；客气地",
+       "partOfSpeech": "adv.",
+       "example": "He moved his hat politely when he saw her.",
+       "translation": "他看见她时彬彬有礼地脱帽致敬。",
+       "acceptedChinese": [
+        "有礼貌地；客气地",
+        "有礼貌地",
+        "客气地"
+       ],
+       "acceptedEnglish": [
+        "politely"
+       ]
+      },
+      {
+       "english": "shout",
+       "chinese": "大声喊叫",
+       "partOfSpeech": "v.",
+       "example": "I wish you’d stop shouting at the children.",
+       "translation": "我希望你别再对孩子们大声嚷嚷了。",
+       "acceptedChinese": [
+        "大声喊叫"
+       ],
+       "acceptedEnglish": [
+        "shout"
+       ]
+      },
+      {
+       "english": "totally",
+       "chinese": "完全地；彻底地",
+       "partOfSpeech": "adv.",
+       "example": "This behavior is totally unacceptable.",
+       "translation": "这种行为是完全不能接受的。",
+       "acceptedChinese": [
+        "完全地；彻底地",
+        "完全地",
+        "彻底地"
+       ],
+       "acceptedEnglish": [
+        "totally"
+       ]
+      },
+      {
+       "english": "go with the flow",
+       "chinese": "随大溜；从众",
+       "partOfSpeech": "",
+       "example": "I don’t mind. I’ll just go with the flow.",
+       "translation": "我无所谓，我随大家好了。",
+       "acceptedChinese": [
+        "随大溜；从众",
+        "随大溜",
+        "从众"
+       ],
+       "acceptedEnglish": [
+        "go with the flow"
+       ]
+      },
+      {
+       "english": "keep a clear head",
+       "chinese": "保持清醒的头脑",
+       "partOfSpeech": "",
+       "example": "It is important to keep a clear head.",
+       "translation": "保持清醒的头脑很重要。",
+       "acceptedChinese": [
+        "保持清醒的头脑"
+       ],
+       "acceptedEnglish": [
+        "keep a clear head"
+       ]
+      },
+      {
+       "english": "out of luck",
+       "chinese": "不走运；运气不好",
+       "partOfSpeech": "",
+       "example": "You’re out of luck. She left ten minutes ago.",
+       "translation": "你真不走运，她十分钟前才离开。",
+       "acceptedChinese": [
+        "不走运；运气不好",
+        "不走运",
+        "运气不好"
+       ],
+       "acceptedEnglish": [
+        "out of luck"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base1-unit-7",
+     "title": "Unit 7",
+     "words": [
+      {
+       "english": "ad",
+       "chinese": "广告",
+       "partOfSpeech": "n.",
+       "example": "We put an ad in the local paper.",
+       "translation": "我们在当地报纸上登了一则广告。",
+       "acceptedChinese": [
+        "广告"
+       ],
+       "acceptedEnglish": [
+        "ad"
+       ]
+      },
+      {
+       "english": "benefit",
+       "chinese": "（常用复数）福利；补贴",
+       "partOfSpeech": "n.",
+       "example": "The benefits include free health insurance.",
+       "translation": "福利包括免费的健康保险。",
+       "acceptedChinese": [
+        "福利；补贴",
+        "福利",
+        "补贴",
+        "（常用复数）福利；补贴"
+       ],
+       "acceptedEnglish": [
+        "benefit"
+       ]
+      },
+      {
+       "english": "clinic",
+       "chinese": "诊所；门诊部",
+       "partOfSpeech": "n.",
+       "example": "I need to go to the clinic.",
+       "translation": "我需要去诊所。",
+       "acceptedChinese": [
+        "诊所；门诊部",
+        "诊所",
+        "门诊部"
+       ],
+       "acceptedEnglish": [
+        "clinic"
+       ]
+      },
+      {
+       "english": "compare",
+       "chinese": "比较；对比",
+       "partOfSpeech": "v.",
+       "example": "We compared the two reports carefully.",
+       "translation": "我们仔细比较了两个报告。",
+       "acceptedChinese": [
+        "比较；对比",
+        "比较",
+        "对比"
+       ],
+       "acceptedEnglish": [
+        "compare"
+       ]
+      },
+      {
+       "english": "custodian",
+       "chinese": "管理员；看门人",
+       "partOfSpeech": "n.",
+       "example": "James is a museum’s custodian.",
+       "translation": "詹姆斯是博物馆的管理员。",
+       "acceptedChinese": [
+        "管理员；看门人",
+        "管理员",
+        "看门人"
+       ],
+       "acceptedEnglish": [
+        "custodian"
+       ]
+      },
+      {
+       "english": "customer",
+       "chinese": "顾客；客户",
+       "partOfSpeech": "n.",
+       "example": "They know me because I am a regular customer.",
+       "translation": "他们都认识我，因为我是老顾客。",
+       "acceptedChinese": [
+        "顾客；客户",
+        "顾客",
+        "客户"
+       ],
+       "acceptedEnglish": [
+        "customer"
+       ]
+      },
+      {
+       "english": "dental",
+       "chinese": "牙齿的",
+       "partOfSpeech": "adj.",
+       "example": "Dental care used to be free in the clinic.",
+       "translation": "这个诊所的牙齿护理过去是免费的。",
+       "acceptedChinese": [
+        "牙齿的"
+       ],
+       "acceptedEnglish": [
+        "dental"
+       ]
+      },
+      {
+       "english": "receptionist",
+       "chinese": "接待员",
+       "partOfSpeech": "n.",
+       "example": "Make another appointment with the receptionist.",
+       "translation": "同接待员再预约一次吧。",
+       "acceptedChinese": [
+        "接待员"
+       ],
+       "acceptedEnglish": [
+        "receptionist"
+       ]
+      },
+      {
+       "english": "salary",
+       "chinese": "薪金；工资",
+       "partOfSpeech": "n.",
+       "example": "She earns a high salary.",
+       "translation": "她工资很高。",
+       "acceptedChinese": [
+        "薪金；工资",
+        "薪金",
+        "工资"
+       ],
+       "acceptedEnglish": [
+        "salary"
+       ]
+      },
+      {
+       "english": "vacation",
+       "chinese": "假期；休假",
+       "partOfSpeech": "n.",
+       "example": "She is on vacation in Paris.",
+       "translation": "她正在巴黎度假。",
+       "acceptedChinese": [
+        "假期；休假",
+        "假期",
+        "休假"
+       ],
+       "acceptedEnglish": [
+        "vacation"
+       ]
+      },
+      {
+       "english": "paid vacation",
+       "chinese": "带薪休假",
+       "partOfSpeech": "",
+       "example": "The job includes two weeks’ paid vacation.",
+       "translation": "这份工作有两周的带薪休假。",
+       "acceptedChinese": [
+        "带薪休假"
+       ],
+       "acceptedEnglish": [
+        "paid vacation"
+       ]
+      },
+      {
+       "english": "classify",
+       "chinese": "将……分类",
+       "partOfSpeech": "v.",
+       "example": "The books in the library are classified.",
+       "translation": "图书馆的书是分类的。",
+       "acceptedChinese": [
+        "将……分类"
+       ],
+       "acceptedEnglish": [
+        "classify"
+       ]
+      },
+      {
+       "english": "imagine",
+       "chinese": "设想；想象",
+       "partOfSpeech": "v.",
+       "example": "Imagine life without water.",
+       "translation": "想象一下没有水的生活。",
+       "acceptedChinese": [
+        "设想；想象",
+        "设想",
+        "想象"
+       ],
+       "acceptedEnglish": [
+        "imagine"
+       ]
+      },
+      {
+       "english": "insurance",
+       "chinese": "保险",
+       "partOfSpeech": "n.",
+       "example": "You need to pay insurance on your house.",
+       "translation": "你需要交住房保险金。",
+       "acceptedChinese": [
+        "保险"
+       ],
+       "acceptedEnglish": [
+        "insurance"
+       ]
+      },
+      {
+       "english": "mop",
+       "chinese": "用拖把拖（地板）",
+       "partOfSpeech": "v.",
+       "example": "She wiped all the surfaces and mopped the floor.",
+       "translation": "她把所有陈设都擦干净，还拖了地板。",
+       "acceptedChinese": [
+        "用拖把拖",
+        "用拖把拖（地板）"
+       ],
+       "acceptedEnglish": [
+        "mop"
+       ]
+      },
+      {
+       "english": "odd",
+       "chinese": "奇怪的；奇特的",
+       "partOfSpeech": "adj.",
+       "example": "What an odd shell!",
+       "translation": "多么奇特的贝壳！",
+       "acceptedChinese": [
+        "奇怪的；奇特的",
+        "奇怪的",
+        "奇特的"
+       ],
+       "acceptedEnglish": [
+        "odd"
+       ]
+      },
+      {
+       "english": "staple",
+       "chinese": "用订书钉装订",
+       "partOfSpeech": "v.",
+       "example": "Please staple the sheets together.",
+       "translation": "请用订书针把活页材料钉在一起。",
+       "acceptedChinese": [
+        "用订书钉装订"
+       ],
+       "acceptedEnglish": [
+        "staple"
+       ]
+      },
+      {
+       "english": "classified ad（",
+       "chinese": "报纸上的）分类广告",
+       "partOfSpeech": "",
+       "example": "You can email us to place a classified ad.",
+       "translation": "你可以给我们发电子邮件，登一则分类广告。",
+       "acceptedChinese": [
+        "报纸上的）分类广告"
+       ],
+       "acceptedEnglish": [
+        "classified ad（"
+       ]
+      },
+      {
+       "english": "It depends.",
+       "chinese": "那得看情况。",
+       "partOfSpeech": "",
+       "example": "I don’t know if we can help—it depends.",
+       "translation": "我不知道我们能不能帮上忙，那得看情况。",
+       "acceptedChinese": [
+        "那得看情况。"
+       ],
+       "acceptedEnglish": [
+        "it depends.",
+        "it depends"
+       ]
+      },
+      {
+       "english": "make money",
+       "chinese": "赚钱",
+       "partOfSpeech": "",
+       "example": "He is intent on making money.",
+       "translation": "他一心想赚钱。",
+       "acceptedChinese": [
+        "赚钱"
+       ],
+       "acceptedEnglish": [
+        "make money"
+       ]
+      },
+      {
+       "english": "of one’s own",
+       "chinese": "某人自己的",
+       "partOfSpeech": "",
+       "example": "I want to have a horse of my own.",
+       "translation": "我想要一匹属于自己的马。",
+       "acceptedChinese": [
+        "某人自己的"
+       ],
+       "acceptedEnglish": [
+        "of one’s own",
+        "of one's own"
+       ]
+      },
+      {
+       "english": "based",
+       "chinese": "以……为主要成分的",
+       "partOfSpeech": "adj.",
+       "example": "It is a class-based society.",
+       "translation": "这是个以阶级为主的社会。",
+       "acceptedChinese": [
+        "以……为主要成分的"
+       ],
+       "acceptedEnglish": [
+        "based"
+       ]
+      },
+      {
+       "english": "bug",
+       "chinese": "故障；毛病",
+       "partOfSpeech": "n.",
+       "example": "There is a bug in this software.",
+       "translation": "这个软件有故障。",
+       "acceptedChinese": [
+        "故障；毛病",
+        "故障",
+        "毛病"
+       ],
+       "acceptedEnglish": [
+        "bug"
+       ]
+      },
+      {
+       "english": "career",
+       "chinese": "职业；事业",
+       "partOfSpeech": "n.",
+       "example": "What made you decide on a career as a teacher?",
+       "translation": "是什么让你选择成为一名教师？",
+       "acceptedChinese": [
+        "职业；事业",
+        "职业",
+        "事业"
+       ],
+       "acceptedEnglish": [
+        "career"
+       ]
+      },
+      {
+       "english": "collect",
+       "chinese": "收集；采集",
+       "partOfSpeech": "v.",
+       "example": "Tom likes to collect stamps.",
+       "translation": "汤姆喜欢集邮。",
+       "acceptedChinese": [
+        "收集；采集",
+        "收集",
+        "采集"
+       ],
+       "acceptedEnglish": [
+        "collect"
+       ]
+      },
+      {
+       "english": "diver",
+       "chinese": "潜水员；潜水者",
+       "partOfSpeech": "n.",
+       "example": "He is a deep-sea diver.",
+       "translation": "他是名深海潜水员。",
+       "acceptedChinese": [
+        "潜水员；潜水者",
+        "潜水员",
+        "潜水者"
+       ],
+       "acceptedEnglish": [
+        "diver"
+       ]
+      },
+      {
+       "english": "earn",
+       "chinese": "挣（钱）",
+       "partOfSpeech": "v.",
+       "example": "She earns 30 dollars a day.",
+       "translation": "她每天赚30美元。",
+       "acceptedChinese": [
+        "挣",
+        "挣（钱）"
+       ],
+       "acceptedEnglish": [
+        "earn"
+       ]
+      },
+      {
+       "english": "ethical",
+       "chinese": "合乎道德的；道德上正确的",
+       "partOfSpeech": "adj.",
+       "example": "Is it ethical to promote cigarettes?",
+       "translation": "推销香烟合乎道德吗？",
+       "acceptedChinese": [
+        "合乎道德的；道德上正确的",
+        "合乎道德的",
+        "道德上正确的"
+       ],
+       "acceptedEnglish": [
+        "ethical"
+       ]
+      },
+      {
+       "english": "hacker",
+       "chinese": "（ 计算机）黑客",
+       "partOfSpeech": "n.",
+       "example": "A hacker had managed to get into the system.",
+       "translation": "一个黑客侵入了系统。",
+       "acceptedChinese": [
+        "黑客",
+        "（ 计算机）黑客"
+       ],
+       "acceptedEnglish": [
+        "hacker"
+       ]
+      },
+      {
+       "english": "honest",
+       "chinese": "诚实的；正直的",
+       "partOfSpeech": "adj.",
+       "example": "He is an honest man.",
+       "translation": "他是个诚实的男人。",
+       "acceptedChinese": [
+        "诚实的；正直的",
+        "诚实的",
+        "正直的"
+       ],
+       "acceptedEnglish": [
+        "honest"
+       ]
+      },
+      {
+       "english": "professional",
+       "chinese": "职业的；专业的",
+       "partOfSpeech": "adj.",
+       "example": "He started his professional life as an actor.",
+       "translation": "他开始了自己的职业演员生涯。",
+       "acceptedChinese": [
+        "职业的；专业的",
+        "职业的",
+        "专业的"
+       ],
+       "acceptedEnglish": [
+        "professional"
+       ]
+      },
+      {
+       "english": "remove",
+       "chinese": "消除；除掉",
+       "partOfSpeech": "v.",
+       "example": "She has had the tumor removed.",
+       "translation": "她已经切除了肿瘤。",
+       "acceptedChinese": [
+        "消除；除掉",
+        "消除",
+        "除掉"
+       ],
+       "acceptedEnglish": [
+        "remove"
+       ]
+      },
+      {
+       "english": "sculptor",
+       "chinese": "雕刻家；雕塑家",
+       "partOfSpeech": "n.",
+       "example": "He is one of the best known sculptors.",
+       "translation": "他是最著名的雕刻家之一。",
+       "acceptedChinese": [
+        "雕刻家；雕塑家",
+        "雕刻家",
+        "雕塑家"
+       ],
+       "acceptedEnglish": [
+        "sculptor"
+       ]
+      },
+      {
+       "english": "sculpture",
+       "chinese": "雕塑；雕像",
+       "partOfSpeech": "n.",
+       "example": "There are many famous sculptures in this city.",
+       "translation": "这座城市里有许多著名的雕像。",
+       "acceptedChinese": [
+        "雕塑；雕像",
+        "雕塑",
+        "雕像"
+       ],
+       "acceptedEnglish": [
+        "sculpture"
+       ]
+      },
+      {
+       "english": "unusual",
+       "chinese": "不寻常的",
+       "partOfSpeech": "adj.",
+       "example": "She has a very unusual name.",
+       "translation": "她的名字很不寻常。",
+       "acceptedChinese": [
+        "不寻常的"
+       ],
+       "acceptedEnglish": [
+        "unusual"
+       ]
+      },
+      {
+       "english": "wedding",
+       "chinese": "婚礼",
+       "partOfSpeech": "n.",
+       "example": "Have you been invited to their wedding?",
+       "translation": "他们有没有邀请你参加婚礼？",
+       "acceptedChinese": [
+        "婚礼"
+       ],
+       "acceptedEnglish": [
+        "wedding"
+       ]
+      },
+      {
+       "english": "far away",
+       "chinese": "遥远的",
+       "partOfSpeech": "",
+       "example": "He is far away from his wife and children.",
+       "translation": "他远离妻小。",
+       "acceptedChinese": [
+        "遥远的"
+       ],
+       "acceptedEnglish": [
+        "far away"
+       ]
+      },
+      {
+       "english": "get into",
+       "chinese": "进入",
+       "partOfSpeech": "",
+       "example": "Children can get into the museum for free.",
+       "translation": "儿童可免费进博物馆参观。",
+       "acceptedChinese": [
+        "进入"
+       ],
+       "acceptedEnglish": [
+        "get into"
+       ]
+      },
+      {
+       "english": "golf ball",
+       "chinese": "高尔夫球",
+       "partOfSpeech": "",
+       "example": "A golf ball is a small, hard white ball.",
+       "translation": "高尔夫球是个坚硬的白色小球。",
+       "acceptedChinese": [
+        "高尔夫球"
+       ],
+       "acceptedEnglish": [
+        "golf ball"
+       ]
+      },
+      {
+       "english": "pick up",
+       "chinese": "捡起；拿起",
+       "partOfSpeech": "",
+       "example": "As she picked up the envelope, a key dropped out.",
+       "translation": "她捡起信封时，一把钥匙掉了出来。",
+       "acceptedChinese": [
+        "捡起；拿起",
+        "捡起",
+        "拿起"
+       ],
+       "acceptedEnglish": [
+        "pick up"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base1-unit-8",
+     "title": "Unit 8",
+     "words": [
+      {
+       "english": "assignment",
+       "chinese": "作业；任务",
+       "partOfSpeech": "n.",
+       "example": "What is today’s assignment?",
+       "translation": "今天的作业是什么？",
+       "acceptedChinese": [
+        "作业；任务",
+        "作业",
+        "任务"
+       ],
+       "acceptedEnglish": [
+        "assignment"
+       ]
+      },
+      {
+       "english": "binder",
+       "chinese": "活页夹",
+       "partOfSpeech": "n.",
+       "example": "I need two binders.",
+       "translation": "我需要两个活页夹。",
+       "acceptedChinese": [
+        "活页夹"
+       ],
+       "acceptedEnglish": [
+        "binder"
+       ]
+      },
+      {
+       "english": "divider",
+       "chinese": "（文件夹里的）分隔卡",
+       "partOfSpeech": "n.",
+       "example": "Benny needs five dividers.",
+       "translation": "班尼需要五个分隔卡。",
+       "acceptedChinese": [
+        "分隔卡",
+        "（文件夹里的）分隔卡"
+       ],
+       "acceptedEnglish": [
+        "divider"
+       ]
+      },
+      {
+       "english": "memorize",
+       "chinese": "记住；熟记",
+       "partOfSpeech": "v.",
+       "example": "She was memorizing a poem.",
+       "translation": "她正在背诵一首诗。",
+       "acceptedChinese": [
+        "记住；熟记",
+        "记住",
+        "熟记"
+       ],
+       "acceptedEnglish": [
+        "memorize"
+       ]
+      },
+      {
+       "english": "notebook",
+       "chinese": "笔记本",
+       "partOfSpeech": "n.",
+       "example": "Frank bought some notebooks.",
+       "translation": "弗兰克买了几本笔记本。",
+       "acceptedChinese": [
+        "笔记本"
+       ],
+       "acceptedEnglish": [
+        "notebook"
+       ]
+      },
+      {
+       "english": "organized",
+       "chinese": "有条理的；有序的",
+       "partOfSpeech": "adj.",
+       "example": "It is a well-organized office.",
+       "translation": "这是一个井然有序的办公室。",
+       "acceptedChinese": [
+        "有条理的；有序的",
+        "有条理的",
+        "有序的"
+       ],
+       "acceptedEnglish": [
+        "organized"
+       ]
+      },
+      {
+       "english": "summary",
+       "chinese": "总结；摘要",
+       "partOfSpeech": "n.",
+       "example": "The following is a summary of our conclusions.",
+       "translation": "现将我们的结论总结如下。",
+       "acceptedChinese": [
+        "总结；摘要",
+        "总结",
+        "摘要"
+       ],
+       "acceptedEnglish": [
+        "summary"
+       ]
+      },
+      {
+       "english": "test",
+       "chinese": "测试；测验",
+       "partOfSpeech": "n. & v.",
+       "example": "We have a math test tomorrow.",
+       "translation": "我们明天有个数学考试。",
+       "acceptedChinese": [
+        "测试；测验",
+        "测试",
+        "测验"
+       ],
+       "acceptedEnglish": [
+        "test"
+       ]
+      },
+      {
+       "english": "read through",
+       "chinese": "通读；从头到尾仔细阅读",
+       "partOfSpeech": "",
+       "example": "Read through the contract.",
+       "translation": "仔细通读这个合同。",
+       "acceptedChinese": [
+        "通读；从头到尾仔细阅读",
+        "通读",
+        "从头到尾仔细阅读"
+       ],
+       "acceptedEnglish": [
+        "read through"
+       ]
+      },
+      {
+       "english": "article",
+       "chinese": "文章；论文",
+       "partOfSpeech": "n.",
+       "example": "It is an article on Chinese food.",
+       "translation": "这是一篇关于中国食物的文章。",
+       "acceptedChinese": [
+        "文章；论文",
+        "文章",
+        "论文"
+       ],
+       "acceptedEnglish": [
+        "article"
+       ]
+      },
+      {
+       "english": "handout",
+       "chinese": "（分发的）材料",
+       "partOfSpeech": "n.",
+       "example": "Please read the handout.",
+       "translation": "请看一下发下来的材料。",
+       "acceptedChinese": [
+        "材料",
+        "（分发的）材料"
+       ],
+       "acceptedEnglish": [
+        "handout"
+       ]
+      },
+      {
+       "english": "term",
+       "chinese": "专有名词；术语",
+       "partOfSpeech": "n.",
+       "example": "We need to memorize many medical terms.",
+       "translation": "我们需要背诵许多医学专有名词。",
+       "acceptedChinese": [
+        "专有名词；术语",
+        "专有名词",
+        "术语"
+       ],
+       "acceptedEnglish": [
+        "term"
+       ]
+      },
+      {
+       "english": "a package of",
+       "chinese": "一包；一盒",
+       "partOfSpeech": "",
+       "example": "There is a large package of books.",
+       "translation": "这有一大包书。",
+       "acceptedChinese": [
+        "一包；一盒",
+        "一包",
+        "一盒"
+       ],
+       "acceptedEnglish": [
+        "a package of"
+       ]
+      },
+      {
+       "english": "get organized",
+       "chinese": "变得井井有条；变得有条理",
+       "partOfSpeech": "",
+       "example": "It is easy to get organized.",
+       "translation": "变得井井有条是很简单的。",
+       "acceptedChinese": [
+        "变得井井有条；变得有条理",
+        "变得井井有条",
+        "变得有条理"
+       ],
+       "acceptedEnglish": [
+        "get organized"
+       ]
+      },
+      {
+       "english": "right now",
+       "chinese": "马上",
+       "partOfSpeech": "",
+       "example": "We need to go home right now.",
+       "translation": "我们需要马上回家。",
+       "acceptedChinese": [
+        "马上"
+       ],
+       "acceptedEnglish": [
+        "right now"
+       ]
+      },
+      {
+       "english": "App",
+       "chinese": "（ 手机）应用程序（application 的缩写）",
+       "partOfSpeech": "n.",
+       "example": "It is a perfect app for students.",
+       "translation": "对于学生而言，这是个理想的应用程序。",
+       "acceptedChinese": [
+        "应用程序",
+        "（ 手机）应用程序（application 的缩写）"
+       ],
+       "acceptedEnglish": [
+        "app"
+       ]
+      },
+      {
+       "english": "calendar",
+       "chinese": "日程表；日历",
+       "partOfSpeech": "n.",
+       "example": "I had a full calendar today.",
+       "translation": "我今天的日程安排得满满的。",
+       "acceptedChinese": [
+        "日程表；日历",
+        "日程表",
+        "日历"
+       ],
+       "acceptedEnglish": [
+        "calendar"
+       ]
+      },
+      {
+       "english": "convenient",
+       "chinese": "方便的；便利的",
+       "partOfSpeech": "adj.",
+       "example": "It is convenient to go around by bus.",
+       "translation": "乘公共汽车出行很方便。",
+       "acceptedChinese": [
+        "方便的；便利的",
+        "方便的",
+        "便利的"
+       ],
+       "acceptedEnglish": [
+        "convenient"
+       ]
+      },
+      {
+       "english": "donate",
+       "chinese": "捐赠；捐献",
+       "partOfSpeech": "v.",
+       "example": "He donated $100 to the charity.",
+       "translation": "他给慈善机构捐了100美元。",
+       "acceptedChinese": [
+        "捐赠；捐献",
+        "捐赠",
+        "捐献"
+       ],
+       "acceptedEnglish": [
+        "donate"
+       ]
+      },
+      {
+       "english": "similar",
+       "chinese": "相似的；类似的",
+       "partOfSpeech": "adj.",
+       "example": "My problems are very similar to yours.",
+       "translation": "我的问题跟你的差不多。",
+       "acceptedChinese": [
+        "相似的；类似的",
+        "相似的",
+        "类似的"
+       ],
+       "acceptedEnglish": [
+        "similar"
+       ]
+      },
+      {
+       "english": "stressful",
+       "chinese": "紧张的；充满压力的",
+       "partOfSpeech": "adj.",
+       "example": "It is a stressful job.",
+       "translation": "这是个压力很大的工作。",
+       "acceptedChinese": [
+        "紧张的；充满压力的",
+        "紧张的",
+        "充满压力的"
+       ],
+       "acceptedEnglish": [
+        "stressful"
+       ]
+      },
+      {
+       "english": "topic",
+       "chinese": "话题；题目",
+       "partOfSpeech": "n.",
+       "example": "The environment is a popular topic.",
+       "translation": "环境是一个热门话题。",
+       "acceptedChinese": [
+        "话题；题目",
+        "话题",
+        "题目"
+       ],
+       "acceptedEnglish": [
+        "topic"
+       ]
+      },
+      {
+       "english": "plan out（",
+       "chinese": "周密地）计划",
+       "partOfSpeech": "",
+       "example": "Plan out your route before you go.",
+       "translation": "出发前要计划好你的路线。",
+       "acceptedChinese": [
+        "周密地）计划"
+       ],
+       "acceptedEnglish": [
+        "plan out（"
+       ]
+      },
+      {
+       "english": "throw away",
+       "chinese": "扔掉；丢弃",
+       "partOfSpeech": "",
+       "example": "Don’t throw away your old clothes.",
+       "translation": "不要丢掉你的旧衣服。",
+       "acceptedChinese": [
+        "扔掉；丢弃",
+        "扔掉",
+        "丢弃"
+       ],
+       "acceptedEnglish": [
+        "throw away"
+       ]
+      },
+      {
+       "english": "to-do list",
+       "chinese": "待办事项清单",
+       "partOfSpeech": "",
+       "example": "You need to make a to-do list.",
+       "translation": "你需要制作一个待办事项清单。",
+       "acceptedChinese": [
+        "待办事项清单"
+       ],
+       "acceptedEnglish": [
+        "to-do list"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "base2",
+   "title": "新生代英语基础教程 2",
+   "subtitle": "第二版 · 基础篇",
+   "units": [
+    {
+     "id": "base2-unit-1",
+     "title": "Unit 1",
+     "words": [
+      {
+       "english": "aunt",
+       "chinese": "姨母；姑母；舅母；伯母；婶母",
+       "partOfSpeech": "n.",
+       "example": "That pretty woman is my aunt.",
+       "translation": "那个漂亮的女人是我姨妈。",
+       "acceptedChinese": [
+        "姨母；姑母；舅母；伯母；婶母",
+        "姨母",
+        "姑母",
+        "舅母",
+        "伯母",
+        "婶母"
+       ],
+       "acceptedEnglish": [
+        "aunt"
+       ]
+      },
+      {
+       "english": "brother-in-law",
+       "chinese": "大伯子；小叔子；姐夫；妹",
+       "partOfSpeech": "n.",
+       "example": "He is my brother-in-law.",
+       "translation": "他是我的大伯子。",
+       "acceptedChinese": [
+        "大伯子；小叔子；姐夫；妹",
+        "大伯子",
+        "小叔子",
+        "姐夫",
+        "妹"
+       ],
+       "acceptedEnglish": [
+        "brother-in-law"
+       ]
+      },
+      {
+       "english": "cousin",
+       "chinese": "堂兄弟；表兄弟；堂姐妹；表姐妹",
+       "partOfSpeech": "n.",
+       "example": "He is a distant cousin of mine.",
+       "translation": "他是我的远房表亲。",
+       "acceptedChinese": [
+        "堂兄弟；表兄弟；堂姐妹；表姐妹",
+        "堂兄弟",
+        "表兄弟",
+        "堂姐妹",
+        "表姐妹"
+       ],
+       "acceptedEnglish": [
+        "cousin"
+       ]
+      },
+      {
+       "english": "frame",
+       "chinese": "框架；边框",
+       "partOfSpeech": "n.",
+       "example": "The trees make a pleasant frame to the house.",
+       "translation": "树环绕着房子，令人心旷神怡。",
+       "acceptedChinese": [
+        "框架；边框",
+        "框架",
+        "边框"
+       ],
+       "acceptedEnglish": [
+        "frame"
+       ]
+      },
+      {
+       "english": "grandparent",
+       "chinese": "祖父母；外祖父母",
+       "partOfSpeech": "n.",
+       "example": "My grandparents are both very kind.",
+       "translation": "我的祖父母都很友善。",
+       "acceptedChinese": [
+        "祖父母；外祖父母",
+        "祖父母",
+        "外祖父母"
+       ],
+       "acceptedEnglish": [
+        "grandparent"
+       ]
+      },
+      {
+       "english": "husband",
+       "chinese": "丈夫",
+       "partOfSpeech": "n.",
+       "example": "I like dogs, but my husband does not.",
+       "translation": "我喜欢小狗，但我的丈夫不喜欢。",
+       "acceptedChinese": [
+        "丈夫"
+       ],
+       "acceptedEnglish": [
+        "husband"
+       ]
+      },
+      {
+       "english": "married",
+       "chinese": "已婚的；有配偶的",
+       "partOfSpeech": "adj.",
+       "example": "My friends got married yesterday.",
+       "translation": "我的朋友昨天结婚了。",
+       "acceptedChinese": [
+        "已婚的；有配偶的",
+        "已婚的",
+        "有配偶的"
+       ],
+       "acceptedEnglish": [
+        "married"
+       ]
+      },
+      {
+       "english": "nephew",
+       "chinese": "侄子；外甥",
+       "partOfSpeech": "n.",
+       "example": "He is not my son, but my nephew.",
+       "translation": "他不是我儿子，是我侄子。",
+       "acceptedChinese": [
+        "侄子；外甥",
+        "侄子",
+        "外甥"
+       ],
+       "acceptedEnglish": [
+        "nephew"
+       ]
+      },
+      {
+       "english": "niece",
+       "chinese": "侄女；外甥女",
+       "partOfSpeech": "n.",
+       "example": "That beautiful girl is my niece.",
+       "translation": "那个漂亮的女孩是我侄女。",
+       "acceptedChinese": [
+        "侄女；外甥女",
+        "侄女",
+        "外甥女"
+       ],
+       "acceptedEnglish": [
+        "niece"
+       ]
+      },
+      {
+       "english": "parent",
+       "chinese": "父亲；母亲",
+       "partOfSpeech": "n.",
+       "example": "My parents and I are going to take a trip around the world.",
+       "translation": "我要和父母环球旅行了。",
+       "acceptedChinese": [
+        "父亲；母亲",
+        "父亲",
+        "母亲"
+       ],
+       "acceptedEnglish": [
+        "parent"
+       ]
+      },
+      {
+       "english": "single",
+       "chinese": "未婚的；单身的",
+       "partOfSpeech": "adj.",
+       "example": "Are you married or single?",
+       "translation": "你已婚还是单身？",
+       "acceptedChinese": [
+        "未婚的；单身的",
+        "未婚的",
+        "单身的"
+       ],
+       "acceptedEnglish": [
+        "single"
+       ]
+      },
+      {
+       "english": "sister",
+       "chinese": "姐姐；妹妹",
+       "partOfSpeech": "n.",
+       "example": "Is your sister at school now?",
+       "translation": "你的姐姐现在在上学吗？",
+       "acceptedChinese": [
+        "姐姐；妹妹",
+        "姐姐",
+        "妹妹"
+       ],
+       "acceptedEnglish": [
+        "sister"
+       ]
+      },
+      {
+       "english": "sister-in-law",
+       "chinese": "姑子；姨子；嫂子；弟媳；妯娌",
+       "partOfSpeech": "n.",
+       "example": "I had never thought of my sister-in-law could be so powerful.",
+       "translation": "我从未料到我的嫂子这么强大。",
+       "acceptedChinese": [
+        "姑子；姨子；嫂子；弟媳；妯娌",
+        "姑子",
+        "姨子",
+        "嫂子",
+        "弟媳",
+        "妯娌"
+       ],
+       "acceptedEnglish": [
+        "sister-in-law"
+       ]
+      },
+      {
+       "english": "son",
+       "chinese": "儿子",
+       "partOfSpeech": "n.",
+       "example": "My son is sitting in the sun.",
+       "translation": "我的儿子在晒太阳。",
+       "acceptedChinese": [
+        "儿子"
+       ],
+       "acceptedEnglish": [
+        "son"
+       ]
+      },
+      {
+       "english": "uncle",
+       "chinese": "伯父；叔父；舅父；姑丈；姨丈",
+       "partOfSpeech": "n.",
+       "example": "I want to buy a gift for my uncle and aunt.",
+       "translation": "我想送我的叔叔和叔母一份礼物。",
+       "acceptedChinese": [
+        "伯父；叔父；舅父；姑丈；姨丈",
+        "伯父",
+        "叔父",
+        "舅父",
+        "姑丈",
+        "姨丈"
+       ],
+       "acceptedEnglish": [
+        "uncle"
+       ]
+      },
+      {
+       "english": "Facebook",
+       "chinese": "脸谱网",
+       "partOfSpeech": "",
+       "example": "I have never used Facebook but heard it a lot.",
+       "translation": "我从没用过脸谱网，但常人听人说起。",
+       "acceptedChinese": [
+        "脸谱网"
+       ],
+       "acceptedEnglish": [
+        "facebook"
+       ]
+      },
+      {
+       "english": "album",
+       "chinese": "相册；唱片",
+       "partOfSpeech": "n.",
+       "example": "Can I take a look at the album of your family?",
+       "translation": "我能看一看你家的相册吗？",
+       "acceptedChinese": [
+        "相册；唱片",
+        "相册",
+        "唱片"
+       ],
+       "acceptedEnglish": [
+        "album"
+       ]
+      },
+      {
+       "english": "cute",
+       "chinese": "漂亮的；娇小可爱的",
+       "partOfSpeech": "adj.",
+       "example": "The baby is very cute. I want to kiss him.",
+       "translation": "宝宝真可爱。我想亲亲他。",
+       "acceptedChinese": [
+        "漂亮的；娇小可爱的",
+        "漂亮的",
+        "娇小可爱的"
+       ],
+       "acceptedEnglish": [
+        "cute"
+       ]
+      },
+      {
+       "english": "Turkish",
+       "chinese": "土耳其的；土耳其人的",
+       "partOfSpeech": "adj.",
+       "example": "I’d like to drink a cup of Turkish coffee.",
+       "translation": "我要一杯土耳其咖啡。",
+       "acceptedChinese": [
+        "土耳其的；土耳其人的",
+        "土耳其的",
+        "土耳其人的"
+       ],
+       "acceptedEnglish": [
+        "turkish"
+       ]
+      },
+      {
+       "english": "celebrate",
+       "chinese": "庆祝",
+       "partOfSpeech": "v.",
+       "example": "I celebrate my birthday every year.",
+       "translation": "每年我都要庆祝生日。",
+       "acceptedChinese": [
+        "庆祝"
+       ],
+       "acceptedEnglish": [
+        "celebrate"
+       ]
+      },
+      {
+       "english": "bride",
+       "chinese": "新娘",
+       "partOfSpeech": "n.",
+       "example": "All guests brought nice gifts for the bride and groom.",
+       "translation": "客人们都为新郎新娘带来了礼物。",
+       "acceptedChinese": [
+        "新娘"
+       ],
+       "acceptedEnglish": [
+        "bride"
+       ]
+      },
+      {
+       "english": "honeymoon",
+       "chinese": "蜜月",
+       "partOfSpeech": "n.",
+       "example": "We’ll have a honeymoon next month.",
+       "translation": "下个月我们要去度蜜月。",
+       "acceptedChinese": [
+        "蜜月"
+       ],
+       "acceptedEnglish": [
+        "honeymoon"
+       ]
+      },
+      {
+       "english": "length",
+       "chinese": "时间长度；长度",
+       "partOfSpeech": "n.",
+       "example": "The length of the table doesn’t fit into the room.",
+       "translation": "桌子的长度和房间不搭。",
+       "acceptedChinese": [
+        "时间长度；长度",
+        "时间长度",
+        "长度"
+       ],
+       "acceptedEnglish": [
+        "length"
+       ]
+      },
+      {
+       "english": "mead",
+       "chinese": "蜂蜜酒",
+       "partOfSpeech": "n.",
+       "example": "He gave me a cup of mead.",
+       "translation": "他给了我一杯蜂蜜酒。",
+       "acceptedChinese": [
+        "蜂蜜酒"
+       ],
+       "acceptedEnglish": [
+        "mead"
+       ]
+      },
+      {
+       "english": "newlywed",
+       "chinese": "新婚的",
+       "partOfSpeech": "adj.",
+       "example": "All right, the next song goes out to our newlywed couple.",
+       "translation": "好了，下面一首歌献给新婚夫妻。",
+       "acceptedChinese": [
+        "新婚的"
+       ],
+       "acceptedEnglish": [
+        "newlywed"
+       ]
+      },
+      {
+       "english": "romantic",
+       "chinese": "浪漫的",
+       "partOfSpeech": "adj.",
+       "example": "Titanic is a famous romantic movie.",
+       "translation": "《泰坦尼克号》是部著名的浪漫电影。",
+       "acceptedChinese": [
+        "浪漫的"
+       ],
+       "acceptedEnglish": [
+        "romantic"
+       ]
+      },
+      {
+       "english": "tradition",
+       "chinese": "传统",
+       "partOfSpeech": "n.",
+       "example": "By tradition, it’s the bride’s parents who pay for the wedding.",
+       "translation": "按照传统，新娘的父母出钱办婚礼。",
+       "acceptedChinese": [
+        "传统"
+       ],
+       "acceptedEnglish": [
+        "tradition"
+       ]
+      },
+      {
+       "english": "wedding",
+       "chinese": "婚礼",
+       "partOfSpeech": "n.",
+       "example": "He is busy planning his daughter’s wedding.",
+       "translation": "他正忙着筹措女儿的婚礼。",
+       "acceptedChinese": [
+        "婚礼"
+       ],
+       "acceptedEnglish": [
+        "wedding"
+       ]
+      },
+      {
+       "english": "be famous for",
+       "chinese": "因……而闻名",
+       "partOfSpeech": "",
+       "example": "France is famous for its wine.",
+       "translation": "法国因葡萄酒而著名。",
+       "acceptedChinese": [
+        "因……而闻名"
+       ],
+       "acceptedEnglish": [
+        "be famous for"
+       ]
+      },
+      {
+       "english": "be known as",
+       "chinese": "被称为",
+       "partOfSpeech": "",
+       "example": "She is best known as an actress.",
+       "translation": "她是位著名演员。",
+       "acceptedChinese": [
+        "被称为"
+       ],
+       "acceptedEnglish": [
+        "be known as"
+       ]
+      },
+      {
+       "english": "be made from",
+       "chinese": "由……制成",
+       "partOfSpeech": "",
+       "example": "Most paper is made from wood.",
+       "translation": "多数纸都是木头做的。",
+       "acceptedChinese": [
+        "由……制成"
+       ],
+       "acceptedEnglish": [
+        "be made from"
+       ]
+      },
+      {
+       "english": "millions of",
+       "chinese": "大量的；无数的",
+       "partOfSpeech": "",
+       "example": "There are millions of people in the city.",
+       "translation": "城中有数百万人口。",
+       "acceptedChinese": [
+        "大量的；无数的",
+        "大量的",
+        "无数的"
+       ],
+       "acceptedEnglish": [
+        "millions of"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base2-unit-2",
+     "title": "Unit 2",
+     "words": [
+      {
+       "english": "blouse",
+       "chinese": "女衬衫",
+       "partOfSpeech": "n.",
+       "example": "Do you like the blouse in this color?",
+       "translation": "你喜欢这个颜色的衬衫吗？",
+       "acceptedChinese": [
+        "女衬衫"
+       ],
+       "acceptedEnglish": [
+        "blouse"
+       ]
+      },
+      {
+       "english": "dress",
+       "chinese": "连衣裙",
+       "partOfSpeech": "n.",
+       "example": "She was wearing a black dress.",
+       "translation": "她穿了一件黑色的连衣裙。",
+       "acceptedChinese": [
+        "连衣裙"
+       ],
+       "acceptedEnglish": [
+        "dress"
+       ]
+      },
+      {
+       "english": "jeans",
+       "chinese": "牛仔裤",
+       "partOfSpeech": "n.",
+       "example": "He was wearing blue jeans and checked shirt.",
+       "translation": "他穿着蓝色的牛仔裤和方格衬衫。",
+       "acceptedChinese": [
+        "牛仔裤"
+       ],
+       "acceptedEnglish": [
+        "jeans"
+       ]
+      },
+      {
+       "english": "perfect",
+       "chinese": "完美的；最佳的",
+       "partOfSpeech": "adj.",
+       "example": "His English was perfect.",
+       "translation": "他的英语很地道。",
+       "acceptedChinese": [
+        "完美的；最佳的",
+        "完美的",
+        "最佳的"
+       ],
+       "acceptedEnglish": [
+        "perfect"
+       ]
+      },
+      {
+       "english": "section",
+       "chinese": "部分",
+       "partOfSpeech": "n.",
+       "example": "Would you mind sitting in the smoking section?",
+       "translation": "你介意坐在吸烟区吗？",
+       "acceptedChinese": [
+        "部分"
+       ],
+       "acceptedEnglish": [
+        "section"
+       ]
+      },
+      {
+       "english": "shirt",
+       "chinese": "（男式）衬衫",
+       "partOfSpeech": "n.",
+       "example": "The water had soaked his jacket and shirt.",
+       "translation": "他的夹克和衬衫都浸湿了。",
+       "acceptedChinese": [
+        "衬衫",
+        "（男式）衬衫"
+       ],
+       "acceptedEnglish": [
+        "shirt"
+       ]
+      },
+      {
+       "english": "sign",
+       "chinese": "标牌；标志",
+       "partOfSpeech": "n.",
+       "example": "This is a no swimming sign.",
+       "translation": "这是禁止游泳的告示牌。",
+       "acceptedChinese": [
+        "标牌；标志",
+        "标牌",
+        "标志"
+       ],
+       "acceptedEnglish": [
+        "sign"
+       ]
+      },
+      {
+       "english": "size",
+       "chinese": "尺码；大小；规模",
+       "partOfSpeech": "n.",
+       "example": "John’s house is about the same size as ours.",
+       "translation": "约翰的房子和我们的差不多大。",
+       "acceptedChinese": [
+        "尺码；大小；规模",
+        "尺码",
+        "大小",
+        "规模"
+       ],
+       "acceptedEnglish": [
+        "size"
+       ]
+      },
+      {
+       "english": "sweater",
+       "chinese": "毛线衫；针织衫",
+       "partOfSpeech": "n.",
+       "example": "Wearing a sweater will keep us warm.",
+       "translation": "穿件毛衣可以保暖。",
+       "acceptedChinese": [
+        "毛线衫；针织衫",
+        "毛线衫",
+        "针织衫"
+       ],
+       "acceptedEnglish": [
+        "sweater"
+       ]
+      },
+      {
+       "english": "tie",
+       "chinese": "领带",
+       "partOfSpeech": "n.",
+       "example": "This tie is a gift by his wife.",
+       "translation": "这条领带是他老婆送的。",
+       "acceptedChinese": [
+        "领带"
+       ],
+       "acceptedEnglish": [
+        "tie"
+       ]
+      },
+      {
+       "english": "expensive",
+       "chinese": "昂贵的；花钱多的",
+       "partOfSpeech": "adj.",
+       "example": "Do not touch my expensive tools!",
+       "translation": "别碰我那些贵的工具！",
+       "acceptedChinese": [
+        "昂贵的；花钱多的",
+        "昂贵的",
+        "花钱多的"
+       ],
+       "acceptedEnglish": [
+        "expensive"
+       ]
+      },
+      {
+       "english": "extra",
+       "chinese": "额外的；另外的",
+       "partOfSpeech": "adj.",
+       "example": "We need an extra chair at the table.",
+       "translation": "我们要在桌子旁边再加个椅子。",
+       "acceptedChinese": [
+        "额外的；另外的",
+        "额外的",
+        "另外的"
+       ],
+       "acceptedEnglish": [
+        "extra"
+       ]
+      },
+      {
+       "english": "show-off",
+       "chinese": "爱卖弄的人",
+       "partOfSpeech": "n.",
+       "example": "We all knew him as a big show-off.",
+       "translation": "我们都知道他爱卖弄。",
+       "acceptedChinese": [
+        "爱卖弄的人"
+       ],
+       "acceptedEnglish": [
+        "show-off"
+       ]
+      },
+      {
+       "english": "put away",
+       "chinese": "把……收拾起来",
+       "partOfSpeech": "",
+       "example": "He put away his clothes.",
+       "translation": "他收起了他的衣服。",
+       "acceptedChinese": [
+        "把……收拾起来"
+       ],
+       "acceptedEnglish": [
+        "put away"
+       ]
+      },
+      {
+       "english": "brand",
+       "chinese": "品牌；商标",
+       "partOfSpeech": "n.",
+       "example": "This is a very good brand.",
+       "translation": "这个品牌非常棒。",
+       "acceptedChinese": [
+        "品牌；商标",
+        "品牌",
+        "商标"
+       ],
+       "acceptedEnglish": [
+        "brand"
+       ]
+      },
+      {
+       "english": "comfortable",
+       "chinese": "舒适的；放松的",
+       "partOfSpeech": "adj.",
+       "example": "A home should be comfortable.",
+       "translation": "家应该是舒适的。",
+       "acceptedChinese": [
+        "舒适的；放松的",
+        "舒适的",
+        "放松的"
+       ],
+       "acceptedEnglish": [
+        "comfortable"
+       ]
+      },
+      {
+       "english": "designer",
+       "chinese": "设计师；设计者",
+       "partOfSpeech": "n.",
+       "example": "He is a fashion designer.",
+       "translation": "他是个时尚设计师。",
+       "acceptedChinese": [
+        "设计师；设计者",
+        "设计师",
+        "设计者"
+       ],
+       "acceptedEnglish": [
+        "designer"
+       ]
+      },
+      {
+       "english": "jewelry",
+       "chinese": "珠宝；首饰",
+       "partOfSpeech": "n.",
+       "example": "She wears a lot of jewelry.",
+       "translation": "她戴了很多首饰。",
+       "acceptedChinese": [
+        "珠宝；首饰",
+        "珠宝",
+        "首饰"
+       ],
+       "acceptedEnglish": [
+        "jewelry"
+       ]
+      },
+      {
+       "english": "outfit",
+       "chinese": "全套服装",
+       "partOfSpeech": "n.",
+       "example": "Jenney bought a new outfit for her daughter’s wedding.",
+       "translation": "珍妮为了参加女儿的婚礼新买了一套衣服。",
+       "acceptedChinese": [
+        "全套服装"
+       ],
+       "acceptedEnglish": [
+        "outfit"
+       ]
+      },
+      {
+       "english": "perfume",
+       "chinese": "香水；香味",
+       "partOfSpeech": "n.",
+       "example": "She was wearing the perfume that he had bought her.",
+       "translation": "她用的是他之前送的香水。",
+       "acceptedChinese": [
+        "香水；香味",
+        "香水",
+        "香味"
+       ],
+       "acceptedEnglish": [
+        "perfume"
+       ]
+      },
+      {
+       "english": "popular",
+       "chinese": "流行的；受欢迎的",
+       "partOfSpeech": "adj.",
+       "example": "The song has become very popular.",
+       "translation": "这首歌现在很流行。",
+       "acceptedChinese": [
+        "流行的；受欢迎的",
+        "流行的",
+        "受欢迎的"
+       ],
+       "acceptedEnglish": [
+        "popular"
+       ]
+      },
+      {
+       "english": "sporty",
+       "chinese": "（ 衣服）漂亮的，花哨的",
+       "partOfSpeech": "adj.",
+       "example": "He’s partial to sporty women with blue eyes.",
+       "translation": "他偏爱蓝眼睛的漂亮姑娘。",
+       "acceptedChinese": [
+        "漂亮的，花哨的",
+        "漂亮的",
+        "花哨的",
+        "（ 衣服）漂亮的，花哨的"
+       ],
+       "acceptedEnglish": [
+        "sporty"
+       ]
+      },
+      {
+       "english": "sew",
+       "chinese": "缝；缝纫",
+       "partOfSpeech": "v.",
+       "example": "I had plenty of space to sew.",
+       "translation": "我有足够的空间来缝纫。",
+       "acceptedChinese": [
+        "缝；缝纫",
+        "缝",
+        "缝纫"
+       ],
+       "acceptedEnglish": [
+        "sew"
+       ]
+      },
+      {
+       "english": "worth",
+       "chinese": "值……钱",
+       "partOfSpeech": "prep.",
+       "example": "She needs to regain a sense of her own worth.",
+       "translation": "她需要重新认识自己的价值。",
+       "acceptedChinese": [
+        "值……钱"
+       ],
+       "acceptedEnglish": [
+        "worth"
+       ]
+      },
+      {
+       "english": "style icon",
+       "chinese": "时尚偶像",
+       "partOfSpeech": "",
+       "example": "She became a style icon.",
+       "translation": "她成为了时尚偶像。",
+       "acceptedChinese": [
+        "时尚偶像"
+       ],
+       "acceptedEnglish": [
+        "style icon"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base2-unit-3",
+     "title": "Unit 3",
+     "words": [
+      {
+       "english": "cake",
+       "chinese": "蛋糕",
+       "partOfSpeech": "n.",
+       "example": "My friend bought a piece of cake for me on my birthday.",
+       "translation": "朋友在我生日那天为我买了一块蛋糕。",
+       "acceptedChinese": [
+        "蛋糕"
+       ],
+       "acceptedEnglish": [
+        "cake"
+       ]
+      },
+      {
+       "english": "cappuccino",
+       "chinese": "卡布奇诺咖啡",
+       "partOfSpeech": "n.",
+       "example": "You said you made a good cappuccino.",
+       "translation": "你刚说你做了一杯美味的卡布奇诺咖啡。",
+       "acceptedChinese": [
+        "卡布奇诺咖啡"
+       ],
+       "acceptedEnglish": [
+        "cappuccino"
+       ]
+      },
+      {
+       "english": "cheese",
+       "chinese": "干酪；奶酪",
+       "partOfSpeech": "n.",
+       "example": "Have you got any cheese I can have with this bread?",
+       "translation": "你有可以配这块面包一起吃的奶酪吗？",
+       "acceptedChinese": [
+        "干酪；奶酪",
+        "干酪",
+        "奶酪"
+       ],
+       "acceptedEnglish": [
+        "cheese"
+       ]
+      },
+      {
+       "english": "fattening",
+       "chinese": "使人发胖的",
+       "partOfSpeech": "adj.",
+       "example": "Fats are the most fattening foods of all.",
+       "translation": "脂肪是最能使人发胖的食物。",
+       "acceptedChinese": [
+        "使人发胖的"
+       ],
+       "acceptedEnglish": [
+        "fattening"
+       ]
+      },
+      {
+       "english": "fruit",
+       "chinese": "水果",
+       "partOfSpeech": "n.",
+       "example": "Try to eat plenty of fresh fruit.",
+       "translation": "尽量多吃些新鲜水果。",
+       "acceptedChinese": [
+        "水果"
+       ],
+       "acceptedEnglish": [
+        "fruit"
+       ]
+      },
+      {
+       "english": "latte",
+       "chinese": "牛奶咖啡；拿铁咖啡",
+       "partOfSpeech": "n.",
+       "example": "Waiter, we ordered a latte.",
+       "translation": "服务员，我们点了一杯拿铁 。",
+       "acceptedChinese": [
+        "牛奶咖啡；拿铁咖啡",
+        "牛奶咖啡",
+        "拿铁咖啡"
+       ],
+       "acceptedEnglish": [
+        "latte"
+       ]
+      },
+      {
+       "english": "omelet",
+       "chinese": "煎蛋卷",
+       "partOfSpeech": "n.",
+       "example": "You have to put in more oil when making an omelet.",
+       "translation": "你做煎蛋卷时必须多放点油。",
+       "acceptedChinese": [
+        "煎蛋卷"
+       ],
+       "acceptedEnglish": [
+        "omelet"
+       ]
+      },
+      {
+       "english": "pizza",
+       "chinese": "比萨饼",
+       "partOfSpeech": "n.",
+       "example": "We went for a pizza together at lunch-time.",
+       "translation": "午餐时我们一起去吃了比萨。",
+       "acceptedChinese": [
+        "比萨饼"
+       ],
+       "acceptedEnglish": [
+        "pizza"
+       ]
+      },
+      {
+       "english": "pudding",
+       "chinese": "布丁（西餐中一种松软的甜点）",
+       "partOfSpeech": "n.",
+       "example": "Pudding is a thick sweet creamy dish.",
+       "translation": "布丁是一种厚奶油状的甜食。",
+       "acceptedChinese": [
+        "布丁",
+        "布丁（西餐中一种松软的甜点）"
+       ],
+       "acceptedEnglish": [
+        "pudding"
+       ]
+      },
+      {
+       "english": "refrigerator",
+       "chinese": "冰箱",
+       "partOfSpeech": "n.",
+       "example": "He went to the refrigerator and took out a bottle of wine.",
+       "translation": "他走到冰箱那儿取出一瓶红酒。",
+       "acceptedChinese": [
+        "冰箱"
+       ],
+       "acceptedEnglish": [
+        "refrigerator"
+       ]
+      },
+      {
+       "english": "toast",
+       "chinese": "烤面包（片）；吐司",
+       "partOfSpeech": "n.",
+       "example": "I had a piece of toast for breakfast.",
+       "translation": "我早餐吃了一片吐司。",
+       "acceptedChinese": [
+        "烤面包；吐司",
+        "烤面包",
+        "吐司",
+        "烤面包（片）；吐司"
+       ],
+       "acceptedEnglish": [
+        "toast"
+       ]
+      },
+      {
+       "english": "blow out",
+       "chinese": "吹灭（火焰等）",
+       "partOfSpeech": "",
+       "example": "The little girl made a wish and blew out the candles.",
+       "translation": "小姑娘许了个愿，然后吹灭了蜡烛。",
+       "acceptedChinese": [
+        "吹灭",
+        "吹灭（火焰等）"
+       ],
+       "acceptedEnglish": [
+        "blow out"
+       ]
+      },
+      {
+       "english": "potato chips",
+       "chinese": "薯片",
+       "partOfSpeech": "",
+       "example": "We ate a lot of potato chips and drank a lot of coke.",
+       "translation": "我们吃了很多薯片，喝了很多可乐。",
+       "acceptedChinese": [
+        "薯片"
+       ],
+       "acceptedEnglish": [
+        "potato chips"
+       ]
+      },
+      {
+       "english": "bacon",
+       "chinese": "咸猪肉；熏猪肉",
+       "partOfSpeech": "n.",
+       "example": "He is frying the bacon.",
+       "translation": "他在煎培根。",
+       "acceptedChinese": [
+        "咸猪肉；熏猪肉",
+        "咸猪肉",
+        "熏猪肉"
+       ],
+       "acceptedEnglish": [
+        "bacon"
+       ]
+      },
+      {
+       "english": "basically",
+       "chinese": "基本上；本质上",
+       "partOfSpeech": "adv.",
+       "example": "Basically, you’ve got two choices.",
+       "translation": "基本上，你有两个选择。",
+       "acceptedChinese": [
+        "基本上；本质上",
+        "基本上",
+        "本质上"
+       ],
+       "acceptedEnglish": [
+        "basically"
+       ]
+      },
+      {
+       "english": "beat",
+       "chinese": "搅拌；打（鼓）",
+       "partOfSpeech": "v.",
+       "example": "Beat the eggs and then add the milk.",
+       "translation": "搅拌鸡蛋，然后加入牛奶。",
+       "acceptedChinese": [
+        "搅拌；打",
+        "搅拌",
+        "打",
+        "搅拌；打（鼓）"
+       ],
+       "acceptedEnglish": [
+        "beat"
+       ]
+      },
+      {
+       "english": "besides",
+       "chinese": "除了……之外",
+       "partOfSpeech": "prep.",
+       "example": "People choose jobs for other reasons besides money.",
+       "translation": "人们择业时除了钱之外还有别的考虑。",
+       "acceptedChinese": [
+        "除了……之外"
+       ],
+       "acceptedEnglish": [
+        "besides"
+       ]
+      },
+      {
+       "english": "grated",
+       "chinese": "磨碎的",
+       "partOfSpeech": "adj.",
+       "example": "Add the grated cheese to the sauce.",
+       "translation": "在酱里加入奶酪碎。",
+       "acceptedChinese": [
+        "磨碎的"
+       ],
+       "acceptedEnglish": [
+        "grated"
+       ]
+      },
+      {
+       "english": "pepper",
+       "chinese": "胡椒粉；甜椒",
+       "partOfSpeech": "n.",
+       "example": "Please pass me the salt and pepper.",
+       "translation": "请把盐和胡椒粉递给我。",
+       "acceptedChinese": [
+        "胡椒粉；甜椒",
+        "胡椒粉",
+        "甜椒"
+       ],
+       "acceptedEnglish": [
+        "pepper"
+       ]
+      },
+      {
+       "english": "pour",
+       "chinese": "倒；灌",
+       "partOfSpeech": "v.",
+       "example": "She asked me to pour her a cup of coffee.",
+       "translation": "她叫我给她倒杯咖啡。",
+       "acceptedChinese": [
+        "倒；灌",
+        "倒",
+        "灌"
+       ],
+       "acceptedEnglish": [
+        "pour"
+       ]
+      },
+      {
+       "english": "Don’t bother.",
+       "chinese": "不要麻烦了。",
+       "partOfSpeech": "",
+       "example": "Don’t bother if it’s too much trouble.",
+       "translation": "要是太麻烦就不用费神了。",
+       "acceptedChinese": [
+        "不要麻烦了。"
+       ],
+       "acceptedEnglish": [
+        "don’t bother.",
+        "don’t bother",
+        "don't bother."
+       ]
+      },
+      {
+       "english": "give sb. a hand",
+       "chinese": "帮助某人",
+       "partOfSpeech": "",
+       "example": "If you are in trouble, I will give you a hand.",
+       "translation": "如果你有麻烦，我会帮你的。",
+       "acceptedChinese": [
+        "帮助某人"
+       ],
+       "acceptedEnglish": [
+        "give sb. a hand"
+       ]
+      },
+      {
+       "english": "café",
+       "chinese": "咖啡馆",
+       "partOfSpeech": "n.",
+       "example": "The food is so bad in the school café.",
+       "translation": "学校咖啡馆里的东西真难吃。",
+       "acceptedChinese": [
+        "咖啡馆"
+       ],
+       "acceptedEnglish": [
+        "café"
+       ]
+      },
+      {
+       "english": "farl",
+       "chinese": "（通常为三角形的）土豆（或苏打）面包",
+       "partOfSpeech": "n.",
+       "example": "Potato farl is a kind of bread.",
+       "translation": "土豆面包是一种面包。",
+       "acceptedChinese": [
+        "土豆面包",
+        "（通常为三角形的）土豆（或苏打）面包"
+       ],
+       "acceptedEnglish": [
+        "farl"
+       ]
+      },
+      {
+       "english": "mug",
+       "chinese": "马克杯",
+       "partOfSpeech": "n.",
+       "example": "This coffee mug is so pretty and I want to buy it.",
+       "translation": "这个咖啡杯真好看，我想买了它。",
+       "acceptedChinese": [
+        "马克杯"
+       ],
+       "acceptedEnglish": [
+        "mug"
+       ]
+      },
+      {
+       "english": "mushroom",
+       "chinese": "蘑菇",
+       "partOfSpeech": "n.",
+       "example": "Those are wild mushrooms.",
+       "translation": "那些是野生蘑菇。",
+       "acceptedChinese": [
+        "蘑菇"
+       ],
+       "acceptedEnglish": [
+        "mushroom"
+       ]
+      },
+      {
+       "english": "paste",
+       "chinese": "糊状物；膏",
+       "partOfSpeech": "n.",
+       "example": "Mix the powder with enough water to make a smooth paste.",
+       "translation": "把粉末和足够的水混合调成均匀的糊状。",
+       "acceptedChinese": [
+        "糊状物；膏",
+        "糊状物",
+        "膏"
+       ],
+       "acceptedEnglish": [
+        "paste"
+       ]
+      },
+      {
+       "english": "seaweed",
+       "chinese": "海藻；海草",
+       "partOfSpeech": "n.",
+       "example": "Seaweed is a kind of plant that grows in the sea.",
+       "translation": "海藻是一种长在海里的植物。",
+       "acceptedChinese": [
+        "海藻；海草",
+        "海藻",
+        "海草"
+       ],
+       "acceptedEnglish": [
+        "seaweed"
+       ]
+      },
+      {
+       "english": "sausage",
+       "chinese": "香肠；腊肠",
+       "partOfSpeech": "n.",
+       "example": "Sausage is one of my favorite food.",
+       "translation": "香肠是我最喜欢的食物之一。",
+       "acceptedChinese": [
+        "香肠；腊肠",
+        "香肠",
+        "腊肠"
+       ],
+       "acceptedEnglish": [
+        "sausage"
+       ]
+      },
+      {
+       "english": "laver bread",
+       "chinese": "紫菜煎饼",
+       "partOfSpeech": "",
+       "example": "Do you like laver bread?",
+       "translation": "你喜欢紫菜煎饼吗？",
+       "acceptedChinese": [
+        "紫菜煎饼"
+       ],
+       "acceptedEnglish": [
+        "laver bread"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base2-unit-4",
+     "title": "Unit 4",
+     "words": [
+      {
+       "english": "apartment",
+       "chinese": "公寓套房",
+       "partOfSpeech": "n.",
+       "example": "She lives in a small apartment.",
+       "translation": "她住在一套小公寓里。",
+       "acceptedChinese": [
+        "公寓套房"
+       ],
+       "acceptedEnglish": [
+        "apartment"
+       ]
+      },
+      {
+       "english": "appointment",
+       "chinese": "约定；预约",
+       "partOfSpeech": "n.",
+       "example": "I hate to rush you but I have another appointment later on.",
+       "translation": "我不想催你，但是我待会儿还有个预约。",
+       "acceptedChinese": [
+        "约定；预约",
+        "约定",
+        "预约"
+       ],
+       "acceptedEnglish": [
+        "appointment"
+       ]
+      },
+      {
+       "english": "available",
+       "chinese": "可获得的；现成的",
+       "partOfSpeech": "adj.",
+       "example": "This is the only available room.",
+       "translation": "这是唯一的一间空房。",
+       "acceptedChinese": [
+        "可获得的；现成的",
+        "可获得的",
+        "现成的"
+       ],
+       "acceptedEnglish": [
+        "available"
+       ]
+      },
+      {
+       "english": "hairdresser",
+       "chinese": "理发师",
+       "partOfSpeech": "n.",
+       "example": "I have an appointment with my hairdresser today.",
+       "translation": "今天我约了我的理发师。",
+       "acceptedChinese": [
+        "理发师"
+       ],
+       "acceptedEnglish": [
+        "hairdresser"
+       ]
+      },
+      {
+       "english": "include",
+       "chinese": "包含；包括",
+       "partOfSpeech": "v.",
+       "example": "Does the price include postage?",
+       "translation": "这个价格包含邮费吗？",
+       "acceptedChinese": [
+        "包含；包括",
+        "包含",
+        "包括"
+       ],
+       "acceptedEnglish": [
+        "include"
+       ]
+      },
+      {
+       "english": "parking",
+       "chinese": "停车；泊车",
+       "partOfSpeech": "n.",
+       "example": "I knew I’d never find a parking space in the square.",
+       "translation": "我就知道在这个广场我永远找不到停车位。",
+       "acceptedChinese": [
+        "停车；泊车",
+        "停车",
+        "泊车"
+       ],
+       "acceptedEnglish": [
+        "parking"
+       ]
+      },
+      {
+       "english": "pet",
+       "chinese": "宠物",
+       "partOfSpeech": "n.",
+       "example": "They would sell the meat off as pet food.",
+       "translation": "他们将把这些肉当作宠物食品售出。",
+       "acceptedChinese": [
+        "宠物"
+       ],
+       "acceptedEnglish": [
+        "pet"
+       ]
+      },
+      {
+       "english": "rent",
+       "chinese": "（房屋、办公室等的）租金",
+       "partOfSpeech": "n.",
+       "example": "I pay the rent at the beginning of every month.",
+       "translation": "我每个月月初交房租。",
+       "acceptedChinese": [
+        "租金",
+        "（房屋、办公室等的）租金"
+       ],
+       "acceptedEnglish": [
+        "rent"
+       ]
+      },
+      {
+       "english": "utilities",
+       "chinese": "（煤气、水、电等的）公共服务",
+       "partOfSpeech": "n.",
+       "example": "Does your rent include utilities?",
+       "translation": "你的房租包含公共服务费吗？",
+       "acceptedChinese": [
+        "公共服务",
+        "（煤气、水、电等的）公共服务"
+       ],
+       "acceptedEnglish": [
+        "utilities"
+       ]
+      },
+      {
+       "english": "view",
+       "chinese": "景色；（一次）观看",
+       "partOfSpeech": "n.",
+       "example": "That huge building spoils the view.",
+       "translation": "那座巨大的建筑物破坏了风景。",
+       "acceptedChinese": [
+        "景色；观看",
+        "景色",
+        "观看",
+        "景色；（一次）观看"
+       ],
+       "acceptedEnglish": [
+        "view"
+       ]
+      },
+      {
+       "english": "electricity",
+       "chinese": "电",
+       "partOfSpeech": "n.",
+       "example": "This machine goes by electricity.",
+       "translation": "这台机器靠电驱动。",
+       "acceptedChinese": [
+        "电"
+       ],
+       "acceptedEnglish": [
+        "electricity"
+       ]
+      },
+      {
+       "english": "highway",
+       "chinese": "公路",
+       "partOfSpeech": "n.",
+       "example": "The city had neither traffic light nor highway.",
+       "translation": "这个城市以前既没有交通灯又没有公路。",
+       "acceptedChinese": [
+        "公路"
+       ],
+       "acceptedEnglish": [
+        "highway"
+       ]
+      },
+      {
+       "english": "kitchen",
+       "chinese": "厨房",
+       "partOfSpeech": "n.",
+       "example": "There was a sound of loud voice from the kitchen.",
+       "translation": "厨房里传来很大的声响。",
+       "acceptedChinese": [
+        "厨房"
+       ],
+       "acceptedEnglish": [
+        "kitchen"
+       ]
+      },
+      {
+       "english": "microwave",
+       "chinese": "微波炉",
+       "partOfSpeech": "n.",
+       "example": "I’ll heat it up in the microwave.",
+       "translation": "我来把它在微波炉里热一热。",
+       "acceptedChinese": [
+        "微波炉"
+       ],
+       "acceptedEnglish": [
+        "microwave"
+       ]
+      },
+      {
+       "english": "non-smoking",
+       "chinese": "禁止吸烟的；不吸烟的",
+       "partOfSpeech": "adj.",
+       "example": "I always choose non-smoking restaurants.",
+       "translation": "我总去禁烟的餐馆。",
+       "acceptedChinese": [
+        "禁止吸烟的；不吸烟的",
+        "禁止吸烟的",
+        "不吸烟的"
+       ],
+       "acceptedEnglish": [
+        "non-smoking"
+       ]
+      },
+      {
+       "english": "pool",
+       "chinese": "水池",
+       "partOfSpeech": "n.",
+       "example": "She was standing by the pool, about to dive in.",
+       "translation": "她正站在水池旁，准备跳进去。",
+       "acceptedChinese": [
+        "水池"
+       ],
+       "acceptedEnglish": [
+        "pool"
+       ]
+      },
+      {
+       "english": "awesome",
+       "chinese": "惊人的；很好的",
+       "partOfSpeech": "adj.",
+       "example": "Their last concert was really awesome.",
+       "translation": "他们上一场音乐会真棒。",
+       "acceptedChinese": [
+        "惊人的；很好的",
+        "惊人的",
+        "很好的"
+       ],
+       "acceptedEnglish": [
+        "awesome"
+       ]
+      },
+      {
+       "english": "balcony",
+       "chinese": "阳台",
+       "partOfSpeech": "n.",
+       "example": "There are glass doors leading on to the balcony.",
+       "translation": "有几扇玻璃门通向这个阳台。",
+       "acceptedChinese": [
+        "阳台"
+       ],
+       "acceptedEnglish": [
+        "balcony"
+       ]
+      },
+      {
+       "english": "contact",
+       "chinese": "联系；联络",
+       "partOfSpeech": "v.",
+       "example": "He couldn’t be contacted by phone.",
+       "translation": "电话联系不上他。",
+       "acceptedChinese": [
+        "联系；联络",
+        "联系",
+        "联络"
+       ],
+       "acceptedEnglish": [
+        "contact"
+       ]
+      },
+      {
+       "english": "neighborhood",
+       "chinese": "社区；四邻",
+       "partOfSpeech": "n.",
+       "example": "I can get some of my friends to go around the neighborhood.",
+       "translation": "我可以请一些朋友来社区转转。",
+       "acceptedChinese": [
+        "社区；四邻",
+        "社区",
+        "四邻"
+       ],
+       "acceptedEnglish": [
+        "neighborhood"
+       ]
+      },
+      {
+       "english": "railway",
+       "chinese": "铁路",
+       "partOfSpeech": "n.",
+       "example": "Can you tell me how I can get to the railway station.",
+       "translation": "可以告诉我如何去火车站吗？",
+       "acceptedChinese": [
+        "铁路"
+       ],
+       "acceptedEnglish": [
+        "railway"
+       ]
+      },
+      {
+       "english": "residential",
+       "chinese": "住宅区的；家庭的",
+       "partOfSpeech": "adj.",
+       "example": "I’m living in a quiet residential neighborhood.",
+       "translation": "我住在一个安静的住宅区。",
+       "acceptedChinese": [
+        "住宅区的；家庭的",
+        "住宅区的",
+        "家庭的"
+       ],
+       "acceptedEnglish": [
+        "residential"
+       ]
+      },
+      {
+       "english": "dining room",
+       "chinese": "餐厅",
+       "partOfSpeech": "",
+       "example": "I saw a refrigerator in the dining room.",
+       "translation": "在餐厅里我看到了一台冰箱。",
+       "acceptedChinese": [
+        "餐厅"
+       ],
+       "acceptedEnglish": [
+        "dining room"
+       ]
+      },
+      {
+       "english": "pick up",
+       "chinese": "取走",
+       "partOfSpeech": "",
+       "example": "I’ll pick my things up later.",
+       "translation": "我待会儿取走我的东西。",
+       "acceptedChinese": [
+        "取走"
+       ],
+       "acceptedEnglish": [
+        "pick up"
+       ]
+      },
+      {
+       "english": "railway station",
+       "chinese": "火车站",
+       "partOfSpeech": "",
+       "example": "They have to arrive at the railway station at 5 o’clock.",
+       "translation": "他们必须5点钟赶到火车站。",
+       "acceptedChinese": [
+        "火车站"
+       ],
+       "acceptedEnglish": [
+        "railway station"
+       ]
+      },
+      {
+       "english": "square feet",
+       "chinese": "平方英尺",
+       "partOfSpeech": "",
+       "example": "The area of this restaurant is 3,400 square feet.",
+       "translation": "这家餐厅的面积是3400平方英尺。",
+       "acceptedChinese": [
+        "平方英尺"
+       ],
+       "acceptedEnglish": [
+        "square feet"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base2-unit-5",
+     "title": "Unit 5",
+     "words": [
+      {
+       "english": "bakery",
+       "chinese": "面包店；糕饼店",
+       "partOfSpeech": "n.",
+       "example": "I must go to the bakery and pick up some rolls and cake.",
+       "translation": "我得去面包店买点面包卷和蛋糕。",
+       "acceptedChinese": [
+        "面包店；糕饼店",
+        "面包店",
+        "糕饼店"
+       ],
+       "acceptedEnglish": [
+        "bakery"
+       ]
+      },
+      {
+       "english": "block",
+       "chinese": "街区；一块（石头、木头等）",
+       "partOfSpeech": "n.",
+       "example": "The cinema is down the block.",
+       "translation": "电影院就在街区的那头。",
+       "acceptedChinese": [
+        "街区；一块",
+        "街区",
+        "一块",
+        "街区；一块（石头、木头等）"
+       ],
+       "acceptedEnglish": [
+        "block"
+       ]
+      },
+      {
+       "english": "bookstore",
+       "chinese": "书店",
+       "partOfSpeech": "n.",
+       "example": "He walked on alone to the bookstore.",
+       "translation": "他独自走进了那家书店。",
+       "acceptedChinese": [
+        "书店"
+       ],
+       "acceptedEnglish": [
+        "bookstore"
+       ]
+      },
+      {
+       "english": "complicated",
+       "chinese": "复杂的；难懂的",
+       "partOfSpeech": "adj.",
+       "example": "Mental illness is a complicated subject.",
+       "translation": "精神疾病是一个非常复杂的课题。",
+       "acceptedChinese": [
+        "复杂的；难懂的",
+        "复杂的",
+        "难懂的"
+       ],
+       "acceptedEnglish": [
+        "complicated"
+       ]
+      },
+      {
+       "english": "diner",
+       "chinese": "小餐馆；小饭店",
+       "partOfSpeech": "n.",
+       "example": "The diner over there is my favorite.",
+       "translation": "那边的小餐馆是我的最爱。",
+       "acceptedChinese": [
+        "小餐馆；小饭店",
+        "小餐馆",
+        "小饭店"
+       ],
+       "acceptedEnglish": [
+        "diner"
+       ]
+      },
+      {
+       "english": "password",
+       "chinese": "密码；口令",
+       "partOfSpeech": "n.",
+       "example": "Never tell your password to others.",
+       "translation": "别把密码告诉别人。",
+       "acceptedChinese": [
+        "密码；口令",
+        "密码",
+        "口令"
+       ],
+       "acceptedEnglish": [
+        "password"
+       ]
+      },
+      {
+       "english": "recorder",
+       "chinese": "录音机",
+       "partOfSpeech": "n.",
+       "example": "This tape recorder is very reliable.",
+       "translation": "这台磁带录音机非常可靠。",
+       "acceptedChinese": [
+        "录音机"
+       ],
+       "acceptedEnglish": [
+        "recorder"
+       ]
+      },
+      {
+       "english": "straight",
+       "chinese": "笔直地；成直线地",
+       "partOfSpeech": "adv.",
+       "example": "He was sitting very straight in his chair.",
+       "translation": "他在椅子上坐得笔直。",
+       "acceptedChinese": [
+        "笔直地；成直线地",
+        "笔直地",
+        "成直线地"
+       ],
+       "acceptedEnglish": [
+        "straight"
+       ]
+      },
+      {
+       "english": "towards",
+       "chinese": "往；向；朝……方向",
+       "partOfSpeech": "prep.",
+       "example": "He was standing with his back towards me.",
+       "translation": "他背对我站着。",
+       "acceptedChinese": [
+        "往；向；朝……方向",
+        "往",
+        "向",
+        "朝……方向"
+       ],
+       "acceptedEnglish": [
+        "towards"
+       ]
+      },
+      {
+       "english": "unlock",
+       "chinese": "打开（门或窗的锁）",
+       "partOfSpeech": "v.",
+       "example": "Leaving your car unlocked is just inviting trouble!",
+       "translation": "不锁车就走，等于在找麻烦。",
+       "acceptedChinese": [
+        "打开",
+        "打开（门或窗的锁）"
+       ],
+       "acceptedEnglish": [
+        "unlock"
+       ]
+      },
+      {
+       "english": "in front of",
+       "chinese": "在……前面",
+       "partOfSpeech": "",
+       "example": "The bus stops right in front of our house.",
+       "translation": "公交车正好在我家门前停下了。",
+       "acceptedChinese": [
+        "在……前面"
+       ],
+       "acceptedEnglish": [
+        "in front of"
+       ]
+      },
+      {
+       "english": "next to",
+       "chinese": "紧挨着；紧靠着",
+       "partOfSpeech": "",
+       "example": "Peter sat next to Paul on the sofa.",
+       "translation": "彼得挨着保罗坐在沙发上。",
+       "acceptedChinese": [
+        "紧挨着；紧靠着",
+        "紧挨着",
+        "紧靠着"
+       ],
+       "acceptedEnglish": [
+        "next to"
+       ]
+      },
+      {
+       "english": "turn on",
+       "chinese": "打开（电灯、电视等）；启动（机器）",
+       "partOfSpeech": "",
+       "example": "She turned on the radio.",
+       "translation": "她打开了收音机。",
+       "acceptedChinese": [
+        "打开；启动",
+        "打开",
+        "启动",
+        "打开（电灯、电视等）；启动（机器）"
+       ],
+       "acceptedEnglish": [
+        "turn on"
+       ]
+      },
+      {
+       "english": "explain",
+       "chinese": "解释",
+       "partOfSpeech": "v.",
+       "example": "Explain it properly in English, please.",
+       "translation": "请用英语正确解释一下。",
+       "acceptedChinese": [
+        "解释"
+       ],
+       "acceptedEnglish": [
+        "explain"
+       ]
+      },
+      {
+       "english": "lost",
+       "chinese": "迷路的；丢失的",
+       "partOfSpeech": "adj.",
+       "example": "They looked everywhere for the lost child.",
+       "translation": "他们到处找丢失的孩子。",
+       "acceptedChinese": [
+        "迷路的；丢失的",
+        "迷路的",
+        "丢失的"
+       ],
+       "acceptedEnglish": [
+        "lost"
+       ]
+      },
+      {
+       "english": "sense",
+       "chinese": "感觉；感观",
+       "partOfSpeech": "n.",
+       "example": "I always had an odd sense of butterfly.",
+       "translation": "对于蝴蝶，我过去常有种奇怪的感觉。",
+       "acceptedChinese": [
+        "感觉；感观",
+        "感觉",
+        "感观"
+       ],
+       "acceptedEnglish": [
+        "sense"
+       ]
+      },
+      {
+       "english": "on the corner",
+       "chinese": "在拐角处",
+       "partOfSpeech": "",
+       "example": "There is a little shop on the corner that sells bread.",
+       "translation": "拐角处有一家小店卖面包。",
+       "acceptedChinese": [
+        "在拐角处"
+       ],
+       "acceptedEnglish": [
+        "on the corner"
+       ]
+      },
+      {
+       "english": "on the left / right",
+       "chinese": "在左边 / 右边",
+       "partOfSpeech": "",
+       "example": "On the left you can see the palace.",
+       "translation": "在左边，你可以看到王宫。",
+       "acceptedChinese": [
+        "在左边 / 右边",
+        "在左边",
+        "右边"
+       ],
+       "acceptedEnglish": [
+        "on the left / right"
+       ]
+      },
+      {
+       "english": "sense of direction",
+       "chinese": "方向感",
+       "partOfSpeech": "",
+       "example": "I have a good sense of direction.",
+       "translation": "我方向感很强。",
+       "acceptedChinese": [
+        "方向感"
+       ],
+       "acceptedEnglish": [
+        "sense of direction"
+       ]
+      },
+      {
+       "english": "turn around",
+       "chinese": "转身",
+       "partOfSpeech": "",
+       "example": "Turn around! You’re going the wrong way.",
+       "translation": "转回来，你走错路了。",
+       "acceptedChinese": [
+        "转身"
+       ],
+       "acceptedEnglish": [
+        "turn around"
+       ]
+      },
+      {
+       "english": "chance",
+       "chinese": "机会；可能性",
+       "partOfSpeech": "n.",
+       "example": "I didn’t give him a chance to say a word.",
+       "translation": "我没给他机会说话。",
+       "acceptedChinese": [
+        "机会；可能性",
+        "机会",
+        "可能性"
+       ],
+       "acceptedEnglish": [
+        "chance"
+       ]
+      },
+      {
+       "english": "common",
+       "chinese": "常见的；普遍的",
+       "partOfSpeech": "adj.",
+       "example": "Heart disease is one of the commonest causes of death.",
+       "translation": "心脏病是最常见的死因之一。",
+       "acceptedChinese": [
+        "常见的；普遍的",
+        "常见的",
+        "普遍的"
+       ],
+       "acceptedEnglish": [
+        "common"
+       ]
+      },
+      {
+       "english": "cooperate",
+       "chinese": "合作；协作",
+       "partOfSpeech": "v.",
+       "example": "Let’s all cooperate to get the work done quickly.",
+       "translation": "让我们通力合作迅速完成这项工作。",
+       "acceptedChinese": [
+        "合作；协作",
+        "合作",
+        "协作"
+       ],
+       "acceptedEnglish": [
+        "cooperate"
+       ]
+      },
+      {
+       "english": "especially",
+       "chinese": "特别；尤其",
+       "partOfSpeech": "adv.",
+       "example": "I like to swim, especially in the sea.",
+       "translation": "我喜欢游泳，特别是在海里游。",
+       "acceptedChinese": [
+        "特别；尤其",
+        "特别",
+        "尤其"
+       ],
+       "acceptedEnglish": [
+        "especially"
+       ]
+      },
+      {
+       "english": "evolve",
+       "chinese": "进化",
+       "partOfSpeech": "v.",
+       "example": "Fish evolved from prehistoric sea creatures.",
+       "translation": "鱼是由史前的海洋生物进化而来的。",
+       "acceptedChinese": [
+        "进化"
+       ],
+       "acceptedEnglish": [
+        "evolve"
+       ]
+      },
+      {
+       "english": "feature",
+       "chinese": "特征；特色；特点",
+       "partOfSpeech": "n.",
+       "example": "An important feature of Van Gogh’s paintings is their bright colors.",
+       "translation": "亮色是梵高画作的一个重要特征。",
+       "acceptedChinese": [
+        "特征；特色；特点",
+        "特征",
+        "特色",
+        "特点"
+       ],
+       "acceptedEnglish": [
+        "feature"
+       ]
+      },
+      {
+       "english": "gatherer",
+       "chinese": "收集者；采集者",
+       "partOfSpeech": "n.",
+       "example": "They volunteer to be information gatherers.",
+       "translation": "他们自愿成为信息收集者。",
+       "acceptedChinese": [
+        "收集者；采集者",
+        "收集者",
+        "采集者"
+       ],
+       "acceptedEnglish": [
+        "gatherer"
+       ]
+      },
+      {
+       "english": "hidden",
+       "chinese": "隐藏的",
+       "partOfSpeech": "adj.",
+       "example": "There are hidden dangers in this room, especially for children.",
+       "translation": "这个房间里有一些隐藏的危险，特别是对 孩子们。",
+       "acceptedChinese": [
+        "隐藏的"
+       ],
+       "acceptedEnglish": [
+        "hidden"
+       ]
+      },
+      {
+       "english": "human",
+       "chinese": "人类",
+       "partOfSpeech": "n.",
+       "example": "After all, we are human.",
+       "translation": "毕竟我们都是凡人。",
+       "acceptedChinese": [
+        "人类"
+       ],
+       "acceptedEnglish": [
+        "human"
+       ]
+      },
+      {
+       "english": "landmark",
+       "chinese": "地标；陆标",
+       "partOfSpeech": "n.",
+       "example": "Are there any landmarks near your building？",
+       "translation": "你的楼附近是否有地标建筑？",
+       "acceptedChinese": [
+        "地标；陆标",
+        "地标",
+        "陆标"
+       ],
+       "acceptedEnglish": [
+        "landmark"
+       ]
+      },
+      {
+       "english": "object",
+       "chinese": "物体；实物",
+       "partOfSpeech": "n.",
+       "example": "A small metal object is probably important for our machine.",
+       "translation": "一个小金属物件可能对我们的机器非常重要。",
+       "acceptedChinese": [
+        "物体；实物",
+        "物体",
+        "实物"
+       ],
+       "acceptedEnglish": [
+        "object"
+       ]
+      },
+      {
+       "english": "opposite",
+       "chinese": "相反的",
+       "partOfSpeech": "adj.",
+       "example": "I sat opposite to him during the meal.",
+       "translation": "吃饭时，我一直坐在他对面。",
+       "acceptedChinese": [
+        "相反的"
+       ],
+       "acceptedEnglish": [
+        "opposite"
+       ]
+      },
+      {
+       "english": "recent",
+       "chinese": "最近的；近来的",
+       "partOfSpeech": "adj.",
+       "example": "She has read a lot of books in recent years.",
+       "translation": "近几年她读了很多本书。",
+       "acceptedChinese": [
+        "最近的；近来的",
+        "最近的",
+        "近来的"
+       ],
+       "acceptedEnglish": [
+        "recent"
+       ]
+      },
+      {
+       "english": "sex",
+       "chinese": "性别",
+       "partOfSpeech": "n.",
+       "example": "Put your name and sex at the top of the form.",
+       "translation": "在表格的上端填上你的姓名和性别。",
+       "acceptedChinese": [
+        "性别"
+       ],
+       "acceptedEnglish": [
+        "sex"
+       ]
+      },
+      {
+       "english": "be better at",
+       "chinese": "更擅长",
+       "partOfSpeech": "",
+       "example": "Women may be better at shopping.",
+       "translation": "女人也许更擅长购物。",
+       "acceptedChinese": [
+        "更擅长"
+       ],
+       "acceptedEnglish": [
+        "be better at"
+       ]
+      },
+      {
+       "english": "be likely to",
+       "chinese": "可能",
+       "partOfSpeech": "",
+       "example": "It’s likely to rain.",
+       "translation": "可能要下雨了。",
+       "acceptedChinese": [
+        "可能"
+       ],
+       "acceptedEnglish": [
+        "be likely to"
+       ]
+      },
+      {
+       "english": "have something to do with",
+       "chinese": "与……有关系",
+       "partOfSpeech": "",
+       "example": "Jack must have nothing to do with this accident.",
+       "translation": "杰克应该跟这次事故无关。",
+       "acceptedChinese": [
+        "与……有关系"
+       ],
+       "acceptedEnglish": [
+        "have something to do with"
+       ]
+      },
+      {
+       "english": "lead to",
+       "chinese": "导致",
+       "partOfSpeech": "",
+       "example": "A degree in English could lead to a career in journalism.",
+       "translation": "一个英语专业的学位可能让你有机会从事 新闻工作。",
+       "acceptedChinese": [
+        "导致"
+       ],
+       "acceptedEnglish": [
+        "lead to"
+       ]
+      },
+      {
+       "english": "on the other hand",
+       "chinese": "另一方面",
+       "partOfSpeech": "",
+       "example": "I’d like to eat out, but on the other hand, I should be trying to save money.",
+       "translation": "我想出去吃饭，但另一方面我又该省钱。",
+       "acceptedChinese": [
+        "另一方面"
+       ],
+       "acceptedEnglish": [
+        "on the other hand"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base2-unit-6",
+     "title": "Unit 6",
+     "words": [
+      {
+       "english": "ache",
+       "chinese": "疼痛",
+       "partOfSpeech": "n.&v.",
+       "example": "It was only a tummy ache.",
+       "translation": "仅仅是肚子有点痛。",
+       "acceptedChinese": [
+        "疼痛"
+       ],
+       "acceptedEnglish": [
+        "ache"
+       ]
+      },
+      {
+       "english": "cough",
+       "chinese": "咳嗽",
+       "partOfSpeech": "n.&v.",
+       "example": "I recommend these pills for your cough.",
+       "translation": "我推荐你用这些药治你的咳嗽。",
+       "acceptedChinese": [
+        "咳嗽"
+       ],
+       "acceptedEnglish": [
+        "cough"
+       ]
+      },
+      {
+       "english": "dizzy",
+       "chinese": "头晕的；眩晕的",
+       "partOfSpeech": "adj.",
+       "example": "She felt a little dizzy.",
+       "translation": "她感到有点头晕。",
+       "acceptedChinese": [
+        "头晕的；眩晕的",
+        "头晕的",
+        "眩晕的"
+       ],
+       "acceptedEnglish": [
+        "dizzy"
+       ]
+      },
+      {
+       "english": "Fahrenheit",
+       "chinese": "华氏温度",
+       "partOfSpeech": "n.",
+       "example": "The thermometer stood at 70 Fahrenheit.",
+       "translation": "温度计显示华氏70度。",
+       "acceptedChinese": [
+        "华氏温度"
+       ],
+       "acceptedEnglish": [
+        "fahrenheit"
+       ]
+      },
+      {
+       "english": "fever",
+       "chinese": "发烧；发热",
+       "partOfSpeech": "n.",
+       "example": "He went to see a doctor at the onset of a fever.",
+       "translation": "他开始发烧时便去看医生了。",
+       "acceptedChinese": [
+        "发烧；发热",
+        "发烧",
+        "发热"
+       ],
+       "acceptedEnglish": [
+        "fever"
+       ]
+      },
+      {
+       "english": "infection",
+       "chinese": "感染；传染",
+       "partOfSpeech": "n.",
+       "example": "He suffered from a lung infection.",
+       "translation": "他的肺部感染了。",
+       "acceptedChinese": [
+        "感染；传染",
+        "感染",
+        "传染"
+       ],
+       "acceptedEnglish": [
+        "infection"
+       ]
+      },
+      {
+       "english": "itchy",
+       "chinese": "发痒的",
+       "partOfSpeech": "adj.",
+       "example": "I can’t reach the itchy place on my back.",
+       "translation": "我挠不到背上痒的部位。",
+       "acceptedChinese": [
+        "发痒的"
+       ],
+       "acceptedEnglish": [
+        "itchy"
+       ]
+      },
+      {
+       "english": "painkiller",
+       "chinese": "止痛药",
+       "partOfSpeech": "n.",
+       "example": "The painkiller is over there.",
+       "translation": "止痛药在那里。",
+       "acceptedChinese": [
+        "止痛药"
+       ],
+       "acceptedEnglish": [
+        "painkiller"
+       ]
+      },
+      {
+       "english": "spin",
+       "chinese": "旋转",
+       "partOfSpeech": "v.",
+       "example": "The boat started to spin around in the water.",
+       "translation": "船开始在水中打转。",
+       "acceptedChinese": [
+        "旋转"
+       ],
+       "acceptedEnglish": [
+        "spin"
+       ]
+      },
+      {
+       "english": "thermometer",
+       "chinese": "温度计",
+       "partOfSpeech": "n.",
+       "example": "If you are right, the temperature in the thermometer will start to rise.",
+       "translation": "如果你是正确的，这支温度计的温度将 会开始升高。",
+       "acceptedChinese": [
+        "温度计"
+       ],
+       "acceptedEnglish": [
+        "thermometer"
+       ]
+      },
+      {
+       "english": "throat",
+       "chinese": "喉咙；咽喉",
+       "partOfSpeech": "n.",
+       "example": "She had got a bone stuck in her throat.",
+       "translation": "她的喉咙里卡住了一根骨头．",
+       "acceptedChinese": [
+        "喉咙；咽喉",
+        "喉咙",
+        "咽喉"
+       ],
+       "acceptedEnglish": [
+        "throat"
+       ]
+      },
+      {
+       "english": "vomit",
+       "chinese": "呕吐；吐出",
+       "partOfSpeech": "v.",
+       "example": "He vomited all the food he had eaten.",
+       "translation": "他把他吃的食物全都呕吐出来了。",
+       "acceptedChinese": [
+        "呕吐；吐出",
+        "呕吐",
+        "吐出"
+       ],
+       "acceptedEnglish": [
+        "vomit"
+       ]
+      },
+      {
+       "english": "acetaminophen",
+       "chinese": "醋氨酚",
+       "partOfSpeech": "n.",
+       "example": "Acetaminophen is a kind of painkiller.",
+       "translation": "醋氨酚是一种止疼药。",
+       "acceptedChinese": [
+        "醋氨酚"
+       ],
+       "acceptedEnglish": [
+        "acetaminophen"
+       ]
+      },
+      {
+       "english": "couch",
+       "chinese": "沙发",
+       "partOfSpeech": "n.",
+       "example": "He was lying prone on the couch, fast asleep.",
+       "translation": "他趴在沙发上, 很快就睡着了。",
+       "acceptedChinese": [
+        "沙发"
+       ],
+       "acceptedEnglish": [
+        "couch"
+       ]
+      },
+      {
+       "english": "elbow",
+       "chinese": "肘部",
+       "partOfSpeech": "n.",
+       "example": "When you are sitting, keep your elbow on the arm rest.",
+       "translation": "坐着的时侯，把胳膊肘靠在扶手上。",
+       "acceptedChinese": [
+        "肘部"
+       ],
+       "acceptedEnglish": [
+        "elbow"
+       ]
+      },
+      {
+       "english": "knee",
+       "chinese": "膝盖",
+       "partOfSpeech": "n.",
+       "example": "Cold weather sharpens the pain in my knee.",
+       "translation": "寒冷加剧了我膝盖的疼痛。",
+       "acceptedChinese": [
+        "膝盖"
+       ],
+       "acceptedEnglish": [
+        "knee"
+       ]
+      },
+      {
+       "english": "in good hands",
+       "chinese": "受到良好的照顾",
+       "partOfSpeech": "",
+       "example": "The child is in good hands.",
+       "translation": "这孩子有人妥善照管。",
+       "acceptedChinese": [
+        "受到良好的照顾"
+       ],
+       "acceptedEnglish": [
+        "in good hands"
+       ]
+      },
+      {
+       "english": "antibiotic",
+       "chinese": "抗生素",
+       "partOfSpeech": "n.",
+       "example": "Antibiotic can be used against infection.",
+       "translation": "抗菌素可以用来防止感染。",
+       "acceptedChinese": [
+        "抗生素"
+       ],
+       "acceptedEnglish": [
+        "antibiotic"
+       ]
+      },
+      {
+       "english": "basin",
+       "chinese": "盆",
+       "partOfSpeech": "n.",
+       "example": "Use the basin over there, please.",
+       "translation": "请用那边的盆吧。",
+       "acceptedChinese": [
+        "盆"
+       ],
+       "acceptedEnglish": [
+        "basin"
+       ]
+      },
+      {
+       "english": "blocked",
+       "chinese": "堵塞的；堵住的",
+       "partOfSpeech": "adj.",
+       "example": "Our car get blocked in and we can’t leave for ages.",
+       "translation": "我们的车被堵在里面，要等很久才能走。",
+       "acceptedChinese": [
+        "堵塞的；堵住的",
+        "堵塞的",
+        "堵住的"
+       ],
+       "acceptedEnglish": [
+        "blocked"
+       ]
+      },
+      {
+       "english": "boost",
+       "chinese": "帮助；激励",
+       "partOfSpeech": "n.",
+       "example": "It would get the economy going and give us the boost that we need.",
+       "translation": "这会推动经济发展并带来我们所需要的推动力。",
+       "acceptedChinese": [
+        "帮助；激励",
+        "帮助",
+        "激励"
+       ],
+       "acceptedEnglish": [
+        "boost"
+       ]
+      },
+      {
+       "english": "breathe",
+       "chinese": "呼吸",
+       "partOfSpeech": "v.",
+       "example": "Relax and breathe deeply.",
+       "translation": "放松，深呼吸。",
+       "acceptedChinese": [
+        "呼吸"
+       ],
+       "acceptedEnglish": [
+        "breathe"
+       ]
+      },
+      {
+       "english": "cleanse",
+       "chinese": "使清洁；清洗",
+       "partOfSpeech": "v.",
+       "example": "Catherine demonstrated the proper way to cleanse the face.",
+       "translation": "凯瑟琳演示了洁面的正确方法。",
+       "acceptedChinese": [
+        "使清洁；清洗",
+        "使清洁",
+        "清洗"
+       ],
+       "acceptedEnglish": [
+        "cleanse"
+       ]
+      },
+      {
+       "english": "combination",
+       "chinese": "混合物",
+       "partOfSpeech": "n.",
+       "example": "It’s a winning combination that no competitor has yet been able to challenge.",
+       "translation": "这是一个必胜的组合，所向无敌。",
+       "acceptedChinese": [
+        "混合物"
+       ],
+       "acceptedEnglish": [
+        "combination"
+       ]
+      },
+      {
+       "english": "cure",
+       "chinese": "疗法；治疗",
+       "partOfSpeech": "n.",
+       "example": "Is there a certain cure for cancer yet?",
+       "translation": "癌症迄今存在有效的治疗方法吗?",
+       "acceptedChinese": [
+        "疗法；治疗",
+        "疗法",
+        "治疗"
+       ],
+       "acceptedEnglish": [
+        "cure"
+       ]
+      },
+      {
+       "english": "garlic",
+       "chinese": "大蒜",
+       "partOfSpeech": "n.",
+       "example": "This soup has a savor of garlic.",
+       "translation": "这汤有大蒜味。",
+       "acceptedChinese": [
+        "大蒜"
+       ],
+       "acceptedEnglish": [
+        "garlic"
+       ]
+      },
+      {
+       "english": "lemon",
+       "chinese": "柠檬",
+       "partOfSpeech": "n.",
+       "example": "She drank a glass of lemon juice.",
+       "translation": "她喝了一杯柠檬汁。",
+       "acceptedChinese": [
+        "柠檬"
+       ],
+       "acceptedEnglish": [
+        "lemon"
+       ]
+      },
+      {
+       "english": "pharmacy",
+       "chinese": "药店；药房",
+       "partOfSpeech": "n.",
+       "example": "He just was engaged in the pharmacy since he was 16 years old.",
+       "translation": "他十六岁开始就在药店工作。",
+       "acceptedChinese": [
+        "药店；药房",
+        "药店",
+        "药房"
+       ],
+       "acceptedEnglish": [
+        "pharmacy"
+       ]
+      },
+      {
+       "english": "remedy",
+       "chinese": "补救（法）；药物",
+       "partOfSpeech": "n.",
+       "example": "If I made a mistake, I will try to have a remedy.",
+       "translation": "如果犯错的话我会补救的。",
+       "acceptedChinese": [
+        "补救；药物",
+        "补救",
+        "药物",
+        "补救（法）；药物"
+       ],
+       "acceptedEnglish": [
+        "remedy"
+       ]
+      },
+      {
+       "english": "soothe",
+       "chinese": "减轻；缓和（疼痛）",
+       "partOfSpeech": "v.",
+       "example": "She tried to soothe her nerves.",
+       "translation": "她努力抚慰她的紧张感。",
+       "acceptedChinese": [
+        "减轻；缓和",
+        "减轻",
+        "缓和",
+        "减轻；缓和（疼痛）"
+       ],
+       "acceptedEnglish": [
+        "soothe"
+       ]
+      },
+      {
+       "english": "soothing",
+       "chinese": "舒缓的；镇静的",
+       "partOfSpeech": "adj.",
+       "example": "It is likely to have a soothing effect on him.",
+       "translation": "这样很可能对他产生一种镇定的效用。",
+       "acceptedChinese": [
+        "舒缓的；镇静的",
+        "舒缓的",
+        "镇静的"
+       ],
+       "acceptedEnglish": [
+        "soothing"
+       ]
+      },
+      {
+       "english": "sore",
+       "chinese": "（发炎）疼痛的",
+       "partOfSpeech": "adj.",
+       "example": "I’ve got a sore throat.",
+       "translation": "我喉咙痛。",
+       "acceptedChinese": [
+        "疼痛的",
+        "（发炎）疼痛的"
+       ],
+       "acceptedEnglish": [
+        "sore"
+       ]
+      },
+      {
+       "english": "spice",
+       "chinese": "香料；风味",
+       "partOfSpeech": "n.",
+       "example": "The spice imparts an Eastern flavor to the dish.",
+       "translation": "这种香料会给菜肴添加一种东方风味。",
+       "acceptedChinese": [
+        "香料；风味",
+        "香料",
+        "风味"
+       ],
+       "acceptedEnglish": [
+        "spice"
+       ]
+      },
+      {
+       "english": "steam",
+       "chinese": "蒸汽",
+       "partOfSpeech": "n.",
+       "example": "Steam trains gave way to electric trains.",
+       "translation": "蒸汽火车被电气火车取代了。",
+       "acceptedChinese": [
+        "蒸汽"
+       ],
+       "acceptedEnglish": [
+        "steam"
+       ]
+      },
+      {
+       "english": "towel",
+       "chinese": "毛巾",
+       "partOfSpeech": "n.",
+       "example": "She had a towel draped around he neck.",
+       "translation": "她把一条毛巾挂在脖子上。",
+       "acceptedChinese": [
+        "毛巾"
+       ],
+       "acceptedEnglish": [
+        "towel"
+       ]
+      },
+      {
+       "english": "treat",
+       "chinese": "治疗；医治",
+       "partOfSpeech": "v.",
+       "example": "We must treat everybody alike.",
+       "translation": "我们要一视同仁。",
+       "acceptedChinese": [
+        "治疗；医治",
+        "治疗",
+        "医治"
+       ],
+       "acceptedEnglish": [
+        "treat"
+       ]
+      },
+      {
+       "english": "a teaspoonful of",
+       "chinese": "一茶匙的……",
+       "partOfSpeech": "",
+       "example": "Put a teaspoonful of salt into the pan.",
+       "translation": "往锅里放一茶匙盐。",
+       "acceptedChinese": [
+        "一茶匙的……"
+       ],
+       "acceptedEnglish": [
+        "a teaspoonful of"
+       ]
+      },
+      {
+       "english": "under the weather",
+       "chinese": "身体不大舒服",
+       "partOfSpeech": "",
+       "example": "Today I’m under the weather.",
+       "translation": "今天我身体不大舒服。",
+       "acceptedChinese": [
+        "身体不大舒服"
+       ],
+       "acceptedEnglish": [
+        "under the weather"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base2-unit-7",
+     "title": "Unit 7",
+     "words": [
+      {
+       "english": "amazing",
+       "chinese": "令人吃惊的",
+       "partOfSpeech": "adj.",
+       "example": "It’s amazing how often you see drivers using mobile phones.",
+       "translation": "常常看到司机在打手机，真让人难以置信。",
+       "acceptedChinese": [
+        "令人吃惊的"
+       ],
+       "acceptedEnglish": [
+        "amazing"
+       ]
+      },
+      {
+       "english": "application",
+       "chinese": "申请；请求",
+       "partOfSpeech": "n.",
+       "example": "Applications must be made out in triplicate.",
+       "translation": "申请书必须填写一式三份。",
+       "acceptedChinese": [
+        "申请；请求",
+        "申请",
+        "请求"
+       ],
+       "acceptedEnglish": [
+        "application"
+       ]
+      },
+      {
+       "english": "experience",
+       "chinese": "（某项工作或活动方面的）经验",
+       "partOfSpeech": "n.",
+       "example": "Despite his lack of experience, he got the job.",
+       "translation": "他虽然经验不足，但还是获得了这份工作。",
+       "acceptedChinese": [
+        "经验",
+        "（某项工作或活动方面的）经验"
+       ],
+       "acceptedEnglish": [
+        "experience"
+       ]
+      },
+      {
+       "english": "interview",
+       "chinese": "面试；采访",
+       "partOfSpeech": "n.",
+       "example": "The job interview is always a crucial part of the hiring process.",
+       "translation": "工作面试一直是招聘过程中的一个重要环节。",
+       "acceptedChinese": [
+        "面试；采访",
+        "面试",
+        "采访"
+       ],
+       "acceptedEnglish": [
+        "interview"
+       ]
+      },
+      {
+       "english": "manager",
+       "chinese": "经理；管理者",
+       "partOfSpeech": "n.",
+       "example": "Our new manager is very easy to get on with.",
+       "translation": "我们的新经理非常随和。",
+       "acceptedChinese": [
+        "经理；管理者",
+        "经理",
+        "管理者"
+       ],
+       "acceptedEnglish": [
+        "manager"
+       ]
+      },
+      {
+       "english": "part-time",
+       "chinese": "兼职的；业余的",
+       "partOfSpeech": "adj.",
+       "example": "He is a part-time accountant.",
+       "translation": "他是一名兼职会计。",
+       "acceptedChinese": [
+        "兼职的；业余的",
+        "兼职的",
+        "业余的"
+       ],
+       "acceptedEnglish": [
+        "part-time"
+       ]
+      },
+      {
+       "english": "receptionist",
+       "chinese": "接待员",
+       "partOfSpeech": "n.",
+       "example": "She is a receptionist in a clinic.",
+       "translation": "她在一家诊所做接待员。",
+       "acceptedChinese": [
+        "接待员"
+       ],
+       "acceptedEnglish": [
+        "receptionist"
+       ]
+      },
+      {
+       "english": "salesclerk",
+       "chinese": "销售员；营业员",
+       "partOfSpeech": "n.",
+       "example": "Will the salesclerk scan my purchase?",
+       "translation": "售货员会扫描我买下的东西吗？",
+       "acceptedChinese": [
+        "销售员；营业员",
+        "销售员",
+        "营业员"
+       ],
+       "acceptedEnglish": [
+        "salesclerk"
+       ]
+      },
+      {
+       "english": "supervise",
+       "chinese": "监督；指导",
+       "partOfSpeech": "v.",
+       "example": "I supervise the packing of all mail orders.",
+       "translation": "我负责监督所有邮购商品的包装过程。",
+       "acceptedChinese": [
+        "监督；指导",
+        "监督",
+        "指导"
+       ],
+       "acceptedEnglish": [
+        "supervise"
+       ]
+      },
+      {
+       "english": "cash register",
+       "chinese": "现金出纳机",
+       "partOfSpeech": "",
+       "example": "I stand in line at the cash register.",
+       "translation": "我在收银台前排队。",
+       "acceptedChinese": [
+        "现金出纳机"
+       ],
+       "acceptedEnglish": [
+        "cash register"
+       ]
+      },
+      {
+       "english": "accounting",
+       "chinese": "会计；会计学",
+       "partOfSpeech": "n.",
+       "example": "The courses includes accounting, management, and international trade.",
+       "translation": "课程包括会计学、管理学以及国际贸易。",
+       "acceptedChinese": [
+        "会计；会计学",
+        "会计",
+        "会计学"
+       ],
+       "acceptedEnglish": [
+        "accounting"
+       ]
+      },
+      {
+       "english": "attitude",
+       "chinese": "态度",
+       "partOfSpeech": "n.",
+       "example": "My staff must have a can-do attitude.",
+       "translation": "我的员工须具备乐观进取的态度。",
+       "acceptedChinese": [
+        "态度"
+       ],
+       "acceptedEnglish": [
+        "attitude"
+       ]
+      },
+      {
+       "english": "employee",
+       "chinese": "雇员",
+       "partOfSpeech": "n.",
+       "example": "I’m not a permanent employee; I’m working here on a fixed-term contract.",
+       "translation": "我并不是永久雇员, 而是根据定期合同在此工作的。",
+       "acceptedChinese": [
+        "雇员"
+       ],
+       "acceptedEnglish": [
+        "employee"
+       ]
+      },
+      {
+       "english": "apply for",
+       "chinese": "申请",
+       "partOfSpeech": "",
+       "example": "They haven’t applied for the visa yet.",
+       "translation": "他们还没有申请签证。",
+       "acceptedChinese": [
+        "申请"
+       ],
+       "acceptedEnglish": [
+        "apply for"
+       ]
+      },
+      {
+       "english": "Everything goes smoothly.",
+       "chinese": "一切顺利。",
+       "partOfSpeech": "",
+       "example": "I hope everything goes smoothly.",
+       "translation": "我希望一切顺利。",
+       "acceptedChinese": [
+        "一切顺利。"
+       ],
+       "acceptedEnglish": [
+        "everything goes smoothly.",
+        "everything goes smoothly"
+       ]
+      },
+      {
+       "english": "major in",
+       "chinese": "主修",
+       "partOfSpeech": "",
+       "example": "I was majoring in computer science at university.",
+       "translation": "我在大学主修计算机科学。",
+       "acceptedChinese": [
+        "主修"
+       ],
+       "acceptedEnglish": [
+        "major in"
+       ]
+      },
+      {
+       "english": "on the weekends",
+       "chinese": "在周末",
+       "partOfSpeech": "",
+       "example": "I usually play basketball on the weekends.",
+       "translation": "我经常周末打篮球。",
+       "acceptedChinese": [
+        "在周末"
+       ],
+       "acceptedEnglish": [
+        "on the weekends"
+       ]
+      },
+      {
+       "english": "the same as",
+       "chinese": "与……一样",
+       "partOfSpeech": "",
+       "example": "The price is exactly the same as a year ago.",
+       "translation": "这个价格和去年一模一样。",
+       "acceptedChinese": [
+        "与……一样"
+       ],
+       "acceptedEnglish": [
+        "the same as"
+       ]
+      },
+      {
+       "english": "admit",
+       "chinese": "承认",
+       "partOfSpeech": "v.",
+       "example": "Did he admit breaking the window?",
+       "translation": "他承认了窗子是他打破的吗？",
+       "acceptedChinese": [
+        "承认"
+       ],
+       "acceptedEnglish": [
+        "admit"
+       ]
+      },
+      {
+       "english": "advisor",
+       "chinese": "顾问",
+       "partOfSpeech": "n.",
+       "example": "He integrated his advisor’s suggestions into his plan.",
+       "translation": "他把顾问的若干建议纳入了计划。",
+       "acceptedChinese": [
+        "顾问"
+       ],
+       "acceptedEnglish": [
+        "advisor"
+       ]
+      },
+      {
+       "english": "ambitious",
+       "chinese": "有抱负的；有野心的",
+       "partOfSpeech": "adj.",
+       "example": "The ambitious young man used his friends to further his career.",
+       "translation": "这位野心勃勃的年轻人利用朋友来推动 他事业的发展。",
+       "acceptedChinese": [
+        "有抱负的；有野心的",
+        "有抱负的",
+        "有野心的"
+       ],
+       "acceptedEnglish": [
+        "ambitious"
+       ]
+      },
+      {
+       "english": "candidate",
+       "chinese": "求职者；候选人",
+       "partOfSpeech": "n.",
+       "example": "I consider that he is the best candidate.",
+       "translation": "我认为他是最合适的候选人。",
+       "acceptedChinese": [
+        "求职者；候选人",
+        "求职者",
+        "候选人"
+       ],
+       "acceptedEnglish": [
+        "candidate"
+       ]
+      },
+      {
+       "english": "comment",
+       "chinese": "评论；发表意见",
+       "partOfSpeech": "v.&n.",
+       "example": "It created wide comment in the press.",
+       "translation": "这引起报界广泛的评论。",
+       "acceptedChinese": [
+        "评论；发表意见",
+        "评论",
+        "发表意见"
+       ],
+       "acceptedEnglish": [
+        "comment"
+       ]
+      },
+      {
+       "english": "document",
+       "chinese": "文件；公文",
+       "partOfSpeech": "n.",
+       "example": "He made changes, and then put the document away.",
+       "translation": "他做出修改，接着放好了文档。",
+       "acceptedChinese": [
+        "文件；公文",
+        "文件",
+        "公文"
+       ],
+       "acceptedEnglish": [
+        "document"
+       ]
+      },
+      {
+       "english": "impact",
+       "chinese": "影响；作用",
+       "partOfSpeech": "n.",
+       "example": "It’s difficult to assess the impact of the President’s speech.",
+       "translation": "总统讲话的影响很难估计。",
+       "acceptedChinese": [
+        "影响；作用",
+        "影响",
+        "作用"
+       ],
+       "acceptedEnglish": [
+        "impact"
+       ]
+      },
+      {
+       "english": "negative",
+       "chinese": "负面的；消极的",
+       "partOfSpeech": "adj.",
+       "example": "Congress has assumed some negative functions.",
+       "translation": "国会发挥了一些消极作用。",
+       "acceptedChinese": [
+        "负面的；消极的",
+        "负面的",
+        "消极的"
+       ],
+       "acceptedEnglish": [
+        "negative"
+       ]
+      },
+      {
+       "english": "offer",
+       "chinese": "提供",
+       "partOfSpeech": "v.&n.",
+       "example": "Some software offers more support to new users.",
+       "translation": "有一些软件为新手用户提供更多的支持和帮助。",
+       "acceptedChinese": [
+        "提供"
+       ],
+       "acceptedEnglish": [
+        "offer"
+       ]
+      },
+      {
+       "english": "performance",
+       "chinese": "表现；表演",
+       "partOfSpeech": "n.",
+       "example": "Her performance gripped the audience.",
+       "translation": "她的表演深深地吸引了观众。",
+       "acceptedChinese": [
+        "表现；表演",
+        "表现",
+        "表演"
+       ],
+       "acceptedEnglish": [
+        "performance"
+       ]
+      },
+      {
+       "english": "realistic",
+       "chinese": "现实的",
+       "partOfSpeech": "adj.",
+       "example": "Stop daydreaming and be realistic.",
+       "translation": "别空想了，还是现实点吧。",
+       "acceptedChinese": [
+        "现实的"
+       ],
+       "acceptedEnglish": [
+        "realistic"
+       ]
+      },
+      {
+       "english": "responsibility",
+       "chinese": "责任；职责",
+       "partOfSpeech": "n.",
+       "example": "The error may not be your fault, but it’s your responsibility.",
+       "translation": "错误可能不是你犯的，但是有你的责任。",
+       "acceptedChinese": [
+        "责任；职责",
+        "责任",
+        "职责"
+       ],
+       "acceptedEnglish": [
+        "responsibility"
+       ]
+      },
+      {
+       "english": "weakness",
+       "chinese": "弱点",
+       "partOfSpeech": "n.",
+       "example": "He is consciously trying to overcome his weakness.",
+       "translation": "他有意识地在克服自己的缺点。",
+       "acceptedChinese": [
+        "弱点"
+       ],
+       "acceptedEnglish": [
+        "weakness"
+       ]
+      },
+      {
+       "english": "workplace",
+       "chinese": "工作场所",
+       "partOfSpeech": "n.",
+       "example": "Computers have brought about many changes in the workplace.",
+       "translation": "计算机给工作场所带来了许多变化。",
+       "acceptedChinese": [
+        "工作场所"
+       ],
+       "acceptedEnglish": [
+        "workplace"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "base2-unit-8",
+     "title": "Unit 8",
+     "words": [
+      {
+       "english": "broadcast",
+       "chinese": "（广播或电视）播出；播送",
+       "partOfSpeech": "n.",
+       "example": "Broadcast news was accurate and reliable but deadly dull.",
+       "translation": "新闻广播准确可靠但却非常枯燥。",
+       "acceptedChinese": [
+        "播出；播送",
+        "播出",
+        "播送",
+        "（广播或电视）播出；播送"
+       ],
+       "acceptedEnglish": [
+        "broadcast"
+       ]
+      },
+      {
+       "english": "business",
+       "chinese": "生意；商业",
+       "partOfSpeech": "n.",
+       "example": "They worried that German companies would lose business.",
+       "translation": "他们担心德国公司会失去生意。",
+       "acceptedChinese": [
+        "生意；商业",
+        "生意",
+        "商业"
+       ],
+       "acceptedEnglish": [
+        "business"
+       ]
+      },
+      {
+       "english": "commerce",
+       "chinese": "商业；贸易",
+       "partOfSpeech": "n.",
+       "example": "Our overseas commerce has increased a great deal.",
+       "translation": "我们的海外贸易已大大增加。",
+       "acceptedChinese": [
+        "商业；贸易",
+        "商业",
+        "贸易"
+       ],
+       "acceptedEnglish": [
+        "commerce"
+       ]
+      },
+      {
+       "english": "data",
+       "chinese": "资料；信息",
+       "partOfSpeech": "n.",
+       "example": "If you lose these data, I’ll never forgive you.",
+       "translation": "你要是把这些资料弄丢了， 我可不饶你。",
+       "acceptedChinese": [
+        "资料；信息",
+        "资料",
+        "信息"
+       ],
+       "acceptedEnglish": [
+        "data"
+       ]
+      },
+      {
+       "english": "democratic",
+       "chinese": "民主的",
+       "partOfSpeech": "adj.",
+       "example": "The country will hold democratic elections within a year.",
+       "translation": "该国将在一年之内举行民主选举。",
+       "acceptedChinese": [
+        "民主的"
+       ],
+       "acceptedEnglish": [
+        "democratic"
+       ]
+      },
+      {
+       "english": "due",
+       "chinese": "应完成的；到期的",
+       "partOfSpeech": "adj.",
+       "example": "Your first premium is now due.",
+       "translation": "你的第一期保险现已到期。",
+       "acceptedChinese": [
+        "应完成的；到期的",
+        "应完成的",
+        "到期的"
+       ],
+       "acceptedEnglish": [
+        "due"
+       ]
+      },
+      {
+       "english": "election",
+       "chinese": "（尤指政府的）选举",
+       "partOfSpeech": "n.",
+       "example": "The town was in a turmoil during the election.",
+       "translation": "该城镇在选举期间陷入了混乱。",
+       "acceptedChinese": [
+        "选举",
+        "（尤指政府的）选举"
+       ],
+       "acceptedEnglish": [
+        "election"
+       ]
+      },
+      {
+       "english": "experiment",
+       "chinese": "实验",
+       "partOfSpeech": "n.",
+       "example": "They gained greatly from this experiment.",
+       "translation": "在这次试验中，他们收获很大。",
+       "acceptedChinese": [
+        "实验"
+       ],
+       "acceptedEnglish": [
+        "experiment"
+       ]
+      },
+      {
+       "english": "goal",
+       "chinese": "目标；目的",
+       "partOfSpeech": "n.",
+       "example": "Managing disks and files is not a user goal.",
+       "translation": "管理磁盘和文件并不是用户的目标。",
+       "acceptedChinese": [
+        "目标；目的",
+        "目标",
+        "目的"
+       ],
+       "acceptedEnglish": [
+        "goal"
+       ]
+      },
+      {
+       "english": "journalism",
+       "chinese": "新闻业；新闻工作",
+       "partOfSpeech": "n.",
+       "example": "A great interest for letters threw the young man into journalism.",
+       "translation": "对文学的强烈爱好使这位青年进入了新闻界。",
+       "acceptedChinese": [
+        "新闻业；新闻工作",
+        "新闻业",
+        "新闻工作"
+       ],
+       "acceptedEnglish": [
+        "journalism"
+       ]
+      },
+      {
+       "english": "media",
+       "chinese": "媒体；传媒",
+       "partOfSpeech": "n.",
+       "example": "Media sector is not mere business.",
+       "translation": "传媒业不仅是一盘生意。",
+       "acceptedChinese": [
+        "媒体；传媒",
+        "媒体",
+        "传媒"
+       ],
+       "acceptedEnglish": [
+        "media"
+       ]
+      },
+      {
+       "english": "politics",
+       "chinese": "（国家或特定地区的）政治",
+       "partOfSpeech": "n.",
+       "example": "Besides English, we study politics and Chinese.",
+       "translation": "除了英语，我们还学习政治和语文。",
+       "acceptedChinese": [
+        "政治",
+        "（国家或特定地区的）政治"
+       ],
+       "acceptedEnglish": [
+        "politics"
+       ]
+      },
+      {
+       "english": "president",
+       "chinese": "总统；主席",
+       "partOfSpeech": "n.",
+       "example": "The President misspoke on that.",
+       "translation": "在那一点上总统讲错了。",
+       "acceptedChinese": [
+        "总统；主席",
+        "总统",
+        "主席"
+       ],
+       "acceptedEnglish": [
+        "president"
+       ]
+      },
+      {
+       "english": "report",
+       "chinese": "报告；汇报",
+       "partOfSpeech": "n.",
+       "example": "His report and yours disagreed.",
+       "translation": "他的报告与你的报告不一致。",
+       "acceptedChinese": [
+        "报告；汇报",
+        "报告",
+        "汇报"
+       ],
+       "acceptedEnglish": [
+        "report"
+       ]
+      },
+      {
+       "english": "semester",
+       "chinese": "学期",
+       "partOfSpeech": "n.",
+       "example": "I plan to take biochemistry this semester.",
+       "translation": "这学期我准备选修生物化学。",
+       "acceptedChinese": [
+        "学期"
+       ],
+       "acceptedEnglish": [
+        "semester"
+       ]
+      },
+      {
+       "english": "surgeon",
+       "chinese": "外科医生",
+       "partOfSpeech": "n.",
+       "example": "The surgeon explored the wound.",
+       "translation": "那位外科医生仔细查看了伤口。",
+       "acceptedChinese": [
+        "外科医生"
+       ],
+       "acceptedEnglish": [
+        "surgeon"
+       ]
+      },
+      {
+       "english": "be interested in",
+       "chinese": "对……感兴趣",
+       "partOfSpeech": "",
+       "example": "I think you may be interested in our new product.",
+       "translation": "我想你可能会对我们的新产品感兴趣 。",
+       "acceptedChinese": [
+        "对……感兴趣"
+       ],
+       "acceptedEnglish": [
+        "be interested in"
+       ]
+      },
+      {
+       "english": "decide to do",
+       "chinese": "决定做",
+       "partOfSpeech": "",
+       "example": "When they decide to do something, they will not quit until they finish it.",
+       "translation": "一旦他们决定做某件事，他们就会坚持下去直到完成。",
+       "acceptedChinese": [
+        "决定做"
+       ],
+       "acceptedEnglish": [
+        "decide to do"
+       ]
+      },
+      {
+       "english": "social studies",
+       "chinese": "社会科学课程",
+       "partOfSpeech": "",
+       "example": "Social studies is the study of how man lives in societies.",
+       "translation": "社科课程是研究人们怎样在社会中生活的。",
+       "acceptedChinese": [
+        "社会科学课程"
+       ],
+       "acceptedEnglish": [
+        "social studies"
+       ]
+      },
+      {
+       "english": "stay up",
+       "chinese": "熬夜",
+       "partOfSpeech": "",
+       "example": "I am going to stay up late to finish my paper.",
+       "translation": "为了完成报告我打算熬夜。",
+       "acceptedChinese": [
+        "熬夜"
+       ],
+       "acceptedEnglish": [
+        "stay up"
+       ]
+      },
+      {
+       "english": "actor",
+       "chinese": "演员（尤指男演员）",
+       "partOfSpeech": "n.",
+       "example": "He finally realized his dream of becoming an actor.",
+       "translation": "他当演员的梦想终于实现了。",
+       "acceptedChinese": [
+        "演员",
+        "演员（尤指男演员）"
+       ],
+       "acceptedEnglish": [
+        "actor"
+       ]
+      },
+      {
+       "english": "event",
+       "chinese": "事件；大事",
+       "partOfSpeech": "n.",
+       "example": "He exaggerated the importance of the event.",
+       "translation": "他夸大了这次事件的重要性。",
+       "acceptedChinese": [
+        "事件；大事",
+        "事件",
+        "大事"
+       ],
+       "acceptedEnglish": [
+        "event"
+       ]
+      },
+      {
+       "english": "investigative",
+       "chinese": "调查性的",
+       "partOfSpeech": "adj.",
+       "example": "This is our investigative report.",
+       "translation": "这就是我们的调查性报告。",
+       "acceptedChinese": [
+        "调查性的"
+       ],
+       "acceptedEnglish": [
+        "investigative"
+       ]
+      },
+      {
+       "english": "pattern",
+       "chinese": "范例；榜样",
+       "partOfSpeech": "n.",
+       "example": "The book set the pattern for over 40 similar historical romances.",
+       "translation": "这本书为40多本类似的历史爱情小说树立了典范。",
+       "acceptedChinese": [
+        "范例；榜样",
+        "范例",
+        "榜样"
+       ],
+       "acceptedEnglish": [
+        "pattern"
+       ]
+      },
+      {
+       "english": "program",
+       "chinese": "节目；程序",
+       "partOfSpeech": "n.",
+       "example": "For actors, it is important to know exactly what is happening in a program.",
+       "translation": "对于演员来说，了解节目中到底发生了什么 很重要。",
+       "acceptedChinese": [
+        "节目；程序",
+        "节目",
+        "程序"
+       ],
+       "acceptedEnglish": [
+        "program"
+       ]
+      },
+      {
+       "english": "soccer",
+       "chinese": "足球",
+       "partOfSpeech": "n.",
+       "example": "The soccer team had won no games, but it hadn’t lost heart.",
+       "translation": "这支足球队虽然没赢过一场球, 但队员们并没有气馁。",
+       "acceptedChinese": [
+        "足球"
+       ],
+       "acceptedEnglish": [
+        "soccer"
+       ]
+      },
+      {
+       "english": "speech",
+       "chinese": "演说；演讲",
+       "partOfSpeech": "n.",
+       "example": "He suited his speech to his audience.",
+       "translation": "他的演讲方式适合他的听众。",
+       "acceptedChinese": [
+        "演说；演讲",
+        "演说",
+        "演讲"
+       ],
+       "acceptedEnglish": [
+        "speech"
+       ]
+      },
+      {
+       "english": "suggestion",
+       "chinese": "建议；意见",
+       "partOfSpeech": "n.",
+       "example": "He has given me a helpful suggestion.",
+       "translation": "他给我提了一项有益的建议。",
+       "acceptedChinese": [
+        "建议；意见",
+        "建议",
+        "意见"
+       ],
+       "acceptedEnglish": [
+        "suggestion"
+       ]
+      },
+      {
+       "english": "upcoming",
+       "chinese": "即将来到的；即将出现的",
+       "partOfSpeech": "adj.",
+       "example": "May the people of the nation live happily and wealthily this upcoming year.",
+       "translation": "愿新的一年里国富民安。",
+       "acceptedChinese": [
+        "即将来到的；即将出现的",
+        "即将来到的",
+        "即将出现的"
+       ],
+       "acceptedEnglish": [
+        "upcoming"
+       ]
+      },
+      {
+       "english": "fill up",
+       "chinese": "填表",
+       "partOfSpeech": "",
+       "example": "Fill up the form according to the instruction.",
+       "translation": "请按照说明将表填好。",
+       "acceptedChinese": [
+        "填表"
+       ],
+       "acceptedEnglish": [
+        "fill up"
+       ]
+      },
+      {
+       "english": "make sense",
+       "chinese": "讲得通；理解",
+       "partOfSpeech": "",
+       "example": "This sentence just doesn’t make sense, no matter how you read it.",
+       "translation": "无论你怎样读这个句子，它都讲不通。",
+       "acceptedChinese": [
+        "讲得通；理解",
+        "讲得通",
+        "理解"
+       ],
+       "acceptedEnglish": [
+        "make sense"
+       ]
+      },
+      {
+       "english": "sign up",
+       "chinese": "报名",
+       "partOfSpeech": "",
+       "example": "That sounds fantastic. Where do I go to sign up for that tour?",
+       "translation": "听起来很不错。我到哪里去报名参加呢？",
+       "acceptedChinese": [
+        "报名"
+       ],
+       "acceptedEnglish": [
+        "sign up"
+       ]
+      },
+      {
+       "english": "enhance",
+       "chinese": "增强；提高",
+       "partOfSpeech": "v.",
+       "example": "We will strive to develop education and enhance the overall quality of our nationals.",
+       "translation": "振兴教育事业，全面提高国民素质。",
+       "acceptedChinese": [
+        "增强；提高",
+        "增强",
+        "提高"
+       ],
+       "acceptedEnglish": [
+        "enhance"
+       ]
+      },
+      {
+       "english": "fair",
+       "chinese": "公平的；合理的",
+       "partOfSpeech": "adj.",
+       "example": "Did you receive fair treatment?",
+       "translation": "你受到公正的待遇了吗？",
+       "acceptedChinese": [
+        "公平的；合理的",
+        "公平的",
+        "合理的"
+       ],
+       "acceptedEnglish": [
+        "fair"
+       ]
+      },
+      {
+       "english": "link",
+       "chinese": "连接",
+       "partOfSpeech": "v.",
+       "example": "It was designed to link computers at first.",
+       "translation": "最初它是被用来连接电脑的。",
+       "acceptedChinese": [
+        "连接"
+       ],
+       "acceptedEnglish": [
+        "link"
+       ]
+      },
+      {
+       "english": "observe",
+       "chinese": "观察；研究",
+       "partOfSpeech": "v.",
+       "example": "He liked to observe the behaviour of insects when he was a child.",
+       "translation": "他小时候就喜欢观察昆虫的习性。",
+       "acceptedChinese": [
+        "观察；研究",
+        "观察",
+        "研究"
+       ],
+       "acceptedEnglish": [
+        "observe"
+       ]
+      },
+      {
+       "english": "opportunity",
+       "chinese": "机会；机遇",
+       "partOfSpeech": "n.",
+       "example": "He capitalizes on every opportunity that comes his way.",
+       "translation": "他利用一切有利于自己的机会。",
+       "acceptedChinese": [
+        "机会；机遇",
+        "机会",
+        "机遇"
+       ],
+       "acceptedEnglish": [
+        "opportunity"
+       ]
+      },
+      {
+       "english": "passerby",
+       "chinese": "过路人；经过者",
+       "partOfSpeech": "n.",
+       "example": "A passerby told me the time.",
+       "translation": "一个过路人告诉了我时间。",
+       "acceptedChinese": [
+        "过路人；经过者",
+        "过路人",
+        "经过者"
+       ],
+       "acceptedEnglish": [
+        "passerby"
+       ]
+      },
+      {
+       "english": "peanut",
+       "chinese": "花生",
+       "partOfSpeech": "n.",
+       "example": "The peanut develops below the ground.",
+       "translation": "花生在地下结果。",
+       "acceptedChinese": [
+        "花生"
+       ],
+       "acceptedEnglish": [
+        "peanut"
+       ]
+      },
+      {
+       "english": "political",
+       "chinese": "政治的",
+       "partOfSpeech": "adj.",
+       "example": "The government is facing another political crisis.",
+       "translation": "该政府正面临着另一场政治危机。",
+       "acceptedChinese": [
+        "政治的"
+       ],
+       "acceptedEnglish": [
+        "political"
+       ]
+      },
+      {
+       "english": "psychological",
+       "chinese": "心理的；精神的",
+       "partOfSpeech": "adj.",
+       "example": "She was able to maintain a psychological advantage.",
+       "translation": "她能够保持一种心理上的优势。",
+       "acceptedChinese": [
+        "心理的；精神的",
+        "心理的",
+        "精神的"
+       ],
+       "acceptedEnglish": [
+        "psychological"
+       ]
+      },
+      {
+       "english": "slogan",
+       "chinese": "标语；口号",
+       "partOfSpeech": "n.",
+       "example": "“Safety first” is our slogan.",
+       "translation": "“安全第一”是我们的口号。",
+       "acceptedChinese": [
+        "标语；口号",
+        "标语",
+        "口号"
+       ],
+       "acceptedEnglish": [
+        "slogan"
+       ]
+      },
+      {
+       "english": "squirrel",
+       "chinese": "松鼠",
+       "partOfSpeech": "n.",
+       "example": "The squirrel makes a store of nuts for the winter.",
+       "translation": "松鼠贮藏坚果以备过冬。",
+       "acceptedChinese": [
+        "松鼠"
+       ],
+       "acceptedEnglish": [
+        "squirrel"
+       ]
+      },
+      {
+       "english": "weird",
+       "chinese": "奇异的；怪诞的",
+       "partOfSpeech": "adj.",
+       "example": "She has some weird ideas.",
+       "translation": "她有一些奇怪的念头。",
+       "acceptedChinese": [
+        "奇异的；怪诞的",
+        "奇异的",
+        "怪诞的"
+       ],
+       "acceptedEnglish": [
+        "weird"
+       ]
+      },
+      {
+       "english": "cater for",
+       "chinese": "满足；迎合",
+       "partOfSpeech": "",
+       "example": "TV programs must cater for many different tastes.",
+       "translation": "电视节目必须迎合各种人的爱好。",
+       "acceptedChinese": [
+        "满足；迎合",
+        "满足",
+        "迎合"
+       ],
+       "acceptedEnglish": [
+        "cater for"
+       ]
+      },
+      {
+       "english": "no wonder",
+       "chinese": "难怪",
+       "partOfSpeech": "",
+       "example": "No wonder she felt so raw and alone.",
+       "translation": "难怪她感到那么阴郁和孤独。",
+       "acceptedChinese": [
+        "难怪"
+       ],
+       "acceptedEnglish": [
+        "no wonder"
+       ]
+      },
+      {
+       "english": "University of Kentucky",
+       "chinese": "肯塔基大学",
+       "partOfSpeech": "",
+       "example": "This is a young man who absolutely loves University of Kentucky basketball.",
+       "translation": "这是一个非常喜爱肯塔基大学篮球队的年轻人。",
+       "acceptedChinese": [
+        "肯塔基大学"
+       ],
+       "acceptedEnglish": [
+        "university of kentucky"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

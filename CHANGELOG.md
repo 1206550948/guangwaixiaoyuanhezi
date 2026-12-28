@@ -3,6 +3,22 @@
 本文件记录「广外校园盒子 · 原生液态玻璃版」的所有重要变更。
 格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。
 
+## [2.0.0] - 2026-12-28
+
+双端原生版本：新增 Android 原生客户端，并让 iOS / Android 同步补回旧版的宿舍电费查询。
+
+### Added
+
+- **Android 原生版（2.0.0，Android 5.0 / API 21 起）**：纯 Java 重写，不依赖 Gradle / AndroidX / 第三方库，无 `.so`，兼容小米 / vivo / OPPO / 三星等旧款 32 位与 64 位机型；包含首页、课表（整周一页 + 内嵌考试块 + 秋季 / 春季切换）、学习（新生代英语 538 词按书本 / 单元练习 + 成绩单）、校园（离线地图、拼多多 / 淘宝身份码、宿舍电费、今日空档、常用入口）、我的（资料卡登录、学期与开学日期、教务同步、每日晨间简报与第一节课提醒、四套配色）；通知由 `AlarmManager` 本机排程，重启后自动重排
+- **宿舍电费查询回归（iOS + Android）**：校园页新增「宿舍电费」卡片，用登录教务时的学号与密码向学校统一缴费中心换取查询凭据（仅内存），拉取约 7400 个电表按房间号搜索（如「1号宿舍楼101」），读取实时余额与读表时间；支持多结果点选、刷新余额、换房间，房间号保存在本机；只读查询、不充值、不保存密码
+- Android 核心层为纯 Java，可不经模拟器在桌面 JVM 直接单测（JSON / 日期 / 课表计算 / 通知排程 / 调课摘抄 / 纯 Java PDF 文本抽取 / 词库 / 教务与电费接口）
+- GitHub Actions 新增 `build-android-apk` 工作流：`ubuntu-latest` 构建并校验签名 APK，`v*` 标签自动附加到 Release
+
+### Changed
+
+- iOS 与 Android 版本号统一升至 2.0.0（iOS build 5 / Android versionCode 4）
+- README、设计说明与数据字段说明补充 Android 版说明；免密与凭据边界不变：密码与电费 JWT 不落盘
+
 ## [1.3.0] - 2026-12-28
 
 课表、设置、词库与校园通知更新版本。

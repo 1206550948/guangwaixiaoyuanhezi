@@ -1,0 +1,72 @@
+name: build-android-apk
+
+on:
+  push:
+    branches: [main, master]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build signed Android APK (Android 5.0+)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Prepare Android SDK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          echo "ANDROID_HOME=$SDK" >> "$GITHUB_ENV"
+          if ! ls "$SDK"/build-tools/*/aapt2 >/dev/null 2>&1 || ! ls -d "$SDK"/platforms/android-* >/dev/null 2>&1; then
+            SDKMGR="$(ls "$SDK"/cmdline-tools/*/bin/sdkmanager | head -n 1)"
+            yes | "$SDKMGR" --licenses >/dev/null || true
+            "$SDKMGR" "platforms;android-35" "build-tools;35.0.0"
+          fi
+          ls "$SDK/platforms" "$SDK/build-tools"
+
+      - name: Build signed APK
+        run: python3 android/build_apk.py
+
+      - name: Verify APK
+        run: |
+          set -euo pipefail
+          SDK="${ANDROID_HOME}"
+          BT="$(ls -d "$SDK"/build-tools/* | sort -V | tail -n 1)"
+          APK="$(ls dist/GXUFLCampusBox-android-v*.apk | head -n 1)"
+          "$BT/aapt2" dump badging "$APK" | head -n 14
+          "$BT/zipalign" -c 4 "$APK"
+          "$BT/apksigner" verify --verbose --print-certs "$APK"
+          echo "APK: $APK ($(stat -c%s "$APK") bytes)"
+          sha256sum "$APK" | tee dist/SHA256SUMS.txt
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: gxufl-campus-box-android-apk
+          path: dist/GXUFLCampusBox-android-v*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish APK to Release (tags v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/GXUFLCampusBox-android-v*.apk
+          generate_release_notes: true

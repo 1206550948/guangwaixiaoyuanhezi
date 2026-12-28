@@ -53,3 +53,10 @@ design-preview/captures/.cache/
 *.local.md
 CLAUDE.md
 AGENTS.md
+
+# Android 构建中间产物（成品 APK 输出到 dist/，已被忽略）
+.android-build/
+android/.android-build/
+android/.build/
+android/dist/
+android/campus_snapshot.json

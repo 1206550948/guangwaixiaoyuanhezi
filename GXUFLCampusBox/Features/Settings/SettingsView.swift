@@ -548,7 +548,7 @@ struct SettingsView: View {
 
     private var appVersion: String {
         let value = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
-        return (value?.isEmpty == false) ? value! : "1.3.0"
+        return (value?.isEmpty == false) ? value! : "2.0.0"
     }
 
     private func maskStudentID(_ value: String) -> String {

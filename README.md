@@ -1,8 +1,9 @@
-# 广外校园盒子 · 原生液态玻璃版
+# 广外校园盒子 · 原生版（iOS 液态玻璃 + Android 原生）
 
-> 用 **SwiftUI 原生重写**的广外校园生活助手（iOS 26），不是 H5 套壳：界面直接使用系统 Liquid Glass，交互使用 Taptic Engine，教务 / 成绩 / 热水全部原生直连，不经过任何自建服务器。
+> 广外（广西外国语学院）校园生活助手，**2.0.0** 双端原生：iOS 用 **SwiftUI 原生重写**（iOS 26 Liquid Glass，不是 H5 套壳），Android 用**纯 Java 重写**（Android 5.0+，全机型兼容）。教务 / 成绩 / 电费 / 校园通知全部原生直连，不经过任何自建服务器。
 
-[![Build](https://github.com/1206550948/guangwaixiaoyuanhezi/actions/workflows/build-unsigned-ipa.yml/badge.svg)](https://github.com/1206550948/guangwaixiaoyuanhezi/actions/workflows/build-unsigned-ipa.yml)
+[![Build iOS](https://github.com/1206550948/guangwaixiaoyuanhezi/actions/workflows/build-unsigned-ipa.yml/badge.svg)](https://github.com/1206550948/guangwaixiaoyuanhezi/actions/workflows/build-unsigned-ipa.yml)
+[![Build Android](https://github.com/1206550948/guangwaixiaoyuanhezi/actions/workflows/build-android-apk.yml/badge.svg)](https://github.com/1206550948/guangwaixiaoyuanhezi/actions/workflows/build-android-apk.yml)
 [![Release](https://img.shields.io/github/v/release/1206550948/guangwaixiaoyuanhezi)](https://github.com/1206550948/guangwaixiaoyuanhezi/releases)
 [![License](https://img.shields.io/github/license/1206550948/guangwaixiaoyuanhezi)](LICENSE)
 
@@ -15,7 +16,7 @@
 | 首页 | 动态问候、当前周、下一节 / 正在上的课与倒计时、天气卡、最近一条备忘录、下一场考试、提醒角标、校园通知（调课重点标记） |
 | 课表 | 秋季 / 春季学期切换、本周 / 前后周；周一至周日整周一页网格，课程块按节次排布并点开详情，考试按日期与时间排进对应格子；「考试安排」列表保留；下拉同步 |
 | 学习 | 成绩摘要与完整成绩面板（学期筛选、加权平均 / 已获学分）、备忘录增删改 / 完成 / 恢复 / 到期提醒、《新生代英语（第二版）》基础教程 1 / 2 单词练习（可按书本、单元选择，英译中 / 中译英，按天统计） |
-| 校园 | 空港校区离线地图（置顶）、拼多多 / 淘宝取件身份码深链、热水洗澡（原生趣智蓝牙水表，扫描后按蓝牙名称手动配对，二维码设备码可选）、按课表估算的今日空档、提醒中心、教务 / 官网快捷入口 |
+| 校园 | 空港校区离线地图（置顶）、拼多多 / 淘宝取件身份码深链、热水洗澡（原生趣智蓝牙水表，扫描后按蓝牙名称手动配对，二维码设备码可选）、**宿舍电费查询**（统一缴费中心，按房间号查实时余额）、按课表估算的今日空档、提醒中心、教务 / 官网快捷入口 |
 | 我的 | 可点击登录的资料卡、四套配色（极光 / 晚霞 / 海盐 / 青柠）、浅色 / 深色 / 跟随系统、触感开关、通知权限与开关、每日晨间简报（时间可选，附一言鼓励语）与第一节课提前 30 分钟提醒、教务登录状态、秋季 / 春季学期切换、同步、退出并清除教务缓存、学期第 1 周周一日期 |
 
 ### 实现要点
@@ -27,24 +28,25 @@
 - **每日晨间通知**：`NotificationScheduler` 用本机 `UNCalendarNotificationTrigger` 预排未来 7 天通知——每天设定时间（默认 07:00）推送天气 + 当天课程，**有课没课都附一句鼓励语**；没课的日子则推送天气 + 鼓励语；调课当天的简报会追加从学校通知里摘抄的「调课提醒」；每天第一节课前 30 分钟单独推送课程、时间、教室与当天课程数。鼓励语由 `QuoteService` 从「一言」Hitokoto 公开 API（`v1.hitokoto.cn`，文学 / 诗词 / 哲学 / 原创分类）在线抓取，按日期缓存未来 7 天、互不重复，排通知前自动补抓；离线或抓取失败时回退内置 120 条文案按日期轮换。课表、天气（Open-Meteo 7 天逐日预报）或设置变化后自动重排。
 - **天气**：Open-Meteo，无需 API Key。
 - **校园通知**：`NoticeService` 抓取 `https://jwc.gxufl.edu.cn/node/tzgg` 列表与详情，正文为 PDF 附件时用 `PDFKit` 提取文字；调课 / 停课 / 补课 / 课程调整类通知标记为重点，并摘抄涉及日期，在当天晨间简报中推送。
-- **尚未迁入**：宿舍电费查询。没有做假按钮。
+- **宿舍电费**：`ElectricityService` 用登录教务时的学号与密码向学校统一缴费中心 `https://ipayapi.gxufl.com/api` 换取查询凭据（JWT，约 10 天有效，只存在内存），`POST /user/ele/tree` 拉取约 7400 个电表并按「名称完全匹配 → 名称包含 → 其他」搜索房间，`POST /user/ele/balanceV2` 读取实时余额与读表时间。只读查询，不调用充值 / 下单接口；学号密码与 JWT 不落盘，退出登录或登录过期后需重新登录教务才能再次查询。
 
 ## 目录结构
 
 ```text
 .
 ├─ project.yml                  # XcodeGen 工程定义（iOS 26.0 / arm64 iPhone）
-├─ GXUFLCampusBox/              # 原生 App 源码（36 个 Swift 文件）
+├─ GXUFLCampusBox/              # iOS 原生源码（37 个 Swift 文件）
 │  ├─ App/                      # 入口、AppModel、主题、根视图、通用玻璃组件
 │  ├─ Features/                 # Home / Schedule / Study / Campus / Settings / Sheets
-│  ├─ Services/                 # 教务 SSO、天气、通知、外链、热水 BLE 与趣智云
+│  ├─ Services/                 # 教务 SSO、电费、天气、通知、外链、热水 BLE 与趣智云
 │  ├─ Assets.xcassets/          # 应用图标、离线校园地图、启动底色
 │  ├─ Info.plist
 │  └─ PrivacyInfo.xcprivacy
+├─ android/                     # Android 原生源码（纯 Java，Android 5.0+，见 android/README.md）
 ├─ scripts/                     # 图标生成与静态校验脚本
 ├─ design-preview/              # 静态设计稿源（HTML）与截图 / 合成脚本
 ├─ docs/                        # 设计说明、数据使用与字段说明
-├─ .github/workflows/           # GitHub Actions：云端构建无签名 IPA
+├─ .github/workflows/           # GitHub Actions：iOS 无签名 IPA + Android 签名 APK
 ├─ requirements.txt             # Python 脚本依赖
 ├─ CHANGELOG.md
 └─ LICENSE
@@ -77,6 +79,17 @@ open GXUFLCampusBox.xcodeproj
 
 在 Xcode 26 里选择一台 iOS 26+ 的真机，到 Target → Signing & Capabilities 选择自己的 Team 开启自动签名即可运行。模拟器可以预览界面，但 Liquid Glass 与 Taptic 的最终表现以真机为准。
 
+### Android 原生版（2.0.0，Android 5.0+）
+
+Android 版与 iOS 版功能对齐（首页 / 课表含考试块 / 新生代英语单词 / 校园含电费与身份码 / 我的含晨间简报与第一节课提醒），源码在 [`android/`](android/README.md)：纯 Java，不依赖 Gradle / AndroidX / 任何第三方库，无 `.so`，一个 APK 通吃 ARMv7 / ARM64 老新机型（`minSdk 21`，targetSdk 34）。
+
+```bash
+export JAVA_HOME=/path/to/jdk17 ANDROID_HOME=/path/to/android-sdk
+python3 android/build_apk.py          # 输出 dist/GXUFLCampusBox-android-v2.0.0.apk
+```
+
+推送 `main` 或手动触发 Actions → **build-android-apk** 会在 `ubuntu-latest` 上构建、校验并上传产物；推送 `v*` 标签时，APK 与 IPA 会一起附加到同一个 GitHub Release（`GXUFLCampusBox-android-v2.0.0.apk` / `GXUFLCampusBox-native-unsigned.ipa`）。APK 使用与旧版 1.0.1 相同的自签名证书，可直接覆盖安装；旧机型兼容处理、核心层自测命令见 [android/README.md](android/README.md)。
+
 ### 云端打包无签名 IPA（没有 Mac 也能用）
 
 推送到 `main` 或手动触发 Actions → **build-native-unsigned-ipa**：在 `macos-26-intel` runner 上用 Xcode 26 归档 arm64 设备版，产物在运行页底部 Artifacts（`gxufl-campus-box-native-unsigned-ipa`，保留 30 天）。
@@ -84,8 +97,8 @@ open GXUFLCampusBox.xcodeproj
 推送 `v*` 标签会自动创建 Release 并附上 `GXUFLCampusBox-native-unsigned.ipa`：
 
 ```bash
-git tag -a v1.1.0 -m "v1.1.0"
-git push origin v1.1.0
+git tag -a v2.0.0 -m "v2.0.0"
+git push origin v2.0.0
 ```
 
 下载地址见 [Releases](https://github.com/1206550948/guangwaixiaoyuanhezi/releases)。这是**未签名 IPA**，需用 Sideloadly / AltStore / 爱思助手等工具重签后安装。
@@ -117,8 +130,10 @@ python design-preview/compose.py
 - 不收集、不上传账号密码到任何自建服务器，不使用统计 / 广告 SDK；
 - 教务密码、趣智校园密码与短信验证码只在登录面板内存中保留到登录成功或关闭面板，不落盘、不写日志；
 - 退出教务会删除本机课表 / 考试 / 成绩缓存与学校域 Cookie，不影响备忘录、外观与设置；
-- 网络请求只直连学校系统、统一认证、Open-Meteo、一言（Hitokoto）与趣智校园云；热水设备控制通过本机 BLE 直连水表；
-- 身份码入口只做跳转，不读取或保存取件信息。
+- 网络请求只直连学校系统、统一认证与统一缴费中心（电费）、Open-Meteo、一言（Hitokoto）与趣智校园云；热水设备控制通过本机 BLE 直连水表；
+- 电费查询复用登录教务时的学号与密码换取缴费中心查询凭据，只保留在进程内存，不写入磁盘；本机只保存上次查询的宿舍房间号；
+- 身份码入口只做跳转，不读取或保存取件信息；
+- Android 版使用同等的隐私边界：`SharedPreferences` 仅存数据缓存与设置，学号密码与电费凭据不落盘，权限只申请网络、通知与开机重排闹钟。
 
 ## 许可
 

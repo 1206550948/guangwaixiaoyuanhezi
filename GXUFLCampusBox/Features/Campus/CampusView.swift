@@ -4,6 +4,7 @@ import SwiftUI
 struct CampusView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.openURL) private var openURL
+    @State private var electricityRoomDraft = ""
 
     var body: some View {
         ScrollView {
@@ -17,6 +18,7 @@ struct CampusView: View {
                 mapCard
                 identitySection
                 hotWaterCard
+                electricityCard
 
                 TimelineView(.periodic(from: .now, by: 60)) { context in
                     freeGapCard(now: context.date)
@@ -195,6 +197,234 @@ struct CampusView: View {
         .buttonStyle(PressableStyle())
         .glassSurface(radius: 25, tint: Color(hex: "#1AA6B7").opacity(0.055))
         .accessibilityLabel("打开热水洗澡，连接趣智蓝牙水表")
+    }
+
+    // MARK: - 宿舍电费（统一缴费中心）
+
+    private var electricityCard: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 12) {
+                Image(systemName: "bolt.fill")
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(Color(hex: "#F5A623"))
+                    .frame(width: 40, height: 40)
+                    .background(Circle().fill(Color(hex: "#F5A623").opacity(0.14)))
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("宿舍电费")
+                        .font(.system(size: 17, weight: .bold, design: .rounded))
+                        .foregroundStyle(.primary)
+                    Text("实时余额 · 来自学校统一缴费中心，以官方账单为准")
+                        .font(.system(size: 11.5, weight: .medium))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+
+                Spacer(minLength: 4)
+            }
+
+            if model.electricityNeedsLogin {
+                Text("登录教务后即可查询：用同一学号和密码向缴费中心换取查询凭据，密码只保留在本次运行的内存里，不写入手机。")
+                    .font(.system(size: 12.5, weight: .medium))
+                    .foregroundStyle(.secondary)
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                Button {
+                    Haptics.selection()
+                    model.sheet = .login
+                } label: {
+                    Text(model.isAuthenticated ? "重新登录教务账号" : "登录教务系统")
+                        .font(.system(size: 13.5, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 10)
+                        .background(Capsule(style: .continuous).fill(model.palette.primary))
+                }
+                .buttonStyle(PressableStyle())
+            } else {
+                electricitySearchRow
+
+                if model.electricityLoading {
+                    HStack(spacing: 8) {
+                        ProgressView()
+                            .controlSize(.small)
+                        Text("正在查找电表并读取余额…")
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(.secondary)
+                    }
+                }
+
+                if let error = model.electricityError, !error.isEmpty {
+                    Text(error)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Color(hex: "#E5533D"))
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+
+                if !model.electricityMatches.isEmpty {
+                    Text("找到 \(model.electricityMatches.count) 个可能的电表，点选你的房间：")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(.secondary)
+
+                    VStack(spacing: 0) {
+                        ForEach(Array(model.electricityMatches.enumerated()), id: \.element) { index, meter in
+                            Button {
+                                Haptics.selection()
+                                Task { await model.selectElectricityMeter(meter) }
+                            } label: {
+                                HStack(spacing: 10) {
+                                    VStack(alignment: .leading, spacing: 2) {
+                                        Text(meter.name)
+                                            .font(.system(size: 13.5, weight: .semibold, design: .rounded))
+                                            .foregroundStyle(.primary)
+                                        Text(meter.path)
+                                            .font(.system(size: 10.5, weight: .medium))
+                                            .foregroundStyle(.secondary)
+                                            .lineLimit(1)
+                                    }
+                                    Spacer(minLength: 6)
+                                    Image(systemName: "chevron.right")
+                                        .font(.system(size: 10, weight: .bold))
+                                        .foregroundStyle(.tertiary)
+                                }
+                                .padding(.vertical, 9)
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+
+                            if index < model.electricityMatches.count - 1 {
+                                Divider().overlay(Color.primary.opacity(0.07))
+                            }
+                        }
+                    }
+                }
+
+                if let balance = model.electricityBalance {
+                    electricityBalanceBox(balance)
+                }
+            }
+        }
+        .padding(18)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(radius: 30, tint: Color(hex: "#F5A623").opacity(0.05))
+        .onAppear {
+            if electricityRoomDraft.isEmpty {
+                electricityRoomDraft = model.electricityQuery.isEmpty ? model.electricityRoom : model.electricityQuery
+            }
+        }
+    }
+
+    private var electricitySearchRow: some View {
+        HStack(spacing: 8) {
+            TextField("宿舍房间号，如 1号宿舍楼101", text: $electricityRoomDraft)
+                .font(.system(size: 14, weight: .semibold, design: .rounded))
+                .foregroundStyle(.primary)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+                .onSubmit {
+                    Task { await model.queryElectricity(electricityRoomDraft) }
+                }
+                .padding(.horizontal, 12)
+                .padding(.vertical, 11)
+                .background(
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(Color.primary.opacity(0.055))
+                )
+
+            Button {
+                Haptics.selection()
+                Task { await model.queryElectricity(electricityRoomDraft) }
+            } label: {
+                Text(model.electricityLoading ? "查询中…" : "查询")
+                    .font(.system(size: 13.5, weight: .bold, design: .rounded))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 11)
+                    .background(Capsule(style: .continuous).fill(model.palette.primary.opacity(model.electricityLoading ? 0.55 : 1)))
+            }
+            .buttonStyle(PressableStyle())
+            .disabled(model.electricityLoading)
+        }
+    }
+
+    private func electricityBalanceBox(_ balance: ElectricityBalance) -> some View {
+        let negative = balance.balance < 0
+        let accent: Color = negative ? Color(hex: "#E5533D") : model.palette.primary
+        return VStack(alignment: .leading, spacing: 7) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text("¥ \(String(format: "%.2f", balance.balance))")
+                    .font(.system(size: 30, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .foregroundStyle(accent)
+                Text("元 · 当前余额")
+                    .font(.system(size: 11.5, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.secondary)
+                Spacer(minLength: 4)
+            }
+
+            Text("\(balance.meter.name) · \(balance.meter.path)")
+                .font(.system(size: 11.5, weight: .medium))
+                .foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if !balance.time.isEmpty {
+                Text("读表时间 \(balance.time)")
+                    .font(.system(size: 10.5, weight: .medium))
+                    .monospacedDigit()
+                    .foregroundStyle(.tertiary)
+            }
+
+            if negative {
+                Text("余额已为负，请尽快通过官方渠道充值。")
+                    .font(.system(size: 11.5, weight: .semibold))
+                    .foregroundStyle(Color(hex: "#E5533D"))
+            }
+
+            HStack(spacing: 8) {
+                Button {
+                    Haptics.selection()
+                    Task { await model.refreshElectricityBalance() }
+                } label: {
+                    Text("刷新余额")
+                        .font(.system(size: 12.5, weight: .bold, design: .rounded))
+                        .foregroundStyle(model.palette.primary)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(Capsule(style: .continuous).fill(model.palette.primary.opacity(0.13)))
+                }
+                .buttonStyle(PressableStyle())
+
+                Button {
+                    Haptics.selection()
+                    model.clearElectricityResult()
+                } label: {
+                    Text("换个房间")
+                        .font(.system(size: 12.5, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.secondary)
+                        .padding(.horizontal, 14)
+                        .padding(.vertical, 8)
+                        .background(Capsule(style: .continuous).fill(Color.primary.opacity(0.06)))
+                }
+                .buttonStyle(PressableStyle())
+            }
+            .padding(.top, 4)
+
+            Text("查询只读，不会充值或下单；房间号会保存在本机方便下次直接查询。")
+                .font(.system(size: 10.5, weight: .medium))
+                .foregroundStyle(.tertiary)
+        }
+        .padding(14)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(accent.opacity(0.075))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .strokeBorder(accent.opacity(0.28), lineWidth: 1)
+        )
     }
 
     // MARK: - 今日空档

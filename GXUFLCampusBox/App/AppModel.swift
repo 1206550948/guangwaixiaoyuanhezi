@@ -64,6 +64,18 @@ final class AppModel {
     var toast: ToastItem?
     var scheduleMode: ScheduleSegment = .courses
     @ObservationIgnored let hotWater = HotWaterModel()
+    /// 宿舍电费（统一缴费中心）：学号与密码只在内存中保留到退出登录，不写入磁盘。
+    var electricityRoom = ""
+    var electricityQuery = ""
+    var electricityMatches: [ElectricityMeter] = []
+    var electricityBalance: ElectricityBalance?
+    var electricityLoading = false
+    var electricityError: String?
+    @ObservationIgnored private var sessionUsername: String?
+    @ObservationIgnored private var sessionPassword: String?
+    @ObservationIgnored private var ipayToken: String?
+    @ObservationIgnored private var ipayMeters: [ElectricityMeter] = []
+    @ObservationIgnored private var ipayMetersAt: Date?
 
     @ObservationIgnored private let defaults = UserDefaults.standard
     @ObservationIgnored private let service = CampusService()
@@ -95,6 +107,7 @@ final class AppModel {
         static let termStarts = "native.termStarts.v1"
         static let termStartsVersion = "native.termStarts.version.v1"
         static let isAuthenticated = "native.isAuthenticated.v1"
+        static let electricityRoom = "native.electricityRoom.v1"
     }
 
     init() {
@@ -152,6 +165,7 @@ final class AppModel {
             defaults.set(2, forKey: Keys.termStartsVersion)
         }
         isAuthenticated = defaults.bool(forKey: Keys.isAuthenticated)
+        electricityRoom = defaults.string(forKey: Keys.electricityRoom) ?? ""
         gradeStatus = grades.isEmpty ? .idle : .loaded
     }
 
@@ -501,6 +515,11 @@ final class AppModel {
 
     func loginAndSync(username: String, password: String, captcha: String) async throws {
         try await service.login(username: username, password: password, captcha: captcha)
+        sessionUsername = username.trimmingCharacters(in: .whitespacesAndNewlines)
+        sessionPassword = password
+        ipayToken = nil
+        ipayMeters = []
+        ipayMetersAt = nil
         isAuthenticated = true
         defaults.set(true, forKey: Keys.isAuthenticated)
         syncError = nil
@@ -573,6 +592,7 @@ final class AppModel {
             return
         } catch CampusError.sessionExpired {
             isAuthenticated = false
+            clearElectricitySession()
             defaults.set(false, forKey: Keys.isAuthenticated)
             if gradeStatus != .loading { gradeStatus = .needsLogin }
             syncError = "登录状态已过期，请重新登录"
@@ -608,6 +628,7 @@ final class AppModel {
             gradeStatus = grades.isEmpty ? .idle : .loaded
         } catch CampusError.sessionExpired {
             isAuthenticated = false
+            clearElectricitySession()
             defaults.set(false, forKey: Keys.isAuthenticated)
             gradeStatus = .needsLogin
             gradeError = "教务登录已过期"
@@ -630,6 +651,7 @@ final class AppModel {
     func logout() {
         service.logout()
         isAuthenticated = false
+        clearElectricitySession()
         defaults.set(false, forKey: Keys.isAuthenticated)
         snapshots = [:]
         grades = []
@@ -784,6 +806,153 @@ final class AppModel {
             firstClassEnabled: firstClassReminderEnabled,
             days: days
         )
+    }
+
+    // MARK: - 宿舍电费（统一缴费中心）
+
+    private func clearElectricitySession() {
+        sessionUsername = nil
+        sessionPassword = nil
+        ipayToken = nil
+        ipayMeters = []
+        ipayMetersAt = nil
+        electricityMatches = []
+        electricityBalance = nil
+        electricityError = nil
+        electricityLoading = false
+    }
+
+    /// 电费查询使用学校统一认证的学号与密码；退出登录或登录过期后需要重新登录。
+    var electricityNeedsLogin: Bool {
+        (sessionUsername ?? "").isEmpty || (sessionPassword ?? "").isEmpty
+    }
+
+    func queryElectricity(_ keyword: String) async {
+        let query = keyword.trimmingCharacters(in: .whitespacesAndNewlines)
+        electricityQuery = query
+        guard !query.isEmpty else {
+            electricityError = "请输入宿舍房间号，例如：1号宿舍楼101"
+            return
+        }
+        guard !electricityNeedsLogin else {
+            electricityError = "请先登录教务账号，再查询电费"
+            electricityMatches = []
+            electricityBalance = nil
+            return
+        }
+        guard !electricityLoading else { return }
+        electricityLoading = true
+        electricityError = nil
+        electricityMatches = []
+        electricityBalance = nil
+        defer { electricityLoading = false }
+        do {
+            let meters = try await electricityMeters()
+            let matches = ElectricityService.search(meters, query: query)
+            if matches.isEmpty {
+                electricityError = "没有找到「\(query)」对应的电表，检查一下房间号（例如 1号宿舍楼101）"
+            } else if matches.count == 1 {
+                electricityBalance = try await fetchElectricityBalance(for: matches[0])
+                saveElectricityRoom(matches[0].name)
+            } else {
+                electricityMatches = Array(matches.prefix(15))
+            }
+        } catch is CancellationError {
+            return
+        } catch let error as ElectricityError {
+            electricityError = error.errorDescription
+        } catch {
+            electricityError = "电费查询失败，请稍后重试"
+        }
+    }
+
+    func selectElectricityMeter(_ meter: ElectricityMeter) async {
+        guard !electricityLoading else { return }
+        electricityLoading = true
+        electricityError = nil
+        defer { electricityLoading = false }
+        do {
+            electricityBalance = try await fetchElectricityBalance(for: meter)
+            electricityMatches = []
+            saveElectricityRoom(meter.name)
+        } catch is CancellationError {
+            return
+        } catch let error as ElectricityError {
+            electricityError = error.errorDescription
+        } catch {
+            electricityError = "电费查询失败，请稍后重试"
+        }
+    }
+
+    func refreshElectricityBalance() async {
+        if let balance = electricityBalance {
+            await selectElectricityMeter(balance.meter)
+        } else {
+            await queryElectricity(electricityQuery.isEmpty ? electricityRoom : electricityQuery)
+        }
+    }
+
+    func clearElectricityResult() {
+        electricityBalance = nil
+        electricityMatches = []
+        electricityError = nil
+    }
+
+    private func saveElectricityRoom(_ room: String) {
+        electricityRoom = room
+        electricityQuery = room
+        defaults.set(room, forKey: Keys.electricityRoom)
+    }
+
+    private func ensureIPayToken(force: Bool = false) async throws -> String {
+        if !force, let token = ipayToken, !token.isEmpty { return token }
+        guard let user = sessionUsername, let password = sessionPassword, !user.isEmpty, !password.isEmpty else {
+            throw ElectricityError.needLogin("请先登录教务账号，再查询电费")
+        }
+        do {
+            let token = try await ElectricityService.login(username: user, password: password)
+            ipayToken = token
+            return token
+        } catch let error as ElectricityError {
+            if error.needsLogin {
+                throw ElectricityError.needLogin("缴费中心登录失败，请重新登录教务账号")
+            }
+            let message = error.errorDescription ?? ""
+            if message.contains("密码") || message.contains("账号") || message.contains("用户") {
+                throw ElectricityError.needLogin("缴费中心登录失败，请重新登录教务账号")
+            }
+            throw error
+        }
+    }
+
+    /// 电表树约 7400 个房间，拉一次缓存 10 分钟。
+    private func electricityMeters(force: Bool = false) async throws -> [ElectricityMeter] {
+        if !force, !ipayMeters.isEmpty, let fetched = ipayMetersAt, Date().timeIntervalSince(fetched) < 600 {
+            return ipayMeters
+        }
+        let token = try await ensureIPayToken()
+        do {
+            let meters = try await ElectricityService.fetchMeters(token: token)
+            ipayMeters = meters
+            ipayMetersAt = Date()
+            return meters
+        } catch let error as ElectricityError where error.needsLogin {
+            let fresh = try await ensureIPayToken(force: true)
+            let meters = try await ElectricityService.fetchMeters(token: fresh)
+            ipayMeters = meters
+            ipayMetersAt = Date()
+            return meters
+        }
+    }
+
+    private func fetchElectricityBalance(for meter: ElectricityMeter) async throws -> ElectricityBalance {
+        let token = try await ensureIPayToken()
+        do {
+            return try await ElectricityService.fetchBalance(token: token, meter: meter)
+        } catch let error as ElectricityError where error.needsLogin {
+            let fresh = try await ensureIPayToken(force: true)
+            return try await ElectricityService.fetchBalance(token: fresh, meter: meter)
+        }
     }
 
     // MARK: - 备忘录与单词
