@@ -202,7 +202,7 @@ struct SettingsView: View {
                 toggleRow(
                     symbol: "bell.badge.fill",
                     title: "系统通知",
-                    subtitle: "为开启提醒的备忘录发送本机通知",
+                    subtitle: "为备忘录提醒与每日晨间简报发送本机通知",
                     isOn: Binding(
                         get: { model.notificationsEnabled },
                         set: { value in
@@ -211,8 +211,101 @@ struct SettingsView: View {
                     ),
                     tint: model.palette.primary
                 )
+
+                Divider()
+                    .overlay(Color.primary.opacity(0.07))
+                    .padding(.vertical, 10)
+
+                toggleRow(
+                    symbol: "sunrise.fill",
+                    title: "每日晨间简报",
+                    subtitle: "早晨推送天气和今日课程；没课的日子附一句不重复的鼓励语",
+                    isOn: Binding(
+                        get: { model.morningBriefEnabled },
+                        set: { value in
+                            Task { await model.setMorningBriefEnabled(value) }
+                        }
+                    ),
+                    tint: model.palette.primary,
+                    enabled: model.notificationsEnabled
+                )
+
+                if model.morningBriefEnabled {
+                    morningTimeRow
+                        .disabled(!model.notificationsEnabled)
+                        .opacity(model.notificationsEnabled ? 1 : 0.45)
+                }
+
+                Divider()
+                    .overlay(Color.primary.opacity(0.07))
+                    .padding(.vertical, 10)
+
+                toggleRow(
+                    symbol: "alarm.fill",
+                    title: "第一节课提醒",
+                    subtitle: "每天第一节课前 30 分钟推送课程、时间与教室",
+                    isOn: Binding(
+                        get: { model.firstClassReminderEnabled },
+                        set: { value in
+                            Task { await model.setFirstClassReminderEnabled(value) }
+                        }
+                    ),
+                    tint: model.palette.primary,
+                    enabled: model.notificationsEnabled
+                )
             }
         }
+    }
+
+    private var morningTimeRow: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "clock.fill")
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(model.palette.primary)
+                .frame(width: 38, height: 38)
+                .background(Circle().fill(model.palette.primary.opacity(0.11)))
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text("简报时间")
+                    .font(.system(size: 14, weight: .semibold, design: .rounded))
+                    .foregroundStyle(.primary)
+                Text("按未来 7 天预报和当前周课表提前排好本机通知")
+                    .font(.system(size: 10.5, weight: .medium))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            Spacer(minLength: 8)
+
+            DatePicker(
+                "简报时间",
+                selection: morningTimeBinding,
+                displayedComponents: .hourAndMinute
+            )
+            .labelsHidden()
+            .datePickerStyle(.compact)
+            .tint(model.palette.primary)
+        }
+        .padding(.top, 10)
+    }
+
+    private var morningTimeBinding: Binding<Date> {
+        Binding(
+            get: {
+                let calendar = DateSupport.calendar
+                let comps = DateComponents(
+                    hour: model.morningBriefMinutes / 60,
+                    minute: model.morningBriefMinutes % 60
+                )
+                return calendar.date(from: comps) ?? Date()
+            },
+            set: { newValue in
+                let comps = DateSupport.calendar.dateComponents([.hour, .minute], from: newValue)
+                let minutes = (comps.hour ?? 7) * 60 + (comps.minute ?? 0)
+                Task { await model.setMorningBriefMinutes(minutes) }
+            }
+        )
     }
 
     private func toggleRow(
@@ -220,7 +313,8 @@ struct SettingsView: View {
         title: String,
         subtitle: String,
         isOn: Binding<Bool>,
-        tint: Color
+        tint: Color,
+        enabled: Bool = true
     ) -> some View {
         HStack(spacing: 12) {
             Image(systemName: symbol)
@@ -245,8 +339,10 @@ struct SettingsView: View {
             Toggle("", isOn: isOn)
                 .labelsHidden()
                 .tint(tint)
+                .disabled(!enabled)
                 .accessibilityLabel(title)
         }
+        .opacity(enabled ? 1 : 0.45)
     }
 
     // MARK: - 教务
@@ -378,7 +474,7 @@ struct SettingsView: View {
                         .font(.system(size: 14.5, weight: .bold, design: .rounded))
                         .foregroundStyle(.primary)
                     Spacer()
-                    Text("1.0.0")
+                    Text(appVersion)
                         .font(.system(size: 11, weight: .bold, design: .rounded))
                         .foregroundStyle(.secondary)
                 }
@@ -400,6 +496,11 @@ struct SettingsView: View {
         Text(text)
             .font(.system(size: 18, weight: .bold, design: .rounded))
             .foregroundStyle(.primary)
+    }
+
+    private var appVersion: String {
+        let value = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
+        return (value?.isEmpty == false) ? value! : "1.2.0"
     }
 
     private func maskStudentID(_ value: String) -> String {

@@ -340,6 +340,34 @@ struct WeatherSnapshot: Codable, Hashable {
     }
 }
 
+/// Open-Meteo 逐日预报，用于每日晨间通知里的天气一行。
+struct DailyForecast: Codable, Hashable {
+    var dayKey: String
+    var label: String
+    var symbol: String
+    var high: Int
+    var low: Int
+    var precipitationProbability: Int
+
+    var brief: String {
+        var text = "\(label) \(low)°~\(high)°"
+        if precipitationProbability >= 30 {
+            text += "，降水概率 \(precipitationProbability)%"
+        }
+        return text
+    }
+}
+
+/// 每天早晨推送所需的当天数据：课程、天气和一句鼓励语。
+struct MorningBriefDay {
+    let dayKey: String
+    let date: Date
+    let courses: [Course]
+    let slots: [TimeSlot]
+    let weather: DailyForecast?
+    let quote: DailyQuote
+}
+
 // MARK: - 提醒与状态
 
 enum ReminderKind: String {

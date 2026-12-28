@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UserNotifications
 
 enum AppSheet: Identifiable {
     case login
@@ -32,6 +33,9 @@ final class AppModel {
     var appearance: AppearanceMode = .system
     var hapticsEnabled = true
     var notificationsEnabled = true
+    var morningBriefEnabled = true
+    var morningBriefMinutes = 7 * 60
+    var firstClassReminderEnabled = true
     var selectedTerm: TermKey = .current()
     var snapshots: [String: TimetableSnapshot] = [:]
     var grades: [GradeRecord] = []
@@ -39,6 +43,9 @@ final class AppModel {
     var gradeStatus: LoadState = .idle
     var gradeError: String?
     var weather: WeatherSnapshot?
+    var forecast: [DailyForecast] = []
+    /// 一言在线鼓励语缓存：dayKey → 文案。进入未来 7 天窗口时自动补抓，离线回退内置文案。
+    var quoteCache: [String: DailyQuote] = [:]
     var weatherLoading = false
     var weatherError: String?
     var memos: [Memo] = []
@@ -55,17 +62,23 @@ final class AppModel {
     @ObservationIgnored private let service = CampusService()
     @ObservationIgnored private var didBootstrap = false
     @ObservationIgnored private var toastTask: Task<Void, Never>?
+    @ObservationIgnored private var quoteFetchInFlight = false
 
     enum Keys {
         static let palette = "native.palette.v1"
         static let appearance = "native.appearance.v1"
         static let haptics = "native.haptics.v1"
         static let notifications = "native.notifications.v1"
+        static let morningBrief = "native.morningBrief.v1"
+        static let morningBriefMinutes = "native.morningBriefMinutes.v1"
+        static let firstClassReminder = "native.firstClassReminder.v1"
         static let selectedTerm = "native.selectedTerm.v1"
         static let snapshots = "native.snapshots.v1"
         static let grades = "native.grades.v1"
         static let gradeFetchedAt = "native.gradeFetchedAt.v1"
         static let weather = "native.weather.v1"
+        static let forecast = "native.forecast.v1"
+        static let quoteCache = "native.quoteCache.v1"
         static let memos = "native.memos.v1"
         static let wordStats = "native.wordStats.v1"
         static let termStarts = "native.termStarts.v1"
@@ -86,6 +99,15 @@ final class AppModel {
         if defaults.object(forKey: Keys.notifications) != nil {
             notificationsEnabled = defaults.bool(forKey: Keys.notifications)
         }
+        if defaults.object(forKey: Keys.morningBrief) != nil {
+            morningBriefEnabled = defaults.bool(forKey: Keys.morningBrief)
+        }
+        if defaults.object(forKey: Keys.morningBriefMinutes) != nil {
+            morningBriefMinutes = defaults.integer(forKey: Keys.morningBriefMinutes)
+        }
+        if defaults.object(forKey: Keys.firstClassReminder) != nil {
+            firstClassReminderEnabled = defaults.bool(forKey: Keys.firstClassReminder)
+        }
         if let value = Self.decode(TermKey.self, data: defaults.data(forKey: Keys.selectedTerm)) {
             selectedTerm = value
         }
@@ -93,6 +115,8 @@ final class AppModel {
         grades = Self.decode([GradeRecord].self, data: defaults.data(forKey: Keys.grades)) ?? []
         gradeFetchedAt = defaults.object(forKey: Keys.gradeFetchedAt) as? Date
         weather = Self.decode(WeatherSnapshot.self, data: defaults.data(forKey: Keys.weather))
+        forecast = Self.decode([DailyForecast].self, data: defaults.data(forKey: Keys.forecast)) ?? []
+        quoteCache = Self.decode([String: DailyQuote].self, data: defaults.data(forKey: Keys.quoteCache)) ?? [:]
         memos = Self.decode([Memo].self, data: defaults.data(forKey: Keys.memos)) ?? []
         wordStats = Self.decode(WordStats.self, data: defaults.data(forKey: Keys.wordStats)) ?? WordStats()
         termStarts = Self.decode([String: Date].self, data: defaults.data(forKey: Keys.termStarts)) ?? [:]
@@ -133,6 +157,7 @@ final class AppModel {
             let normalized = DateSupport.weekStart(for: newValue)
             termStarts[selectedTerm.id] = normalized
             save(termStarts, key: Keys.termStarts)
+            Task { await syncNotifications() }
         }
     }
 
@@ -369,11 +394,10 @@ final class AppModel {
             }
             await refreshGrades(silent: true)
         }
-        if !memos.isEmpty {
-            let snapshot = memos
-            let enabled = notificationsEnabled
-            await NotificationScheduler.sync(memos: snapshot, enabled: enabled)
+        if notificationsEnabled {
+            _ = await ensureNotificationAuthorization()
         }
+        await syncNotifications()
     }
 
     func refreshWeather() async {
@@ -389,6 +413,11 @@ final class AppModel {
             return
         } catch {
             weatherError = error.localizedDescription
+        }
+        if let daily = try? await WeatherService.fetchForecast() {
+            forecast = daily
+            save(daily, key: Keys.forecast)
+            await syncNotifications()
         }
     }
 
@@ -420,6 +449,7 @@ final class AppModel {
         if snapshots[term.id] == nil && isAuthenticated {
             await refreshTimetable(silent: true)
         }
+        await syncNotifications()
     }
 
     func refreshTimetable(silent: Bool = false) async {
@@ -464,6 +494,7 @@ final class AppModel {
             if !silent && syncError == nil {
                 showToast("已同步 \(timetable.courses.count) 门课程", symbol: "calendar.badge.checkmark")
             }
+            await syncNotifications()
         } catch is CancellationError {
             return
         } catch CampusError.sessionExpired {
@@ -536,6 +567,7 @@ final class AppModel {
         defaults.removeObject(forKey: Keys.grades)
         defaults.removeObject(forKey: Keys.gradeFetchedAt)
         showToast("已退出教务登录", symbol: "rectangle.portrait.and.arrow.right")
+        Task { await syncNotifications() }
     }
 
     // MARK: - 本地偏好
@@ -562,8 +594,7 @@ final class AppModel {
             notificationsEnabled = granted
             defaults.set(granted, forKey: Keys.notifications)
             if granted {
-                let snapshot = memos
-                await NotificationScheduler.sync(memos: snapshot, enabled: true)
+                await syncNotifications()
                 showToast("系统通知已开启", symbol: "bell.badge.fill")
             } else {
                 showToast("系统未授予通知权限", symbol: "bell.slash.fill")
@@ -571,8 +602,113 @@ final class AppModel {
         } else {
             notificationsEnabled = false
             defaults.set(false, forKey: Keys.notifications)
-            await NotificationScheduler.sync(memos: [], enabled: false)
+            await syncNotifications()
         }
+    }
+
+    // MARK: - 每日晨间通知
+
+    @discardableResult
+    func ensureNotificationAuthorization() async -> Bool {
+        let status = await NotificationScheduler.authorizationStatus()
+        switch status {
+        case .authorized, .provisional, .ephemeral:
+            if !notificationsEnabled {
+                notificationsEnabled = true
+                defaults.set(true, forKey: Keys.notifications)
+            }
+            return true
+        case .denied:
+            if notificationsEnabled {
+                notificationsEnabled = false
+                defaults.set(false, forKey: Keys.notifications)
+            }
+            return false
+        default:
+            let granted = await NotificationScheduler.requestAuthorization()
+            notificationsEnabled = granted
+            defaults.set(granted, forKey: Keys.notifications)
+            return granted
+        }
+    }
+
+    func setMorningBriefEnabled(_ value: Bool) async {
+        morningBriefEnabled = value
+        defaults.set(value, forKey: Keys.morningBrief)
+        if value { _ = await ensureNotificationAuthorization() }
+        await syncNotifications()
+    }
+
+    func setMorningBriefMinutes(_ value: Int) async {
+        morningBriefMinutes = max(0, min(23 * 60 + 59, value))
+        defaults.set(morningBriefMinutes, forKey: Keys.morningBriefMinutes)
+        await syncNotifications()
+    }
+
+    func setFirstClassReminderEnabled(_ value: Bool) async {
+        firstClassReminderEnabled = value
+        defaults.set(value, forKey: Keys.firstClassReminder)
+        if value { _ = await ensureNotificationAuthorization() }
+        await syncNotifications()
+    }
+
+    /// 按当前课表、周次和 7 天预报，生成未来一周每天晨间通知所需的数据。
+    func notificationDays(from now: Date = Date(), count: Int = 7) -> [MorningBriefDay] {
+        let calendar = DateSupport.calendar
+        let today = calendar.startOfDay(for: now)
+        var days: [MorningBriefDay] = []
+        for offset in 0..<count {
+            guard let day = calendar.date(byAdding: .day, value: offset, to: today) else { continue }
+            let key = DateSupport.dayKey(day)
+            days.append(MorningBriefDay(
+                dayKey: key,
+                date: day,
+                courses: courses(on: DateSupport.isoWeekday(day), week: weekNumber(on: day)),
+                slots: slots,
+                weather: forecast.first(where: { $0.dayKey == key }),
+                quote: quoteCache[key] ?? DailyQuotes.quote(for: day)
+            ))
+        }
+        return days
+    }
+
+    /// 给未来一周补抓一言鼓励语；已有缓存的日期不重复请求。
+    /// 只补缺失日期（通常每天启动时只抓 1 条），网络不可用时直接返回，通知使用内置文案。
+    private func fillMissingQuotes() async {
+        guard morningBriefEnabled, notificationsEnabled, !quoteFetchInFlight else { return }
+        let keys = notificationDays().map(\.dayKey)
+        let missing = keys.filter { quoteCache[$0] == nil }
+        guard !missing.isEmpty else { return }
+
+        quoteFetchInFlight = true
+        defer { quoteFetchInFlight = false }
+
+        let used = Set(quoteCache.values.map(\.text))
+        let fetched = await QuoteService.fetchBatch(count: missing.count, excluding: used)
+        guard !fetched.isEmpty else { return }
+
+        var updated = quoteCache
+        for (key, quote) in zip(missing, fetched) {
+            updated[key] = quote
+        }
+        let keep = Set(notificationDays(count: 10).map(\.dayKey))
+        updated = updated.filter { keep.contains($0.key) }
+        quoteCache = updated
+        save(updated, key: Keys.quoteCache)
+    }
+
+    func syncNotifications() async {
+        await fillMissingQuotes()
+        let snapshot = memos
+        let days = notificationDays()
+        await NotificationScheduler.sync(
+            memos: snapshot,
+            enabled: notificationsEnabled,
+            morningEnabled: morningBriefEnabled,
+            morningMinutes: morningBriefMinutes,
+            firstClassEnabled: firstClassReminderEnabled,
+            days: days
+        )
     }
 
     // MARK: - 备忘录与单词
@@ -603,10 +739,8 @@ final class AppModel {
 
     private func persistMemos() {
         save(memos, key: Keys.memos)
-        let snapshot = memos
-        let enabled = notificationsEnabled
         Task {
-            await NotificationScheduler.sync(memos: snapshot, enabled: enabled)
+            await syncNotifications()
         }
     }
 

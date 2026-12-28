@@ -36,6 +36,7 @@ enum HotWaterAction: Equatable {
     case open
     case close
     case bind
+    case pair
     case settle
     case scan
     case select
@@ -82,6 +83,27 @@ struct HotWaterCandidate: Identifiable, Hashable {
     var shortId: String {
         let clean = id.uuidString.filter { $0.isHexDigit }.uppercased()
         return String(clean.suffix(4))
+    }
+
+    /// 广播名去掉 KLCXKJ / KLCXKJ-Water 前缀后的可读部分（例如宿舍编号 328）。
+    var shortName: String {
+        let raw = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        var value = raw
+        if let range = value.range(of: "KLCXKJ", options: .caseInsensitive) {
+            value.removeSubrange(range)
+        }
+        let separators = CharacterSet(charactersIn: " -_·:：/")
+        value = value.trimmingCharacters(in: separators)
+        if value.lowercased().hasPrefix("water") {
+            value = String(value.dropFirst(5)).trimmingCharacters(in: separators)
+        }
+        return value.isEmpty ? raw : value
+    }
+
+    /// 列表标题：直接展示蓝牙广播名称，方便按宿舍编号认出自己的水表。
+    var displayTitle: String {
+        let raw = name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return raw.isEmpty ? "KLCXKJ 蓝牙水表" : raw
     }
 
     var signalLabel: String {

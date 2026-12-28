@@ -2,6 +2,66 @@ import Foundation
 
 enum WeatherService {
     private static let endpoint = "https://api.open-meteo.com/v1/forecast?latitude=22.817&longitude=108.366&current=temperature_2m,apparent_temperature,weather_code,relative_humidity_2m,pressure_msl,cloud_cover&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant&timezone=Asia%2FShanghai&forecast_days=2"
+    private static let forecastEndpoint = "https://api.open-meteo.com/v1/forecast?latitude=22.817&longitude=108.366&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FShanghai&forecast_days=7"
+
+    /// 未来 7 天逐日预报；拉取失败时由调用方保留上一次缓存。
+    static func fetchForecast() async throws -> [DailyForecast] {
+        guard let url = URL(string: forecastEndpoint) else {
+            throw CampusError.badResponse("天气地址无效")
+        }
+        var request = URLRequest(url: url)
+        request.httpMethod = "GET"
+        request.timeoutInterval = 12
+        request.setValue("广外校园盒子 iOS/1.0", forHTTPHeaderField: "User-Agent")
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+
+        let data: Data
+        let response: URLResponse
+        do {
+            (data, response) = try await URLSession.shared.data(for: request)
+        } catch is CancellationError {
+            throw CancellationError()
+        } catch let error as URLError where error.code == .cancelled {
+            throw CancellationError()
+        } catch {
+            throw CampusError.network(error.localizedDescription)
+        }
+        guard let http = response as? HTTPURLResponse, http.statusCode == 200 else {
+            throw CampusError.server("天气服务暂时不可用")
+        }
+        guard
+            let root = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
+            let daily = root["daily"] as? [String: Any],
+            let times = daily["time"] as? [Any]
+        else {
+            throw CampusError.badResponse("天气返回格式异常")
+        }
+        let codes = daily["weather_code"] as? [Any] ?? []
+        let highs = daily["temperature_2m_max"] as? [Any] ?? []
+        let lows = daily["temperature_2m_min"] as? [Any] ?? []
+        let rains = daily["precipitation_probability_max"] as? [Any] ?? []
+
+        var result: [DailyForecast] = []
+        for (index, rawDay) in times.enumerated() {
+            guard let dayKey = rawDay as? String, !dayKey.isEmpty else { continue }
+            let code = Int(number(index < codes.count ? codes[index] : nil).rounded())
+            let high = Int(number(index < highs.count ? highs[index] : nil).rounded())
+            let low = Int(number(index < lows.count ? lows[index] : nil).rounded())
+            let rain = Int(number(index < rains.count ? rains[index] : nil).rounded())
+            result.append(DailyForecast(
+                dayKey: dayKey,
+                label: label(for: code),
+                symbol: symbol(for: code),
+                high: high,
+                low: low,
+                precipitationProbability: rain
+            ))
+        }
+        guard !result.isEmpty else {
+            throw CampusError.badResponse("天气返回格式异常")
+        }
+        return result
+    }
 
     static func fetch() async throws -> WeatherSnapshot {
         guard let url = URL(string: endpoint) else {

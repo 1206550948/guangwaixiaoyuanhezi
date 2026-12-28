@@ -12,6 +12,7 @@ final class HotWaterModel {
     var candidates: [HotWaterCandidate] = []
     var excludedCandidates: [UUID: String] = [:]
     var selectedCandidateId: UUID?
+    var pairingCandidateId: UUID?
     var activeOrderNo = ""
     var action: HotWaterAction?
     var errorMessage = ""
@@ -97,6 +98,7 @@ final class HotWaterModel {
                 ownSession: meter.accountId == session.accountId
             )
         }
+        if !hasDevice { return "尚未配对水表，扫描附近蓝牙后点选自己的水表" }
         if !candidates.isEmpty { return "尚未连接，请从下方列表点选你的水表" }
         return "尚未刷新，点下方按钮扫描连接"
     }
@@ -104,6 +106,12 @@ final class HotWaterModel {
     var controlHint: String {
         if action == .open || action == .close || action == .settle {
             return "正在通过蓝牙与水表通信，请保持手机靠近水表，不要重复点击。"
+        }
+        if action == .pair {
+            return "正在连接水表并核对设备码，请保持手机靠近水表。"
+        }
+        if !hasDevice {
+            return "在「配对热水器」里点“扫描附近水表”，直接点选你的水表即可配对；手动输入设备码只是可选的备用方式。"
         }
         if !bleConnected {
             return "点“扫描附近水表”查看列表，再点选自己的水表；也可以直接点“连接水表并刷新”。"
@@ -344,7 +352,7 @@ final class HotWaterModel {
     }
 
     func scanMeters() async {
-        guard !busy, let active = session, !active.snCode.isEmpty else { return }
+        guard !busy, loggedIn else { return }
         guard !(meter.map { $0.state != 0 } ?? false), !ownActiveSession, pendingStart == nil else {
             errorMessage = "水表正在供水或有待结算记录，请先确认关阀并完成结算，再重新扫描切换设备。"
             return
@@ -366,12 +374,88 @@ final class HotWaterModel {
             candidates = filteredCandidates(raw)
             if candidates.isEmpty {
                 noticeMessage = "没有发现附近的蓝牙水表，请确认水表已通电、蓝牙已开启并靠近后重试。"
+            } else if !hasDevice || isEditingDevice {
+                noticeMessage = "发现 \(candidates.count) 台蓝牙水表，点选你自己的水表即可配对。"
             } else {
-                noticeMessage = "发现 \(candidates.count) 台蓝牙水表，请选择你的水表连接。"
+                noticeMessage = "发现 \(candidates.count) 台蓝牙水表，点选与已绑定设备码一致的水表连接。"
             }
         } catch is CancellationError {
             return
         } catch {
+            handleError(error)
+        }
+    }
+
+    /// 手动配对：不需要二维码设备码。连接所选水表 → 0x23 读出设备码 → 用设备码向云端换取名称与位置 → 保存绑定。
+    func pairCandidate(_ candidate: HotWaterCandidate) async {
+        guard !busy, loggedIn, let previous = session else { return }
+        guard !(meter.map { $0.state != 0 } ?? false), !ownActiveSession, pendingStart == nil else {
+            errorMessage = "水表当前正在供水或有待结算记录，不能切换配对。请先完成关阀和结算。"
+            return
+        }
+        clearMessages()
+        action = .pair
+        pairingCandidateId = candidate.id
+        defer {
+            pairingCandidateId = nil
+            progressMessage = ""
+            action = nil
+        }
+        do {
+            if bleConnected { disconnectLink() }
+            progressMessage = "正在连接 \(candidate.displayTitle)（\(candidate.signalLabel)）…"
+            try await ble.connect(id: candidate.id)
+            progressMessage = "已连接，正在读取水表设备码…"
+            let state = try await queryMeterState(timeoutMs: 6000)
+            guard let sn = HotWaterCode.normalizeSN(state.deviceSn) else {
+                ble.disconnect()
+                throw HotWaterError("QZXY_BLE_BAD_SN", "水表返回的设备码无效，无法完成配对")
+            }
+
+            progressMessage = "设备码尾号 \(sn.suffix(4))，正在向趣智云端校验并读取水表名称…"
+            let fetched: HotWaterBleDevice
+            do {
+                fetched = try await cloud.fetchAccount(session: previous, snCode: sn)
+            } catch {
+                ble.disconnect()
+                if let failure = error as? HotWaterError, failure.isAuthExpired { throw failure }
+                throw HotWaterError(
+                    "QZXY_BIND_FAILED",
+                    "这台水表（尾号 \(sn.suffix(4))）没有查到趣智设备资料：\(errorText(error, fallback: "云端请求失败"))。请确认它是宿舍热水表，或改用手动输入设备码。"
+                )
+            }
+
+            var next = previous
+            next.snCode = sn
+            HotWaterStore.saveSession(next)
+            session = next
+            device = fetched
+            isEditingDevice = false
+            bleConnected = true
+            selectedCandidateId = candidate.id
+            connectedCandidate = candidate
+            mergeCandidate(candidate)
+            meter = state
+
+            let successText = "配对成功：\(fetched.deviceName) · \(fetched.locationLabel)"
+            do {
+                let reconciled = try await reconcilePendingStart(session: next, snCode: sn, meter: state)
+                meter = reconciled.meter
+                if reconciled.meter.state != 1 { activeOrderNo = "" }
+                noticeMessage = reconciled.notice.isEmpty ? successText : reconciled.notice
+            } catch {
+                if let failure = error as? HotWaterError, failure.isAuthExpired { throw failure }
+                noticeMessage = successText
+            }
+        } catch is CancellationError {
+            return
+        } catch {
+            if isBLEFailure(error) {
+                bleConnected = false
+                selectedCandidateId = nil
+                connectedCandidate = nil
+                meter = nil
+            }
             handleError(error)
         }
     }

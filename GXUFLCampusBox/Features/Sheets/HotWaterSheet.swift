@@ -10,6 +10,7 @@ struct HotWaterSheet: View {
     @State private var password = ""
     @State private var smsCode = ""
     @State private var deviceInput = ""
+    @State private var showManualCode = false
     @State private var confirmOpen = false
     @State private var confirmClear = false
     @State private var clearConfirmTask: Task<Void, Never>?
@@ -21,7 +22,7 @@ struct HotWaterSheet: View {
             VStack(alignment: .leading, spacing: 14) {
                 SheetHeader(eyebrow: "HOT WATER · 趣智蓝牙水表", title: "热水洗澡")
 
-                Text("连接后显示水表名称并核对本机水表。开阀会产生预扣，离开前务必点“关热水”。")
+                Text("登录后点“扫描附近水表”，直接点选自己的水表即可配对，不需要再扫二维码。开阀会产生预扣，离开前务必点“关热水”。")
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(.secondary)
                     .lineSpacing(2)
@@ -60,6 +61,7 @@ struct HotWaterSheet: View {
         .onDisappear {
             password = ""
             smsCode = ""
+            showManualCode = false
             confirmOpen = false
             confirmClear = false
             clearConfirmTask?.cancel()
@@ -271,62 +273,201 @@ struct HotWaterSheet: View {
     private var deviceSection: some View {
         GlassCard(radius: 26, padding: 15) {
             VStack(alignment: .leading, spacing: 11) {
-                stepHeader("2", water.hasDevice ? "更换热水器" : "绑定热水器")
-                Text("输入水表二维码下方的 12 位设备码，也可以粘贴以 KLCXKJ-Water 开头的整段二维码内容。")
+                stepHeader("2", water.hasDevice ? "更换热水器" : "配对热水器")
+                Text("打开手机蓝牙并靠近水表，点下方“扫描附近水表”，在列表里直接点选你的水表就能配对；二维码设备码已改为可选的备用方式。")
                     .font(.system(size: 11.5, weight: .medium))
                     .foregroundStyle(.secondary)
                     .lineSpacing(2)
                     .fixedSize(horizontal: false, vertical: true)
 
-                inputShell(symbol: "qrcode.viewfinder") {
-                    TextField("12 位设备码或二维码内容", text: $deviceInput)
-                        .textInputAutocapitalization(.characters)
-                        .autocorrectionDisabled()
-                }
-
-                HStack(spacing: 8) {
-                    Button {
-                        Haptics.selection()
-                        let value = deviceInput
-                        Task {
-                            await water.bind(rawCode: value)
-                            if !water.isEditingDevice { deviceInput = "" }
+                Button {
+                    Haptics.selection()
+                    Task { await water.scanMeters() }
+                } label: {
+                    HStack(spacing: 6) {
+                        if water.action == .scan {
+                            ProgressView()
+                                .controlSize(.small)
+                                .tint(app.palette.onPrimary)
+                        } else {
+                            Image(systemName: "antenna.radiowaves.left.and.right")
+                                .font(.system(size: 12, weight: .bold))
                         }
-                    } label: {
-                        HStack(spacing: 6) {
-                            if water.action == .bind {
-                                ProgressView()
-                                    .controlSize(.small)
-                                    .tint(app.palette.onPrimary)
+                        Text(pairScanTitle)
+                    }
+                    .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(FillButtonStyle(color: app.palette.primary, foreground: app.palette.onPrimary))
+                .disabled(water.busy || water.ownActiveSession || water.pendingStart != nil)
+                .opacity(water.busy || water.ownActiveSession || water.pendingStart != nil ? 0.55 : 1)
+
+                if water.candidates.isEmpty {
+                    Text("扫描只读取 KLCXKJ 广播，不会开阀或产生费用。列表会直接显示每台水表的蓝牙名称。")
+                        .font(.system(size: 10.5, weight: .medium))
+                        .foregroundStyle(.secondary)
+                        .lineSpacing(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    VStack(spacing: 6) {
+                        ForEach(Array(water.candidates.enumerated()), id: \.element.id) { _, candidate in
+                            Button {
+                                Haptics.selection()
+                                Task { await water.pairCandidate(candidate) }
+                            } label: {
+                                pairRow(candidate)
                             }
-                            Text(water.action == .bind ? "绑定并查询中…" : "绑定并查询")
+                            .buttonStyle(PressableStyle())
+                            .disabled(water.busy)
                         }
-                        .frame(maxWidth: .infinity)
                     }
-                    .buttonStyle(FillButtonStyle(color: app.palette.primary, foreground: app.palette.onPrimary))
-                    .disabled(water.busy || deviceInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                    .opacity(water.busy || deviceInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.55 : 1)
-
-                    if water.hasDevice {
-                        Button("取消") {
-                            water.cancelEditingDevice()
-                        }
-                        .font(.system(size: 12.5, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.primary)
-                        .padding(.horizontal, 14)
-                        .padding(.vertical, 9)
-                        .buttonStyle(.glass)
-                        .disabled(water.busy)
-                    }
+                    Text("点“配对”后会自动读取设备码并向趣智云端核对名称与位置，例如“某宿舍 328”。")
+                        .font(.system(size: 10.5, weight: .medium))
+                        .foregroundStyle(.secondary)
+                        .lineSpacing(2)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
 
-                Text("设备码来自宿舍热水器上的二维码。第一次使用，建议先在官方 App 扫码确认一次设备。")
-                    .font(.system(size: 10.5, weight: .medium))
-                    .foregroundStyle(.secondary)
-                    .lineSpacing(2)
-                    .fixedSize(horizontal: false, vertical: true)
+                if water.hasDevice {
+                    Button {
+                        water.cancelEditingDevice()
+                    } label: {
+                        Text("取消，保留原来的水表")
+                            .font(.system(size: 11.5, weight: .semibold, design: .rounded))
+                            .foregroundStyle(.primary)
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 9)
+                    }
+                    .buttonStyle(.glass)
+                    .disabled(water.busy)
+                }
+
+                Divider()
+                    .overlay(Color.primary.opacity(0.07))
+
+                Button {
+                    withAnimation(.easeInOut(duration: 0.2)) {
+                        showManualCode.toggle()
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        Image(systemName: "qrcode.viewfinder")
+                            .font(.system(size: 12, weight: .semibold))
+                        Text(showManualCode ? "收起手动输入设备码" : "没找到水表？手动输入设备码（可选）")
+                            .font(.system(size: 11.5, weight: .semibold, design: .rounded))
+                        Spacer(minLength: 4)
+                        Image(systemName: showManualCode ? "chevron.up" : "chevron.down")
+                            .font(.system(size: 10, weight: .bold))
+                    }
+                    .foregroundStyle(app.palette.primary)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .disabled(water.busy)
+
+                if showManualCode {
+                    Text("输入水表二维码下方的 12 位设备码，也可以粘贴以 KLCXKJ-Water 开头的整段二维码内容。")
+                        .font(.system(size: 10.5, weight: .medium))
+                        .foregroundStyle(.secondary)
+                        .lineSpacing(2)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    inputShell(symbol: "qrcode.viewfinder") {
+                        TextField("12 位设备码或二维码内容", text: $deviceInput)
+                            .textInputAutocapitalization(.characters)
+                            .autocorrectionDisabled()
+                    }
+
+                    HStack(spacing: 8) {
+                        Button {
+                            Haptics.selection()
+                            let value = deviceInput
+                            Task {
+                                await water.bind(rawCode: value)
+                                if !water.isEditingDevice { deviceInput = "" }
+                            }
+                        } label: {
+                            HStack(spacing: 6) {
+                                if water.action == .bind {
+                                    ProgressView()
+                                        .controlSize(.small)
+                                        .tint(app.palette.onPrimary)
+                                }
+                                Text(water.action == .bind ? "绑定并查询中…" : "绑定并查询")
+                            }
+                            .frame(maxWidth: .infinity)
+                        }
+                        .buttonStyle(FillButtonStyle(color: app.palette.primary, foreground: app.palette.onPrimary))
+                        .disabled(water.busy || deviceInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        .opacity(water.busy || deviceInput.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.55 : 1)
+                    }
+
+                    Text("设备码来自宿舍热水器上的二维码。第一次使用，建议先在官方 App 扫码确认一次设备。")
+                        .font(.system(size: 10.5, weight: .medium))
+                        .foregroundStyle(.secondary)
+                        .lineSpacing(2)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
         }
+    }
+
+    private var pairScanTitle: String {
+        if water.action == .scan { return "扫描中…" }
+        if !water.candidates.isEmpty { return "重新扫描附近水表" }
+        return "扫描附近水表"
+    }
+
+    private func pairRow(_ candidate: HotWaterCandidate) -> some View {
+        let isPairing = water.pairingCandidateId == candidate.id
+        let suffix = candidate.shortName
+        let showsSuffix = suffix != candidate.displayTitle && !suffix.isEmpty
+
+        return HStack(spacing: 10) {
+            Image(systemName: isPairing ? "dot.radiowaves.left.and.right" : "drop.fill")
+                .font(.system(size: 14, weight: .semibold))
+                .foregroundStyle(app.palette.primary)
+                .frame(width: 34, height: 34)
+                .background(Circle().fill(app.palette.primary.opacity(0.09)))
+
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(spacing: 6) {
+                    Text(candidate.displayTitle)
+                        .font(.system(size: 13, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.primary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
+                    if showsSuffix {
+                        Text(suffix)
+                            .font(.system(size: 9.5, weight: .bold, design: .rounded))
+                            .foregroundStyle(app.palette.primary)
+                            .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
+                            .background(Capsule(style: .continuous).fill(app.palette.primary.opacity(0.10)))
+                            .lineLimit(1)
+                    }
+                }
+                Text("蓝牙水表 · \(candidate.signalLabel) · 标识尾号 \(candidate.shortId)")
+                    .font(.system(size: 10, weight: .medium))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+
+            Spacer(minLength: 4)
+
+            Text(isPairing ? "配对中…" : "配对")
+                .font(.system(size: 10, weight: .bold, design: .rounded))
+                .foregroundStyle(app.palette.primary)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 5)
+                .background(
+                    Capsule(style: .continuous)
+                        .fill(app.palette.primary.opacity(0.10))
+                )
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 9)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassSurface(radius: 20, interactive: true)
     }
 
     private func handleClearTap() {
@@ -485,12 +626,12 @@ struct HotWaterSheet: View {
                     .padding(.horizontal, 2)
             } else {
                 VStack(spacing: 6) {
-                    ForEach(Array(water.candidates.enumerated()), id: \.element.id) { index, candidate in
+                    ForEach(water.candidates, id: \.id) { candidate in
                         Button {
                             Haptics.selection()
                             Task { await water.selectCandidate(candidate) }
                         } label: {
-                            scanRow(candidate, index: index)
+                            scanRow(candidate)
                         }
                         .buttonStyle(PressableStyle())
                         .disabled(water.busy)
@@ -509,16 +650,18 @@ struct HotWaterSheet: View {
         return water.bleConnected ? "重新扫描" : "扫描附近水表"
     }
 
-    private func scanRow(_ candidate: HotWaterCandidate, index: Int) -> some View {
+    private func scanRow(_ candidate: HotWaterCandidate) -> some View {
         let isConnected = water.bleConnected && water.selectedCandidateId == candidate.id
         let excluded = water.excludedCandidates[candidate.id] != nil
         let title = isConnected
-            ? (water.device?.deviceName ?? "已连接水表")
-            : String(format: "蓝牙水表 %02d", index + 1)
-        let mac = HotWaterCode.maskedMAC(water.meter?.deviceSn ?? water.session?.snCode ?? "")
-        let meta = isConnected && !mac.isEmpty
-            ? "MAC \(mac) · \(candidate.signalLabel)"
-            : "标识尾号 \(candidate.shortId) · \(candidate.signalLabel)"
+            ? (water.device?.deviceName ?? candidate.displayTitle)
+            : candidate.displayTitle
+        let meta: String
+        if isConnected, let place = water.device?.locationLabel, !place.isEmpty, place != "位置待刷新" {
+            meta = "\(place) · \(candidate.signalLabel)"
+        } else {
+            meta = "\(candidate.signalLabel) · 标识尾号 \(candidate.shortId)"
+        }
         let actionTitle: String = {
             if isConnected { return "已连接" }
             if excluded { return "非本机" }
