@@ -29,6 +29,11 @@
 - **通知提醒**：Android 13+ 首次打开通知开关时走系统运行时权限弹窗；澎湃的「通知管理」里可单独关闭渠道，若关闭则晨间简报与上课提醒不会弹出。
 - **省电策略**：已声明 `USE_EXACT_ALARM`（Android 13+ 自动授予）与 `SCHEDULE_EXACT_ALARM`，晨间简报 / 上课提醒优先用 `setExactAndAllowWhileIdle`，被系统收回精确闹钟权限时自动退回 `setAndAllowWhileIdle`（可能晚几分钟）；如仍不准时，在「应用信息 → 省电策略」选「无限制」并允许自启动。
 
+华为机型说明：
+
+- **HarmonyOS 4.x 及更早 / EMUI（仍带 AOSP 兼容层，可安装 APK）**：本 APK 纯 Java、不依赖 Google Play 服务 / GMS / FCM，可直接安装；通知走系统 `NotificationManager` + `AlarmManager` 本机排程。EMUI / 鸿蒙的「应用启动管理」会限制后台，需把本应用设为「手动管理」并允许自启动，晚点提醒才稳定。
+- **HarmonyOS NEXT（HarmonyOS 5 / 6 / 7 纯血鸿蒙）**：系统已移除 AOSP 与 Android 运行时，**不能直接安装任何 APK**，只能运行鸿蒙原生 `.hap`。本项目目前没有鸿蒙原生版；只能在华为应用市场安装「卓易通」容器后尝试运行本 APK，兼容性与后台通知（晨间简报 / 上课提醒）不保证。
+
 ## 功能（与 iOS 2.1.0 对齐）
 
 - **首页**：动态问候、当前周与学期、正在上课 / 下一节课倒计时、今日课表、天气（Open-Meteo，点击看未来 7 天）、下一场考试、校园通知（调课类以红色「重点」标记）。

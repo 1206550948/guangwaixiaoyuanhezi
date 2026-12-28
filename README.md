@@ -9,6 +9,26 @@
 
 > ⚠️ 本项目是个人非官方客户端，与广西外国语学院官方无关。成绩 / 课表接口沿用旧版 H5 已验证的教务协议，具体以学校系统为准。
 
+## 下载 v2.1.0（APK / IPA / 源码 一起发布）
+
+全部产物都在 [Releases · v2.1.0](https://github.com/1206550948/guangwaixiaoyuanhezi/releases/tag/v2.1.0) 的 **Assets** 区，按“安装包不进 Git”的原则与源码分开存放；Git 分支里只有源码与文档。
+
+| 附件 | 适用平台 | 说明 |
+| --- | --- | --- |
+| `GXUFLCampusBox-android-v2.1.0.apk` | Android 5.0+（小米 / 红米澎湃 OS、vivo、OPPO、三星等；华为鸿蒙 5/6/7 需用「卓易通」安装） | **已签名 APK**，下载后直接安装；与 1.0.1 起使用同一自签名证书，可覆盖升级。纯 Java、无 `.so`，含系统通知、精确闹钟与触感反馈 |
+| `GXUFLCampusBox-native-unsigned.ipa` | iPhone · iOS 26.0+（arm64） | **未签名 IPA**，需用 AltStore / Sideloadly / 爱思助手等工具自签安装；由 GitHub Actions 在 Xcode 26 上编译 |
+| `GXUFLCampusBox-source-v2.1.0.zip` | 开发者 | **完整源码包**：iOS（SwiftUI，37 个 Swift 文件）+ Android（纯 Java）+ 文档 + GitHub Actions 工作流 + 校验脚本；与仓库 `v2.1.0` 标签内容一致，解压即可按本 README 构建 |
+| `GXUFLCampusBox-iOS-promo-v2.1.0.mp4` | 展示 | **iPhone 版宣传视频**（1080×1920）：课表、成绩查询、考试时间地点、电费查询、热水洗澡、取件身份码、校园地图、八套主题切换 |
+
+校验值（SHA-256）：
+
+```text
+60d0da54d3d0bb89983ba51e51487c871635bb316ce9ab0030bedc627d3735d3  GXUFLCampusBox-android-v2.1.0.apk
+760c17912c0e660c351d8ddf3f9cc306241fe9b82b5e3ef853556a9ec2d21020  GXUFLCampusBox-native-unsigned.ipa
+```
+
+> GitHub 还会在 Release 页底部自动附带 `Source code (zip)` / `Source code (tar.gz)` 两个链接；需要“下载即用、带中文说明与完整工程”的源码请取 `GXUFLCampusBox-source-v2.1.0.zip`。
+
 ## 功能
 
 | 页面 | 内容 |
