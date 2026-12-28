@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary
+*.ipa binary
+*.apk binary
+*.ttf binary
+*.woff binary
+*.car binary
