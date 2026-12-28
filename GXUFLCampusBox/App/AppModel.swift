@@ -46,10 +46,17 @@ final class AppModel {
     var forecast: [DailyForecast] = []
     /// 一言在线鼓励语缓存：dayKey → 文案。进入未来 7 天窗口时自动补抓，离线回退内置文案。
     var quoteCache: [String: DailyQuote] = [:]
+    /// 学校教育教学事务部通知公告（含调课重点与摘抄出的调课日期）。
+    var schoolNotices: [SchoolNotice] = []
+    var noticesFetchedAt: Date?
+    var noticesLoading = false
+    var noticesError: String?
     var weatherLoading = false
     var weatherError: String?
     var memos: [Memo] = []
     var wordStats = WordStats()
+    var selectedWordBookId = "base1"
+    var selectedWordUnitId = "base1-unit-1"
     var termStarts: [String: Date] = [:]
     var isAuthenticated = false
     var isSyncing = false
@@ -79,8 +86,12 @@ final class AppModel {
         static let weather = "native.weather.v1"
         static let forecast = "native.forecast.v1"
         static let quoteCache = "native.quoteCache.v1"
+        static let notices = "native.schoolNotices.v1"
+        static let noticesFetchedAt = "native.noticesFetchedAt.v1"
         static let memos = "native.memos.v1"
         static let wordStats = "native.wordStats.v1"
+        static let wordBook = "native.wordBook.v1"
+        static let wordUnit = "native.wordUnit.v1"
         static let termStarts = "native.termStarts.v1"
         static let termStartsVersion = "native.termStarts.version.v1"
         static let isAuthenticated = "native.isAuthenticated.v1"
@@ -117,8 +128,19 @@ final class AppModel {
         weather = Self.decode(WeatherSnapshot.self, data: defaults.data(forKey: Keys.weather))
         forecast = Self.decode([DailyForecast].self, data: defaults.data(forKey: Keys.forecast)) ?? []
         quoteCache = Self.decode([String: DailyQuote].self, data: defaults.data(forKey: Keys.quoteCache)) ?? [:]
+        schoolNotices = Self.decode([SchoolNotice].self, data: defaults.data(forKey: Keys.notices)) ?? []
+        noticesFetchedAt = defaults.object(forKey: Keys.noticesFetchedAt) as? Date
         memos = Self.decode([Memo].self, data: defaults.data(forKey: Keys.memos)) ?? []
         wordStats = Self.decode(WordStats.self, data: defaults.data(forKey: Keys.wordStats)) ?? WordStats()
+        if let book = defaults.string(forKey: Keys.wordBook), WordLibrary.book(id: book) != nil {
+            selectedWordBookId = book
+        }
+        if let unit = defaults.string(forKey: Keys.wordUnit),
+           WordLibrary.unit(bookId: selectedWordBookId, unitId: unit) != nil {
+            selectedWordUnitId = unit
+        } else if let first = WordLibrary.book(id: selectedWordBookId)?.units.first {
+            selectedWordUnitId = first.id
+        }
         termStarts = Self.decode([String: Date].self, data: defaults.data(forKey: Keys.termStarts)) ?? [:]
         // v1 在安装时可能把 2026 秋的错误默认值 9 月 7 日写进了 termStarts。
         // 只迁移这一个旧默认值；用户主动选择的其他日期一律保留。
@@ -388,6 +410,7 @@ final class AppModel {
         guard !didBootstrap else { return }
         didBootstrap = true
         await refreshWeather()
+        await refreshNotices()
         if isAuthenticated {
             if currentSnapshot == nil {
                 await refreshTimetable(silent: true)
@@ -419,6 +442,57 @@ final class AppModel {
             save(daily, key: Keys.forecast)
             await syncNotifications()
         }
+    }
+
+    // MARK: - 学校通知
+
+    /// 抓取学校通知公告（默认 6 小时内复用缓存），并重排晨间简报，把调课信息带进对应日期的晨报。
+    func refreshNotices(force: Bool = false) async {
+        guard !noticesLoading else { return }
+        if !force, !schoolNotices.isEmpty, let fetched = noticesFetchedAt,
+           Date().timeIntervalSince(fetched) < 6 * 3600 {
+            return
+        }
+        noticesLoading = true
+        noticesError = nil
+        defer { noticesLoading = false }
+        do {
+            let items = try await NoticeService.fetchNotices(limit: 12)
+            guard !items.isEmpty else {
+                noticesError = "暂时没有读到通知"
+                return
+            }
+            schoolNotices = items
+            noticesFetchedAt = Date()
+            save(items, key: Keys.notices)
+            if let noticesFetchedAt {
+                defaults.set(noticesFetchedAt, forKey: Keys.noticesFetchedAt)
+            }
+            await syncNotifications()
+        } catch is CancellationError {
+            return
+        } catch {
+            noticesError = error.localizedDescription
+        }
+    }
+
+    /// 某一天需要出现在晨报里的调课摘抄（最多 2 条，来自不同通知）。
+    func adjustmentLines(on day: Date) -> [String] {
+        let key = DateSupport.dayKey(day)
+        var lines: [String] = []
+        for notice in schoolNotices {
+            let texts = notice.adjustments
+                .filter { $0.dayKey == key }
+                .map(\.text)
+                .filter { !$0.isEmpty }
+            guard let text = texts.first else { continue }
+            let merged = texts.count > 1 ? texts.prefix(2).joined(separator: "；") : text
+            if !lines.contains(merged) {
+                lines.append(merged)
+            }
+            if lines.count >= 2 { break }
+        }
+        return lines
     }
 
     func fetchCaptcha() async throws -> Data {
@@ -666,7 +740,8 @@ final class AppModel {
                 courses: courses(on: DateSupport.isoWeekday(day), week: weekNumber(on: day)),
                 slots: slots,
                 weather: forecast.first(where: { $0.dayKey == key }),
-                quote: quoteCache[key] ?? DailyQuotes.quote(for: day)
+                quote: quoteCache[key] ?? DailyQuotes.quote(for: day),
+                notices: adjustmentLines(on: day)
             ))
         }
         return days
@@ -742,6 +817,31 @@ final class AppModel {
         Task {
             await syncNotifications()
         }
+    }
+
+    var selectedWordBook: WordBook {
+        WordLibrary.book(id: selectedWordBookId) ?? WordLibrary.books[0]
+    }
+
+    var selectedWordUnit: WordUnit {
+        WordLibrary.unit(bookId: selectedWordBookId, unitId: selectedWordUnitId)
+            ?? selectedWordBook.units[0]
+    }
+
+    var practiceWords: [WordItem] { selectedWordUnit.words }
+
+    func setWordBook(_ bookId: String) {
+        guard let book = WordLibrary.book(id: bookId) else { return }
+        selectedWordBookId = book.id
+        if let unit = book.units.first { selectedWordUnitId = unit.id }
+        defaults.set(selectedWordBookId, forKey: Keys.wordBook)
+        defaults.set(selectedWordUnitId, forKey: Keys.wordUnit)
+    }
+
+    func setWordUnit(_ unitId: String) {
+        guard WordLibrary.unit(bookId: selectedWordBookId, unitId: unitId) != nil else { return }
+        selectedWordUnitId = unitId
+        defaults.set(unitId, forKey: Keys.wordUnit)
     }
 
     func recordWord(correct: Bool) {

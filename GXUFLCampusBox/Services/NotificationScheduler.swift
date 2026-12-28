@@ -67,9 +67,13 @@ enum NotificationScheduler {
                     let content = UNMutableNotificationContent()
                     content.sound = .default
                     content.userInfo = ["kind": "morning", "dayKey": day.dayKey]
+                    let noticeLines = day.notices.map { "调课提醒：\($0)" }
                     if hasClass {
-                        content.title = "早安 · 今天有 \(day.courses.count) 节课"
+                        content.title = noticeLines.isEmpty
+                            ? "早安 · 今天有 \(day.courses.count) 节课"
+                            : "早安 · 今天有 \(day.courses.count) 节课 · 有调课"
                         var lines: [String] = [weatherLine]
+                        lines.append(contentsOf: noticeLines)
                         for course in day.courses.prefix(3) {
                             lines.append(courseLine(course, day: day))
                         }
@@ -79,8 +83,11 @@ enum NotificationScheduler {
                         lines.append("\(day.quote.text) —— \(day.quote.author)")
                         content.body = lines.joined(separator: "\n")
                     } else {
-                        content.title = "早安 · 今天没有课"
-                        content.body = "\(weatherLine)\n\(day.quote.text) —— \(day.quote.author)"
+                        content.title = noticeLines.isEmpty ? "早安 · 今天没有课" : "早安 · 今天没有课 · 有调课"
+                        var lines: [String] = [weatherLine]
+                        lines.append(contentsOf: noticeLines)
+                        lines.append("\(day.quote.text) —— \(day.quote.author)")
+                        content.body = lines.joined(separator: "\n")
                     }
                     await add(center, id: "native-morning-\(day.dayKey)", content: content, fire: fire)
                 }

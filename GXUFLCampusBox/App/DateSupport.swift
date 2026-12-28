@@ -76,6 +76,16 @@ enum DateSupport {
         return calendar.date(from: comps)
     }
 
+    private static let dayOnlyFormatter = formatter("yyyy-MM-dd")
+
+    static func examDay(_ exam: Exam) -> Date? {
+        let raw = exam.date.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !raw.isEmpty else { return nil }
+        if let date = dayOnlyFormatter.date(from: raw) { return date }
+        if let date = examDateTimeFormatter.date(from: raw) { return calendar.startOfDay(for: date) }
+        return examDate(exam).map { calendar.startOfDay(for: $0) }
+    }
+
     static func examDate(_ exam: Exam) -> Date? {
         guard !exam.date.isEmpty else { return nil }
         let time = exam.startTime.isEmpty ? "00:00" : normalizeTime(exam.startTime)

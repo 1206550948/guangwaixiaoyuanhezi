@@ -3,6 +3,7 @@ import SwiftUI
 
 struct HomeView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.openURL) private var openURL
     @State private var lastLongPressAt = Date.distantPast
 
     private var badgeCount: Int { model.reminders.count }
@@ -24,6 +25,8 @@ struct HomeView: View {
                 }
 
                 upcomingSection
+
+                noticeSection
             }
             .padding(.horizontal, 18)
             .padding(.top, 10)
@@ -32,6 +35,7 @@ struct HomeView: View {
         .scrollIndicators(.hidden)
         .refreshable {
             await model.refreshWeather()
+            await model.refreshNotices(force: true)
             if model.isAuthenticated {
                 await model.refreshTimetable(silent: true)
                 await model.refreshGrades(silent: true)
@@ -488,5 +492,144 @@ struct HomeView: View {
                 .glassSurface(radius: 24)
             }
         }
+    }
+
+    // MARK: - 校园通知（学校教育教学事务部）
+
+    private var noticeSection: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            HStack(spacing: 8) {
+                Text("校园通知")
+                    .font(.system(size: 18, weight: .bold, design: .rounded))
+                    .foregroundStyle(.primary)
+                Text("调课重点")
+                    .font(.system(size: 9.5, weight: .bold, design: .rounded))
+                    .foregroundStyle(Color(hex: "#E5533D"))
+                    .padding(.horizontal, 7)
+                    .padding(.vertical, 3)
+                    .background(Capsule(style: .continuous).fill(Color(hex: "#E5533D").opacity(0.11)))
+                Spacer()
+                if model.noticesLoading {
+                    ProgressView()
+                        .controlSize(.small)
+                } else {
+                    Button {
+                        Haptics.selection()
+                        Task { await model.refreshNotices(force: true) }
+                    } label: {
+                        Image(systemName: "arrow.clockwise")
+                            .font(.system(size: 12, weight: .bold))
+                            .foregroundStyle(model.palette.primary)
+                            .frame(width: 28, height: 28)
+                            .contentShape(Circle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("刷新校园通知")
+                }
+            }
+
+            if model.schoolNotices.isEmpty {
+                HStack(spacing: 12) {
+                    if model.noticesLoading {
+                        ProgressView()
+                    } else {
+                        Image(systemName: "newspaper.fill")
+                            .font(.system(size: 17, weight: .medium))
+                            .foregroundStyle(model.palette.primary)
+                    }
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(model.noticesLoading ? "正在读取学校通知…" : "暂时没有读到学校通知")
+                            .font(.system(size: 13.5, weight: .semibold, design: .rounded))
+                            .foregroundStyle(.primary)
+                        Text(model.noticesError ?? "来源：广西外国语学院教育教学事务部")
+                            .font(.system(size: 11, weight: .medium))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(2)
+                    }
+                    Spacer(minLength: 4)
+                }
+                .padding(14)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .glassSurface(radius: 22)
+            } else {
+                ForEach(Array(model.schoolNotices.prefix(5))) { notice in
+                    Button {
+                        Haptics.selection()
+                        if let url = URL(string: notice.url) {
+                            openURL(url)
+                        }
+                    } label: {
+                        noticeRow(notice)
+                    }
+                    .buttonStyle(PressableStyle())
+                }
+
+                Text("来源：广西外国语学院教育教学事务部 · 下拉刷新")
+                    .font(.system(size: 10.5, weight: .medium))
+                    .foregroundStyle(.tertiary)
+                    .padding(.horizontal, 4)
+            }
+        }
+    }
+
+    private func noticeRow(_ notice: SchoolNotice) -> some View {
+        let accent = Color(hex: "#E5533D")
+        return HStack(alignment: .top, spacing: 11) {
+            if notice.isAdjustment {
+                Text("重点")
+                    .font(.system(size: 10, weight: .heavy, design: .rounded))
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 4)
+                    .background(Capsule(style: .continuous).fill(accent))
+                    .padding(.top, 1)
+            } else {
+                Image(systemName: "doc.text")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(model.palette.primary)
+                    .frame(width: 26, height: 26)
+                    .background(Circle().fill(model.palette.primary.opacity(0.10)))
+            }
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(notice.title)
+                    .font(.system(size: 14, weight: notice.isAdjustment ? .bold : .semibold, design: .rounded))
+                    .foregroundStyle(.primary)
+                    .multilineTextAlignment(.leading)
+                    .lineLimit(2)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                HStack(spacing: 6) {
+                    Text(notice.date)
+                        .font(.system(size: 10.5, weight: .medium, design: .rounded))
+                        .monospacedDigit()
+                        .foregroundStyle(.secondary)
+                    if notice.isAdjustment, let first = notice.adjustments.first {
+                        Text("· 涉及 \(first.month)月\(first.day)日")
+                            .font(.system(size: 10.5, weight: .semibold, design: .rounded))
+                            .foregroundStyle(accent)
+                    }
+                }
+            }
+
+            Spacer(minLength: 4)
+
+            Image(systemName: "chevron.right")
+                .font(.system(size: 9.5, weight: .bold))
+                .foregroundStyle(.tertiary)
+                .padding(.top, 4)
+        }
+        .padding(.horizontal, 13)
+        .padding(.vertical, 11)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(RoundedRectangle(cornerRadius: 22, style: .continuous))
+        .glassSurface(
+            radius: 22,
+            tint: notice.isAdjustment ? accent.opacity(0.08) : Color.clear
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .strokeBorder(notice.isAdjustment ? accent.opacity(0.32) : Color.clear, lineWidth: 1)
+        )
     }
 }

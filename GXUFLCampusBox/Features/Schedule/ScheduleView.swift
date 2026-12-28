@@ -113,7 +113,7 @@ struct ScheduleView: View {
             ScreenHeading(
                 eyebrow: "SCHEDULE · 课表",
                 title: "课程表",
-                subtitle: "每周一眼看完，考试单独成栏。"
+                subtitle: "每周一眼看完，考试也排进课表。"
             )
 
             Button {
@@ -309,7 +309,8 @@ struct ScheduleView: View {
     private var sectionCount: Int {
         let slotMax = model.slots.map(\.section).max() ?? 12
         let courseMax = model.courses.map(\.endSection).max() ?? 12
-        return max(12, max(slotMax, courseMax))
+        let examMax = examPlacements(forWeek: displayWeek).map(\.endSection).max() ?? 12
+        return max(12, max(slotMax, max(courseMax, examMax)))
     }
 
     private var weekHasCourses: Bool {
@@ -325,7 +326,8 @@ struct ScheduleView: View {
     private var weekGrid: some View {
         let dates = weekDates
         let rows = sectionCount
-        let hasCourses = weekHasCourses
+        let placements = examPlacements(forWeek: displayWeek)
+        let hasContent = weekHasCourses || !placements.isEmpty
 
         return ZStack {
             VStack(spacing: 0) {
@@ -357,12 +359,17 @@ struct ScheduleView: View {
                     .frame(width: gutterWidth)
 
                     ForEach(1...7, id: \.self) { weekday in
-                        dayColumn(weekday: weekday, rows: rows, isToday: isTodayColumn(weekday))
+                        dayColumn(
+                            weekday: weekday,
+                            rows: rows,
+                            isToday: isTodayColumn(weekday),
+                            exams: placements.filter { $0.weekday == weekday }
+                        )
                     }
                 }
             }
 
-            if !hasCourses {
+            if !hasContent {
                 Text("这一周没有排课")
                     .font(.system(size: 12.5, weight: .semibold, design: .rounded))
                     .foregroundStyle(.secondary)
@@ -419,7 +426,7 @@ struct ScheduleView: View {
         .frame(width: gutterWidth, height: rowHeight)
     }
 
-    private func dayColumn(weekday: Int, rows: Int, isToday: Bool) -> some View {
+    private func dayColumn(weekday: Int, rows: Int, isToday: Bool, exams: [ExamPlacement]) -> some View {
         ZStack(alignment: .top) {
             VStack(spacing: 0) {
                 ForEach(1...rows, id: \.self) { section in
@@ -436,6 +443,10 @@ struct ScheduleView: View {
 
             ForEach(model.courses(on: weekday, week: displayWeek)) { course in
                 courseBlockButton(course, rows: rows)
+            }
+
+            ForEach(exams) { placement in
+                examBlockButton(placement, rows: rows)
             }
         }
         .frame(maxWidth: .infinity)
@@ -512,6 +523,125 @@ struct ScheduleView: View {
             (partial &* 31 &+ Int(scalar.value)) & 0xFFFF
         }
         return colors[seed % colors.count]
+    }
+
+    // MARK: - 考试（直接排进周课表）
+
+    private struct ExamPlacement: Identifiable {
+        let exam: Exam
+        let weekday: Int
+        let startSection: Int
+        let endSection: Int
+
+        var id: String { "exam-block-\(exam.id)" }
+    }
+
+    private func clockMinutes(_ text: String) -> Int? {
+        let normalized = DateSupport.normalizeTime(text)
+        guard !normalized.isEmpty else { return nil }
+        let parts = normalized.split(separator: ":").compactMap { Int($0) }
+        guard parts.count == 2 else { return nil }
+        return parts[0] * 60 + parts[1]
+    }
+
+    /// 把考试时间落到节次上：与考试时段有交集的节次都算，找不到就放到 10–11 节。
+    private func examSectionRange(_ exam: Exam) -> (start: Int, end: Int) {
+        guard let start = clockMinutes(exam.startTime) else { return (10, 11) }
+        let end = max(start + 40, clockMinutes(exam.endTime) ?? start + 90)
+        var hit: [Int] = []
+        for slot in model.slots {
+            guard let slotStart = clockMinutes(slot.start), let slotEnd = clockMinutes(slot.end) else { continue }
+            if slotStart < end && slotEnd > start {
+                hit.append(slot.section)
+            }
+        }
+        if hit.isEmpty {
+            if let nearest = model.slots.min(by: { lhs, rhs in
+                abs((clockMinutes(lhs.start) ?? 0) - start) < abs((clockMinutes(rhs.start) ?? 0) - start)
+            }) {
+                hit = [nearest.section]
+            }
+        }
+        guard let first = hit.min(), let last = hit.max() else { return (10, 11) }
+        return (first, last)
+    }
+
+    private func examPlacements(forWeek week: Int) -> [ExamPlacement] {
+        let calendar = DateSupport.calendar
+        let start = model.selectedStartDate
+        guard let weekStart = calendar.date(byAdding: .day, value: (week - 1) * 7, to: start) else { return [] }
+        let keys = Set((0..<7).compactMap { offset -> String? in
+            guard let day = calendar.date(byAdding: .day, value: offset, to: weekStart) else { return nil }
+            return DateSupport.dayKey(day)
+        })
+        return model.exams.compactMap { exam -> ExamPlacement? in
+            guard let date = DateSupport.examDay(exam), keys.contains(DateSupport.dayKey(date)) else { return nil }
+            let range = examSectionRange(exam)
+            return ExamPlacement(
+                exam: exam,
+                weekday: DateSupport.isoWeekday(date),
+                startSection: range.start,
+                endSection: range.end
+            )
+        }
+        .sorted { $0.startSection < $1.startSection }
+    }
+
+    private var examTint: Color { Color(hex: "#E5533D") }
+
+    private func examBlockButton(_ placement: ExamPlacement, rows: Int) -> some View {
+        let start = max(1, min(placement.startSection, rows))
+        let end = max(start, min(placement.endSection, rows))
+        let top = CGFloat(start - 1) * rowHeight + 2
+        let height = max(rowHeight - 4, CGFloat(end - start + 1) * rowHeight - 4)
+        let compact = end == start
+
+        return Button {
+            Haptics.selection()
+            detailRoute = .exam(placement.exam)
+        } label: {
+            VStack(alignment: .leading, spacing: 1) {
+                Text("考试")
+                    .font(.system(size: 7.5, weight: .heavy, design: .rounded))
+                    .foregroundStyle(examTint)
+                    .padding(.horizontal, 3)
+                    .padding(.vertical, 1)
+                    .background(Capsule(style: .continuous).fill(examTint.opacity(0.16)))
+
+                Text(placement.exam.name)
+                    .font(.system(size: 9.2, weight: .bold, design: .rounded))
+                    .foregroundStyle(.primary)
+                    .lineLimit(compact ? 2 : 3)
+                    .minimumScaleFactor(0.7)
+                    .multilineTextAlignment(.leading)
+
+                if !compact, height > 76, !placement.exam.room.isEmpty {
+                    Spacer(minLength: 0)
+                    Text(placement.exam.room)
+                        .font(.system(size: 7.8, weight: .semibold, design: .rounded))
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+            }
+            .padding(.horizontal, 4)
+            .padding(.vertical, 4)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+            .background(
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .fill(examTint.opacity(0.16))
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 9, style: .continuous)
+                    .strokeBorder(examTint.opacity(0.62), lineWidth: 1.1)
+            )
+            .frame(height: height)
+            .contentShape(RoundedRectangle(cornerRadius: 9, style: .continuous))
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 2)
+        .offset(y: top)
+        .accessibilityLabel("考试：\(placement.exam.name)")
     }
 
     // MARK: - 考试（课表内独立一栏）

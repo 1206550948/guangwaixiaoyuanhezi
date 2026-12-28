@@ -22,20 +22,20 @@ struct RootView: View {
             AuroraBackdrop(palette: model.palette, isDark: colorScheme == .dark)
                 .ignoresSafeArea()
 
-            Group {
-                switch model.selectedTab {
-                case .home:
-                    HomeView()
-                case .schedule:
-                    ScheduleView()
-                case .study:
-                    StudyView()
-                case .campus:
-                    CampusView()
-                case .settings:
-                    SettingsView()
-                }
+            TabView(selection: $model.selectedTab) {
+                HomeView()
+                    .tag(AppTab.home)
+                ScheduleView()
+                    .tag(AppTab.schedule)
+                StudyView()
+                    .tag(AppTab.study)
+                CampusView()
+                    .tag(AppTab.campus)
+                SettingsView()
+                    .tag(AppTab.settings)
             }
+            .tabViewStyle(.page(indexDisplayMode: .never))
+            .background(Color.clear)
 
             VStack(spacing: 0) {
                 Spacer()
@@ -90,14 +90,18 @@ struct RootView: View {
 
 struct GlassTabBar: View {
     @Environment(AppModel.self) private var model
+    @Namespace private var pill
 
     var body: some View {
         HStack(spacing: 2) {
             ForEach(AppTab.allCases) { tab in
                 let selected = model.selectedTab == tab
                 Button {
+                    guard model.selectedTab != tab else { return }
                     Haptics.selection()
-                    model.selectedTab = tab
+                    withAnimation(.spring(response: 0.34, dampingFraction: 0.86)) {
+                        model.selectedTab = tab
+                    }
                 } label: {
                     VStack(spacing: 3) {
                         Image(systemName: tab.symbol)
@@ -112,6 +116,7 @@ struct GlassTabBar: View {
                         if selected {
                             Capsule(style: .continuous)
                                 .fill(model.palette.primary)
+                                .matchedGeometryEffect(id: "selectedTabPill", in: pill)
                         }
                     }
                     .contentShape(Rectangle())

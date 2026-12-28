@@ -278,31 +278,15 @@ struct WordItem: Identifiable, Hashable {
     let phonetic: String
     let partOfSpeech: String
     let example: String
+    var translation: String = ""
 
-    var id: String { english }
+    var id: String { "\(english.lowercased())|\(chinese)" }
 
-    static let words: [WordItem] = [
-        WordItem(english: "abundant", chinese: "丰富的；充足的", acceptedChinese: ["丰富", "充足", "大量", "丰富的", "充足的"], acceptedEnglish: ["abundant"], phonetic: "/əˈbʌndənt/", partOfSpeech: "adj.", example: "The region has abundant natural resources."),
-        WordItem(english: "allocate", chinese: "分配；拨出", acceptedChinese: ["分配", "拨出", "划拨"], acceptedEnglish: ["allocate"], phonetic: "/ˈæləkeɪt/", partOfSpeech: "v.", example: "The school allocated more funds to the library."),
-        WordItem(english: "anticipate", chinese: "预料；预期", acceptedChinese: ["预料", "预期", "预计", "期待"], acceptedEnglish: ["anticipate"], phonetic: "/ænˈtɪsɪpeɪt/", partOfSpeech: "v.", example: "We anticipate a busy week before the final exams."),
-        WordItem(english: "coherent", chinese: "连贯的；有条理的", acceptedChinese: ["连贯", "有条理", "连贯的", "有条理的"], acceptedEnglish: ["coherent"], phonetic: "/kəʊˈhɪərənt/", partOfSpeech: "adj.", example: "Your essay needs a more coherent structure."),
-        WordItem(english: "compensate", chinese: "补偿；弥补", acceptedChinese: ["补偿", "弥补", "赔偿"], acceptedEnglish: ["compensate"], phonetic: "/ˈkɒmpenseɪt/", partOfSpeech: "v.", example: "Nothing can compensate for the loss of time."),
-        WordItem(english: "comprehensive", chinese: "全面的；综合的", acceptedChinese: ["全面", "综合", "全面的", "综合的", "详尽"], acceptedEnglish: ["comprehensive"], phonetic: "/ˌkɒmprɪˈhensɪv/", partOfSpeech: "adj.", example: "The report gives a comprehensive overview of the project."),
-        WordItem(english: "concentrate", chinese: "集中；专心", acceptedChinese: ["集中", "专心", "集中注意力"], acceptedEnglish: ["concentrate"], phonetic: "/ˈkɒnsntreɪt/", partOfSpeech: "v.", example: "It is hard to concentrate in a noisy room."),
-        WordItem(english: "contribute", chinese: "贡献；促成", acceptedChinese: ["贡献", "促成", "有助于", "捐助"], acceptedEnglish: ["contribute"], phonetic: "/kənˈtrɪbjuːt/", partOfSpeech: "v.", example: "Small daily habits contribute to long-term progress."),
-        WordItem(english: "distinguish", chinese: "区分；辨别", acceptedChinese: ["区分", "辨别", "分辨", "区别"], acceptedEnglish: ["distinguish"], phonetic: "/dɪˈstɪŋɡwɪʃ/", partOfSpeech: "v.", example: "It is important to distinguish facts from opinions."),
-        WordItem(english: "efficient", chinese: "高效的；有效率的", acceptedChinese: ["高效", "有效率", "高效的", "有效率的"], acceptedEnglish: ["efficient"], phonetic: "/ɪˈfɪʃnt/", partOfSpeech: "adj.", example: "A clear plan makes the whole process more efficient."),
-        WordItem(english: "emerge", chinese: "出现；浮现", acceptedChinese: ["出现", "浮现", "显现", "兴起"], acceptedEnglish: ["emerge"], phonetic: "/ɪˈmɜːdʒ/", partOfSpeech: "v.", example: "New opportunities often emerge from unexpected changes."),
-        WordItem(english: "emphasize", chinese: "强调；重视", acceptedChinese: ["强调", "重视"], acceptedEnglish: ["emphasize", "emphasise"], phonetic: "/ˈemfəsaɪz/", partOfSpeech: "v.", example: "The teacher emphasized the importance of reviewing regularly."),
-        WordItem(english: "evaluate", chinese: "评估；评价", acceptedChinese: ["评估", "评价", "衡量"], acceptedEnglish: ["evaluate"], phonetic: "/ɪˈvæljueɪt/", partOfSpeech: "v.", example: "We need to evaluate the plan before making a decision."),
-        WordItem(english: "inevitable", chinese: "不可避免的；必然的", acceptedChinese: ["不可避免", "必然", "不可避免的", "必然的"], acceptedEnglish: ["inevitable"], phonetic: "/ɪnˈevɪtəbl/", partOfSpeech: "adj.", example: "Some mistakes are inevitable when you are learning."),
-        WordItem(english: "maintain", chinese: "保持；维持；维护", acceptedChinese: ["保持", "维持", "维护"], acceptedEnglish: ["maintain"], phonetic: "/meɪnˈteɪn/", partOfSpeech: "v.", example: "Reading every day helps maintain your focus."),
-        WordItem(english: "potential", chinese: "潜力；潜在的", acceptedChinese: ["潜力", "潜能", "潜在的", "可能"], acceptedEnglish: ["potential"], phonetic: "/pəˈtenʃl/", partOfSpeech: "n./adj.", example: "Every student has the potential to improve."),
-        WordItem(english: "reluctant", chinese: "不愿的；勉强的", acceptedChinese: ["不愿", "勉强", "不情愿", "不愿的", "勉强的"], acceptedEnglish: ["reluctant"], phonetic: "/rɪˈlʌktənt/", partOfSpeech: "adj.", example: "He was reluctant to ask for help at first."),
-        WordItem(english: "significant", chinese: "重要的；显著的", acceptedChinese: ["重要", "显著", "重大的", "显著的"], acceptedEnglish: ["significant"], phonetic: "/sɪɡˈnɪfɪkənt/", partOfSpeech: "adj.", example: "Even a small change can make a significant difference."),
-        WordItem(english: "sustainable", chinese: "可持续的", acceptedChinese: ["可持续", "可持续的", "环保"], acceptedEnglish: ["sustainable"], phonetic: "/səˈsteɪnəbl/", partOfSpeech: "adj.", example: "The campus is trying to build a more sustainable system."),
-        WordItem(english: "versatile", chinese: "多才多艺的；多用途的", acceptedChinese: ["多才多艺", "多用途", "通用", "多功能的"], acceptedEnglish: ["versatile"], phonetic: "/ˈvɜːsətaɪl/", partOfSpeech: "adj.", example: "A versatile tool can be useful in many situations.")
-    ]
+    var displayPhonetic: String {
+        let pos = partOfSpeech.trimmingCharacters(in: .whitespacesAndNewlines)
+        let ipa = phonetic.trimmingCharacters(in: .whitespacesAndNewlines)
+        return [pos, ipa].filter { !$0.isEmpty }.joined(separator: " ")
+    }
 }
 
 struct WordStats: Codable, Hashable {
@@ -358,7 +342,7 @@ struct DailyForecast: Codable, Hashable {
     }
 }
 
-/// 每天早晨推送所需的当天数据：课程、天气和一句鼓励语。
+/// 每天早晨推送所需的当天数据：课程、天气、当天调课提醒和一句鼓励语。
 struct MorningBriefDay {
     let dayKey: String
     let date: Date
@@ -366,6 +350,35 @@ struct MorningBriefDay {
     let slots: [TimeSlot]
     let weather: DailyForecast?
     let quote: DailyQuote
+    var notices: [String] = []
+}
+
+// MARK: - 学校通知
+
+struct NoticeAdjustment: Codable, Hashable, Identifiable {
+    var dayKey: String
+    var month: Int
+    var day: Int
+    var text: String
+
+    var id: String { "\(dayKey)|\(text)" }
+}
+
+struct SchoolNotice: Codable, Identifiable, Hashable {
+    let id: String
+    var title: String
+    var date: String
+    var url: String
+    var summary: String
+    var isAdjustment: Bool
+    var adjustments: [NoticeAdjustment]
+
+    /// 发布日期的简短显示，如「12-22」。
+    var shortDate: String {
+        let parts = date.split(separator: "-")
+        guard parts.count == 3 else { return date }
+        return "\(parts[1])-\(parts[2])"
+    }
 }
 
 // MARK: - 提醒与状态

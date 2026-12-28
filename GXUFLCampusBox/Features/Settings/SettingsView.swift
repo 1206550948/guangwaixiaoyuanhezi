@@ -49,53 +49,80 @@ struct SettingsView: View {
     // MARK: - 资料
 
     private var profileCard: some View {
-        HStack(spacing: 14) {
-            ZStack {
-                Circle()
-                    .fill(
-                        LinearGradient(
-                            colors: [model.palette.primary, model.palette.secondary],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
+        Button {
+            Haptics.selection()
+            model.sheet = .login
+        } label: {
+            HStack(spacing: 14) {
+                ZStack {
+                    Circle()
+                        .fill(
+                            LinearGradient(
+                                colors: [model.palette.primary, model.palette.secondary],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
                         )
-                    )
-                Text(String(model.displayName.prefix(1)))
-                    .font(.system(size: 24, weight: .bold, design: .rounded))
-                    .foregroundStyle(.white)
-            }
-            .frame(width: 58, height: 58)
+                    Text(String(model.displayName.prefix(1)))
+                        .font(.system(size: 24, weight: .bold, design: .rounded))
+                        .foregroundStyle(.white)
+                }
+                .frame(width: 58, height: 58)
 
-            VStack(alignment: .leading, spacing: 3) {
-                Text(model.displayName)
-                    .font(.system(size: 20, weight: .bold, design: .rounded))
-                    .foregroundStyle(.primary)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(model.displayName)
+                        .font(.system(size: 20, weight: .bold, design: .rounded))
+                        .foregroundStyle(.primary)
 
-                if let profile = model.profile {
-                    Text([profile.className, profile.major].filter { !$0.isEmpty }.joined(separator: " · "))
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(.secondary)
-                        .lineLimit(2)
-                } else {
-                    Text(model.isAuthenticated ? "已登录教务，等待同步资料" : "还没有登录教务")
-                        .font(.system(size: 12, weight: .medium))
-                        .foregroundStyle(.secondary)
+                    if let profile = model.profile {
+                        Text([profile.className, profile.major].filter { !$0.isEmpty }.joined(separator: " · "))
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(.secondary)
+                            .lineLimit(2)
+                    } else {
+                        Text(model.isAuthenticated ? "已登录教务，等待同步资料" : "还没有登录教务")
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(.secondary)
+                    }
+
+                    Text(model.isAuthenticated ? "点击可重新登录教务系统" : "点击登录教务系统")
+                        .font(.system(size: 10.5, weight: .semibold, design: .rounded))
+                        .foregroundStyle(model.palette.primary)
+                        .padding(.top, 1)
+                }
+
+                Spacer(minLength: 6)
+
+                VStack(alignment: .trailing, spacing: 6) {
+                    if let profile = model.profile, !profile.id.isEmpty {
+                        Text(maskStudentID(profile.id))
+                            .font(.system(size: 10.5, weight: .semibold, design: .rounded))
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 8)
+                            .padding(.vertical, 5)
+                            .background(Capsule(style: .continuous).fill(Color.primary.opacity(0.06)))
+                    }
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 11, weight: .bold))
+                        .foregroundStyle(.tertiary)
                 }
             }
-
-            Spacer(minLength: 6)
-
-            if let profile = model.profile, !profile.id.isEmpty {
-                Text(maskStudentID(profile.id))
-                    .font(.system(size: 10.5, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.secondary)
-                    .padding(.horizontal, 8)
-                    .padding(.vertical, 5)
-                    .background(Capsule(style: .continuous).fill(Color.primary.opacity(0.06)))
-            }
+            .padding(16)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .contentShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
         }
-        .padding(16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .glassSurface(radius: 28, tint: model.palette.primary.opacity(0.06))
+        .buttonStyle(PressableStyle())
+        .glassSurface(radius: 28, tint: model.palette.primary.opacity(0.06), interactive: true)
+        .accessibilityLabel(model.isAuthenticated ? "重新登录教务系统" : "登录教务系统")
+    }
+
+    private var termBinding: Binding<TermKey> {
+        Binding(
+            get: { model.selectedTerm },
+            set: { value in
+                Task { await model.selectTerm(value) }
+            }
+        )
     }
 
     // MARK: - 外观
@@ -386,6 +413,27 @@ struct SettingsView: View {
                     Divider()
                         .overlay(Color.primary.opacity(0.07))
 
+                    VStack(alignment: .leading, spacing: 10) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("当前学期")
+                                .font(.system(size: 13.5, weight: .semibold, design: .rounded))
+                                .foregroundStyle(.primary)
+                            Text("切换秋季 / 春季学期，课表、考试与成绩同步切换")
+                                .font(.system(size: 10.5, weight: .medium))
+                                .foregroundStyle(.secondary)
+                        }
+
+                        GlassSegmentedPicker(
+                            options: model.termOptions,
+                            selection: termBinding,
+                            tint: model.palette.primary,
+                            title: { $0.shortName }
+                        )
+                    }
+
+                    Divider()
+                        .overlay(Color.primary.opacity(0.07))
+
                     HStack(spacing: 12) {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("第 1 周周一")
@@ -500,7 +548,7 @@ struct SettingsView: View {
 
     private var appVersion: String {
         let value = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String
-        return (value?.isEmpty == false) ? value! : "1.2.0"
+        return (value?.isEmpty == false) ? value! : "1.3.0"
     }
 
     private func maskStudentID(_ value: String) -> String {
